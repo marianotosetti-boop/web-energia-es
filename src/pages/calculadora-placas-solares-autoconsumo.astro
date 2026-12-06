@@ -1,0 +1,39 @@
+---
+import CalculatorLayout from '../components/CalculatorLayout.astro';
+import SolarPanelsEsCalculator from '../components/calculators/SolarPanelsEsCalculator';
+
+const examples = [
+  {
+    title: 'Chalet en Madrid con factura de 110 €/mes (4.500 kWh/año)',
+    scenario: 'Instalación recomendada de 7 paneles sin batería aplicando deducción IRPF del 40% y bonificación IBI de 250 €/año durante 5 años.',
+    result: 'Inversión neta cercana a 3.000 € amortizada en ~4,1 años y ahorro superior a 15.000 € en 25 años.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Qué deducciones de IRPF existen en España por instalar placas solares?',
+    answer: 'La Agencia Tributaria contempla deducciones del 20%, 40% o hasta 60% en obras de mejora de eficiencia energética acreditadas mediante Certificado de Eficiencia Energética (CEE) antes y después de la instalación.',
+  },
+  {
+    question: '¿Merece la pena poner batería física o elegir batería virtual?',
+    answer: 'Si tu factura nocturna no es muy alta y puedes contratar una tarifa con Batería Virtual económica, amortizarás mucho antes sin batería física. La batería física conviene en consumos nocturnos altos o zonas con cortes.',
+  },
+];
+---
+<CalculatorLayout
+  calculatorId="placas-solares-es"
+  affiliateCategory="solar"
+  seoTitle="Calculadora de Placas Solares y Autoconsumo España (2026) | FocoEnergía ES"
+  seoDescription="Calcula cuántos paneles solares necesitas, inversión estimada, deducción IRPF (20%-60%), bonificación IBI, años de amortización y ahorro a 25 años."
+  h1="Calculadora de Placas Solares y Autoconsumo"
+  shortDescription="Dimensiona tu instalación fotovoltaica según tu comunidad autónoma, consumo anual, ayudas IRPF/IBI y calcula en cuántos años amortizas los paneles."
+  canonicalPath="/calculadora-placas-solares-autoconsumo"
+  formulaTitle="Cálculo de potencia solar y retorno neto"
+  formulaExplanation="La potencia recomendada divide tu consumo eléctrico anual entre las Horas Solares Pico (HSP) de tu comunidad autónoma, ajustada por la deducción en IRPF y la bonificación municipal del IBI."
+  formulaExpression="Amortización (años) = (Inversión Bruta − Deducción IRPF − IBI acumulado) / Ahorro Anual"
+  examples={examples}
+  faqs={faqs}
+>
+  <SolarPanelsEsCalculator client:load />
+</CalculatorLayout>

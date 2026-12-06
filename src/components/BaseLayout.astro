@@ -1,0 +1,146 @@
+---
+import '../styles/global.css';
+import { siteConfig } from '../config/site.config';
+import BrandLogo from './BrandLogo.astro';
+import CookieBanner from './CookieBanner.astro';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title = 'FocoEnergía ES | Calculadoras de Ahorro Energético, Solar y Coche Eléctrico',
+  description = 'Simuladores gratuitos para ahorrar en España: Placas Solares e IRPF, Coche Eléctrico vs. Gasolina, Tarifa de Luz PVPC vs. Fija, Aerotermia y Batería Virtual.',
+  canonicalPath = '/',
+  ogType = 'website',
+  jsonLd,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
+const ogImageUrl = new URL('/og-card.svg', siteConfig.siteUrl).toString();
+const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<!DOCTYPE html>
+<html lang="es-ES">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0B1528" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="FocoEnergía ES" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {siteConfig.adsenseClientId && (
+      <script
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${siteConfig.adsenseClientId}`}
+        crossorigin="anonymous"
+      />
+    )}
+
+    {jsonLdList.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body class="min-h-screen flex flex-col bg-white text-slate-900">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <BrandLogo />
+        <nav class="hidden lg:flex items-center gap-5 text-xs font-semibold text-slate-700">
+          <a href="/calculadora-placas-solares-autoconsumo" class="hover:text-[#16A34A] transition-colors">Placas Solares</a>
+          <a href="/calculadora-coche-electrico-vs-gasolina" class="hover:text-[#16A34A] transition-colors">Coche Eléctrico</a>
+          <a href="/comparador-tarifa-luz-pvpc-fija" class="hover:text-[#16A34A] transition-colors">Tarifa Luz</a>
+          <a href="/calculadora-aerotermia-vs-gas" class="hover:text-[#16A34A] transition-colors">Aerotermia</a>
+          <a href="/calculadora-bateria-virtual-excedentes" class="hover:text-[#16A34A] transition-colors">Batería Virtual</a>
+          <a href="/guias" class="hover:text-[#16A34A] transition-colors">Guías</a>
+          <a
+            href="/recomendador"
+            class="px-3.5 py-2 rounded-xl bg-[#16A34A] hover:bg-green-700 text-white font-bold transition-colors"
+          >
+            Diagnóstico
+          </a>
+        </nav>
+        <a
+          href="/recomendador"
+          class="lg:hidden px-3 py-1.5 rounded-lg bg-[#16A34A] text-white text-xs font-bold"
+        >
+          Diagnóstico
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="bg-[#0B1528] text-slate-300 border-t border-slate-800 mt-16 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="space-y-3">
+          <BrandLogo dark={true} />
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Calculadoras independientes de ahorro energético, autoconsumo solar, movilidad eléctrica y tarifas de luz en España.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Calculadoras España</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/calculadora-placas-solares-autoconsumo" class="hover:text-green-400">Placas Solares e IRPF</a></li>
+            <li><a href="/calculadora-coche-electrico-vs-gasolina" class="hover:text-green-400">Coche Eléctrico vs. Gasolina</a></li>
+            <li><a href="/comparador-tarifa-luz-pvpc-fija" class="hover:text-green-400">Tarifa Luz PVPC vs. Fija</a></li>
+            <li><a href="/calculadora-aerotermia-vs-gas" class="hover:text-green-400">Aerotermia vs. Gas</a></li>
+            <li><a href="/calculadora-bateria-virtual-excedentes" class="hover:text-green-400">Batería Virtual y Excedentes</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Guías y Diagnóstico</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/recomendador" class="hover:text-green-400">Diagnóstico Energético</a></li>
+            <li><a href="/guias" class="hover:text-green-400">Guías Prácticas España</a></li>
+            <li><a href="/sobre-nosotros" class="hover:text-green-400">Sobre Nosotros</a></li>
+            <li><a href="/contacto" class="hover:text-green-400">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Transparencia y Legal</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/aviso-legal" class="hover:text-green-400">Aviso Legal (LSSI-CE)</a></li>
+            <li><a href="/divulgacion-afiliados" class="hover:text-green-400">Divulgación de Afiliados</a></li>
+            <li><a href="/politica-privacidad" class="hover:text-green-400">Política de Privacidad</a></li>
+            <li><a href="/politica-cookies" class="hover:text-green-400">Política de Cookies</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400">
+          <p>© {new Date().getFullYear()} FocoEnergía ES by FocoFinanciero ({siteConfig.domain}). Todos los derechos reservados.</p>
+          <p class="text-center sm:text-right max-w-xl">{siteConfig.regulatoryDisclaimer}</p>
+        </div>
+      </div>
+    </footer>
+
+    <CookieBanner />
+  </body>
+</html>

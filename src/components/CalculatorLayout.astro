@@ -1,0 +1,153 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import AffiliateComparisonBlock from './AffiliateComparisonBlock.astro';
+import RelatedCalculators from './RelatedCalculators.astro';
+import MethodologySources from './MethodologySources.astro';
+import CalculatorReportBar from './CalculatorReportBar.astro';
+import MobileResultBar from './MobileResultBar.astro';
+import { siteConfig } from '../config/site.config';
+import type { AffiliateCategory } from '../types/affiliates';
+
+export interface WorkedExample {
+  title: string;
+  scenario: string;
+  result: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface Props {
+  calculatorId: string;
+  affiliateCategory: AffiliateCategory;
+  seoTitle: string;
+  seoDescription: string;
+  h1: string;
+  shortDescription: string;
+  canonicalPath: string;
+  formulaTitle: string;
+  formulaExplanation: string;
+  formulaExpression: string;
+  examples: WorkedExample[];
+  faqs: FaqItem[];
+}
+
+const {
+  calculatorId,
+  affiliateCategory,
+  seoTitle,
+  seoDescription,
+  h1,
+  shortDescription,
+  canonicalPath,
+  formulaTitle,
+  formulaExplanation,
+  formulaExpression,
+  examples,
+  faqs,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: h1,
+    description: seoDescription,
+    url: canonicalUrl,
+    applicationCategory: 'UtilityApplication',
+    operatingSystem: 'All',
+    inLanguage: 'es-ES',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: siteConfig.siteUrl },
+      { '@type': 'ListItem', position: 2, name: h1, item: canonicalUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout title={seoTitle} description={seoDescription} canonicalPath={canonicalPath} jsonLd={jsonLd}>
+  <div class="print-only-header hidden items-center justify-between border-b border-slate-300 pb-4 mb-6 max-w-6xl mx-auto px-4 pt-6">
+    <div>
+      <strong class="text-lg text-[#0B1528]">FocoEnergía ES by FocoFinanciero</strong>
+      <p class="text-xs text-slate-500">{canonicalUrl}</p>
+    </div>
+    <span class="text-xs text-slate-500">Simulación de ahorro energético (EUR)</span>
+  </div>
+
+  <section class="bg-[#0B1528] text-white border-b border-slate-800 py-10 sm:py-12 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="text-xs text-slate-400 mb-3 flex items-center gap-2">
+        <a href="/" class="hover:text-green-400">Inicio</a>
+        <span>/</span>
+        <span class="text-green-400 font-semibold">{h1}</span>
+      </nav>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">{h1}</h1>
+      <p class="mt-2.5 text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">{shortDescription}</p>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 pb-24 md:pb-12">
+    <CalculatorReportBar calculatorTitle={h1} />
+
+    <slot />
+
+    <div class="mt-10 bg-slate-50 border border-slate-200 rounded-2xl p-6">
+      <h2 class="text-base font-extrabold text-[#0B1528] mb-2">{formulaTitle}</h2>
+      <p class="text-sm text-slate-600 leading-relaxed mb-3">{formulaExplanation}</p>
+      <code class="block bg-[#0B1528] text-amber-300 text-xs sm:text-sm px-4 py-3 rounded-xl font-mono overflow-x-auto">
+        {formulaExpression}
+      </code>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+      {examples.map((ex) => (
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <h3 class="font-bold text-[#0B1528] text-sm mb-1.5">{ex.title}</h3>
+          <p class="text-xs text-slate-600 mb-2">{ex.scenario}</p>
+          <p class="text-xs font-semibold text-[#16A34A]">{ex.result}</p>
+        </div>
+      ))}
+    </div>
+
+    <MethodologySources />
+
+    <AffiliateComparisonBlock category={affiliateCategory} />
+
+    <section class="mt-10 space-y-4">
+      <h2 class="text-xl font-extrabold text-[#0B1528]">Preguntas frecuentes</h2>
+      <div class="space-y-3">
+        {faqs.map((f) => (
+          <details class="group bg-white border border-slate-200 rounded-xl p-4">
+            <summary class="font-bold text-sm text-[#0B1528] cursor-pointer list-none flex items-center justify-between gap-2">
+              <span>{f.question}</span>
+              <span class="text-[#16A34A] font-extrabold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <RelatedCalculators currentId={calculatorId} />
+  </section>
+
+  <MobileResultBar />
+</BaseLayout>

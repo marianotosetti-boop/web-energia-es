@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import GuideReadingProgress from '../../components/GuideReadingProgress.astro';
+import GuideKeyTakeaways from '../../components/GuideKeyTakeaways.astro';
+import GuideCalculatorCta from '../../components/GuideCalculatorCta.astro';
+import RateAlertCard from '../../components/RateAlertCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+---
+<BaseLayout
+  title="Rentabilidad real de placas solares en España (2026) | FocoEnergía ES"
+  description="Análisis de costes, ahorro anual, baterías virtuales y años de amortización reales al instalar placas solares en España en 2026."
+  canonicalPath="/guias/rentabilidad-placas-solares-espana-2026"
+>
+  <GuideReadingProgress />
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <span class="text-xs font-bold uppercase tracking-wider text-[#16A34A]">Guía Solar · España 2026</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0B1528] mt-2 mb-4">
+      Rentabilidad real de las placas solares en España en 2026
+    </h1>
+    <p class="text-slate-600 text-base leading-relaxed">
+      Aunque las subvenciones directas Next Generation finalizaron su primera convocatoria, instalar paneles solares en España sigue ofreciendo retornos anuales superiores al 15%-22% gracias a la caída de precios de los módulos y a las deducciones en IRPF e IBI.
+    </p>
+
+    <GuideKeyTakeaways
+      items={[
+        'Una instalación residencial media de 3 a 5 kWp se amortiza entre 3,5 y 5,5 años aplicando deducción IRPF e IBI.',
+        'La Batería Virtual permite aprovechar excedentes que antes se perdían al topar con el término de energía.',
+        'La vida útil de los paneles supera los 25 años con garantías de producción del 80%-85%.',
+      ]}
+    />
+
+    <AdSlot slotId="guia-mid" />
+
+    <GuideCalculatorCta
+      title="Calcula tus paneles recomendados y amortización"
+      description="Introduce tu factura mensual, comunidad autónoma y deducción IRPF."
+      href="/calculadora-placas-solares-autoconsumo"
+    />
+
+    <AdSlot slotId="guia-bottom" />
+    <RateAlertCard />
+  </article>
+</BaseLayout>

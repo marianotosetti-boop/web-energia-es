@@ -1,0 +1,5 @@
+id,nombre,categoria,tasaOBeneficio,requisitoClave,etiqueta,urlDestino,activo,estado,notas
+solar-instaladores-es-proximamente,Instaladores de Placas Solares Certificados (España),solar,Estudio fotovoltaico gratuito + gestión IRPF/IBI,Vivienda unifamiliar o comunidad en España,Próximamente,#,false,proximamente,En evaluación comercial
+luz-comercializadoras-es-proximamente,Comparativa de Comercializadoras de Luz y Batería Virtual,luz,Tarifa fija 24h + compensación excedentes,Sin permanencia ni mantenimiento obligado,Próximamente,#,false,proximamente,En evaluación comercial
+cargadores-ev-es-proximamente,Instalación de Puntos de Recarga (Wallbox) en Garaje,cargadores,Presupuesto llave en mano + tramitación boletín,Garaje privado o comunitario,Próximamente,#,false,proximamente,En evaluación comercial
+aerotermia-es-proximamente,Instaladores de Aerotermia Aire-Agua,aerotermia,Sustitución caldera de gas + deducción eficiencia,Viviendas en España,Próximamente,#,false,proximamente,En evaluación comercial

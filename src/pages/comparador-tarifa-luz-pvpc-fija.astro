@@ -1,0 +1,39 @@
+---
+import CalculatorLayout from '../components/CalculatorLayout.astro';
+import ElectricityTariffEsCalculator from '../components/calculators/ElectricityTariffEsCalculator';
+
+const examples = [
+  {
+    title: 'Hogar con 4,6 kW contratados y 290 kWh/mes (45% en horario valle)',
+    scenario: 'Comparación entre PVPC indexado (media 0,165 €/kWh) y tarifa fija 24h a 0,125 €/kWh.',
+    result: 'Cambiar a una tarifa fija competitiva ahorra alrededor de 160 € - 200 € al año con tranquilidad de precio estable.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Qué es el PVPC y en qué se diferencia de una tarifa fija 24h?',
+    answer: 'El PVPC (Precio Voluntario para el Pequeño Consumidor) es la tarifa regulada cuyo precio cambia cada hora según el mercado mayorista y está ligado a tres tramos horarios (punta, llano y valle). La tarifa fija 24h mantiene un precio único por kWh todo el día.',
+  },
+  {
+    question: '¿Cuánto puedo ahorrar bajando la potencia contratada?',
+    answer: 'Cada 1 kW de potencia que reduces en tu vivienda supone un ahorro fijo aproximado de 40 € a 45 € al año entre peajes, cargos e impuestos.',
+  },
+];
+---
+<CalculatorLayout
+  calculatorId="tarifa-luz-es"
+  affiliateCategory="luz"
+  seoTitle="Comparador Tarifa de Luz PVPC vs. Tarifa Fija 24h España | FocoEnergía ES"
+  seoDescription="Simula tu factura eléctrica anual en España (2.0TD) comparando la tarifa regulada PVPC en punta/llano/valle frente a una tarifa fija 24 horas."
+  h1="Comparador de Tarifa de Luz: PVPC vs. Fija 24h"
+  shortDescription="Introduce tu potencia contratada (kW), consumo mensual y porcentaje de consumo nocturno para saber qué tarifa eléctrica te ahorra más euros al año."
+  canonicalPath="/comparador-tarifa-luz-pvpc-fija"
+  formulaTitle="Estructura de factura 2.0TD en España"
+  formulaExplanation="Sumamos el término fijo de potencia (kW contratados), el coste de la energía según tramos horarios o precio plano, el impuesto eléctrico y el IVA vigente."
+  formulaExpression="Factura Anual = (Coste Potencia + Coste Energía kWh) × Impuesto Eléctrico × IVA"
+  examples={examples}
+  faqs={faqs}
+>
+  <ElectricityTariffEsCalculator client:load />
+</CalculatorLayout>

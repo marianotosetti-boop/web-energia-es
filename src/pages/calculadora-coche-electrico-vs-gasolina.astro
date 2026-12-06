@@ -1,0 +1,39 @@
+---
+import CalculatorLayout from '../components/CalculatorLayout.astro';
+import EvVsGasolineEsCalculator from '../components/calculators/EvVsGasolineEsCalculator';
+
+const examples = [
+  {
+    title: '15.000 km al año cargando en casa a 0,11 €/kWh frente a gasolina a 1,58 €/L',
+    scenario: 'Comparación de un coche eléctrico de 34.000 € + Wallbox de 1.200 € con deducción IRPF del 15% frente a un gasolina/híbrido de 26.500 €.',
+    result: 'El eléctrico cuesta ~1,82 € cada 100 km frente a ~9,80 € del gasolina, logrando el equilibrio financiero en ~3,2 años.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Cómo funciona la deducción del 15% en IRPF para coche eléctrico y cargador?',
+    answer: 'La normativa fiscal en España permite deducir el 15% del valor de adquisición de un vehículo eléctrico nuevo (hasta base máxima de 20.000 €, es decir, hasta 3.000 € de deducción) y el 15% de la instalación del punto de recarga (límite base 4.000 €).',
+  },
+  {
+    question: '¿Cuánto cuesta realmente cargar en casa en horario valle?',
+    answer: 'Con tarifas específicas para vehículo eléctrico o en horas valle (00:00 a 08:00), el kWh suele situarse entre 0,07 € y 0,13 €, dejando el coste a los 100 km por debajo de 2,20 €.',
+  },
+];
+---
+<CalculatorLayout
+  calculatorId="coche-electrico-es"
+  affiliateCategory="cargadores"
+  seoTitle="Calculadora Coche Eléctrico vs. Gasolina en España | FocoEnergía ES"
+  seoDescription="Compara el coste por cada 100 km, el ahorro anual, la deducción IRPF del 15% y el año de equilibrio (break-even) entre coche eléctrico y gasolina."
+  h1="Comparador Coche Eléctrico vs. Gasolina / Híbrido"
+  shortDescription="Calcula cuánto ahorras cada año en combustible y mantenimiento, incluye el coste del Wallbox y la deducción del 15% en IRPF para hallar el punto de equilibrio."
+  canonicalPath="/calculadora-coche-electrico-vs-gasolina"
+  formulaTitle="Cálculo de coste cada 100 km y punto de equilibrio"
+  formulaExplanation="Comparamos el diferencial neto de compra (descontando IRPF 15% del vehículo y cargador) frente al ahorro anual en energía y mantenimiento."
+  formulaExpression="Punto de Equilibrio (años) = (Precio EV Neto − Precio Gasolina) / Ahorro Anual"
+  examples={examples}
+  faqs={faqs}
+>
+  <EvVsGasolineEsCalculator client:load />
+</CalculatorLayout>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import GuideReadingProgress from '../../components/GuideReadingProgress.astro';
+import GuideKeyTakeaways from '../../components/GuideKeyTakeaways.astro';
+import GuideCalculatorCta from '../../components/GuideCalculatorCta.astro';
+import RateAlertCard from '../../components/RateAlertCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+---
+<BaseLayout
+  title="Deducciones IRPF (20%-60%) e IBI por autoconsumo solar en España"
+  description="Cómo aplicar correctamente las deducciones de eficiencia energética en la Renta y la bonificación municipal del IBI al instalar paneles."
+  canonicalPath="/guias/deducciones-irpf-ibi-autoconsumo-espana"
+>
+  <GuideReadingProgress />
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <span class="text-xs font-bold uppercase tracking-wider text-[#16A34A]">Fiscalidad Solar · Agencia Tributaria</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0B1528] mt-2 mb-4">
+      Deducciones en IRPF e IBI por autoconsumo solar en España
+    </h1>
+    <p class="text-slate-600 text-base leading-relaxed">
+      La Agencia Tributaria permite deducir en la Declaración de la Renta entre el 20%, el 40% y el 60% del coste de obras que mejoren la eficiencia energética de tu vivienda habitual o alquilada.
+    </p>
+
+    <GuideKeyTakeaways
+      items={[
+        'Deducción del 20%: exige reducir al menos un 7% la demanda de calefacción y refrigeración.',
+        'Deducción del 40%: exige reducir al menos un 30% el consumo de energía primaria no renovable (la más habitual con placas o aerotermia).',
+        'Imprescindible emitir Certificado de Eficiencia Energética (CEE) previo y posterior a las obras y pagar por transferencia o tarjeta (nunca efectivo).',
+      ]}
+    />
+
+    <AdSlot slotId="guia-mid" />
+
+    <GuideCalculatorCta
+      title="Simula tu instalación solar con deducción IRPF e IBI"
+      description="Elige tu tramo del 20%, 40% o 60% y calcula la inversión neta real."
+      href="/calculadora-placas-solares-autoconsumo"
+    />
+
+    <AdSlot slotId="guia-bottom" />
+    <RateAlertCard />
+  </article>
+</BaseLayout>

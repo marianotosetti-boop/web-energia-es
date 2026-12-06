@@ -1,0 +1,39 @@
+---
+import CalculatorLayout from '../components/CalculatorLayout.astro';
+import AerotermiaVsGasEsCalculator from '../components/calculators/AerotermiaVsGasEsCalculator';
+
+const examples = [
+  {
+    title: 'Vivienda de 110 m² en Madrid con gasto de 1.350 €/año en gas natural',
+    scenario: 'Sustitución de caldera de gas por bomba de calor aerotermia aire-agua con deducción IRPF del 40%.',
+    result: 'Reduce el gasto anual de calefacción y agua caliente en más de 600 €/año y permite refrigeración en verano.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Funciona bien la aerotermia en pisos o solo en chalets?',
+    answer: 'Funciona tanto en chalets como en pisos siempre que exista espacio en terraza o fachada autorizada para la unidad exterior y se verifique la compatibilidad de los radiadores o suelo radiante.',
+  },
+  {
+    question: '¿Por qué consume mucho menos la aerotermia que el gas?',
+    answer: 'Por cada 1 kWh eléctrico que consume la bomba de calor, extrae entre 3,3 y 4,3 kWh térmicos del aire exterior (COP/SCOP), logrando eficiencias del 330% al 430%.',
+  },
+];
+---
+<CalculatorLayout
+  calculatorId="aerotermia-gas-es"
+  affiliateCategory="aerotermia"
+  seoTitle="Calculadora Aerotermia vs. Caldera de Gas Natural España | FocoEnergía ES"
+  seoDescription="Estima cuánto ahorras al año cambiando tu caldera de gas por aerotermia según los m² de tu vivienda, zona climática y deducción IRPF."
+  h1="Calculadora de Aerotermia vs. Gas Natural"
+  shortDescription="Calcula el ahorro anual en calefacción y agua caliente sanitaria (ACS), el coste neto tras deducciones fiscales y los años de retorno."
+  canonicalPath="/calculadora-aerotermia-vs-gas"
+  formulaTitle="Estimación térmica según rendimiento SCOP"
+  formulaExplanation="La aerotermia reduce la demanda energética pagada gracias a su factor de rendimiento estacional (SCOP), ajustado a la severidad invernal de tu zona climática en España."
+  formulaExpression="Gasto Aerotermia = Gasto Gas × (Factor Equivalencia / SCOP Zona)"
+  examples={examples}
+  faqs={faqs}
+>
+  <AerotermiaVsGasEsCalculator client:load />
+</CalculatorLayout>

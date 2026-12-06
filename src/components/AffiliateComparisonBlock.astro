@@ -1,0 +1,54 @@
+---
+import { affiliateOffers } from '../config/affiliates';
+import type { AffiliateCategory } from '../types/affiliates';
+
+export interface Props {
+  category: AffiliateCategory;
+  title?: string;
+}
+
+const { category, title = 'Proveedores y estudios recomendados en España' } = Astro.props;
+const offers = affiliateOffers.filter((o) => o.categoria === category);
+const hasActive = offers.some((o) => o.activo && o.estado === 'activo' && o.urlDestino !== '#');
+---
+
+<section class="my-10 bg-slate-50 border border-slate-200 rounded-2xl p-6 no-print">
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+    <h2 class="text-lg font-extrabold text-[#0B1528]">{title}</h2>
+    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+      {hasActive ? 'Proveedores verificados · Enlaces de afiliado' : 'Estudios y presupuestos · Próximamente'}
+    </span>
+  </div>
+
+  {hasActive ? (
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {offers.filter((o) => o.activo).map((offer) => (
+        <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between gap-4 shadow-sm">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-green-50 text-[#16A34A] mb-2">
+              {offer.etiqueta}
+            </span>
+            <h3 class="font-bold text-[#0B1528] text-base">{offer.nombre}</h3>
+            <p class="text-sm font-semibold text-[#16A34A] mt-1">{offer.tasaOBeneficio}</p>
+            <p class="text-xs text-slate-500 mt-1">{offer.requisitoClave}</p>
+          </div>
+          <a
+            href={offer.urlDestino}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            class="inline-flex justify-center items-center px-4 py-2.5 rounded-xl bg-[#16A34A] hover:bg-green-700 text-white text-xs font-bold transition-colors"
+          >
+            Solicitar estudio →
+          </a>
+        </div>
+      ))}
+    </div>
+  ) : (
+    <div class="bg-white border border-dashed border-slate-300 rounded-xl p-5 text-sm text-slate-600">
+      <p class="font-semibold text-[#0B1528] mb-1">Comparativa de presupuestos y tarifas en preparación</p>
+      <p class="text-xs leading-relaxed">
+        Estamos homologando instaladores certificados y comercializadoras para la categoría <strong>{category}</strong> en España. Mientras tanto, usa la calculadora superior para conocer tu ahorro estimado con independencia total.
+      </p>
+    </div>
+  )}
+</section>

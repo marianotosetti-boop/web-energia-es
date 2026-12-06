@@ -1,0 +1,65 @@
+---
+---
+<div
+  id="mobile-result-bar"
+  class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0B1528]/95 backdrop-blur-md text-white border-t border-white/10 px-4 py-3 shadow-2xl transition-transform duration-300 translate-y-full"
+  aria-live="polite"
+>
+  <div class="max-w-lg mx-auto flex items-center justify-between gap-3">
+    <div class="min-w-0">
+      <p id="mobile-result-label" class="text-[11px] font-semibold uppercase tracking-wider text-green-400 truncate">
+        Ahorro estimado
+      </p>
+      <p id="mobile-result-value" class="text-lg font-extrabold tabular-nums text-white truncate">
+        —
+      </p>
+    </div>
+    <button
+      id="mobile-result-scroll-btn"
+      type="button"
+      class="shrink-0 px-3.5 py-2 rounded-lg bg-[#16A34A] hover:bg-green-500 text-white text-xs font-bold transition-colors cursor-pointer"
+    >
+      Ver desglose ↑
+    </button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const bar = document.getElementById('mobile-result-bar');
+    const labelEl = document.getElementById('mobile-result-label');
+    const valueEl = document.getElementById('mobile-result-value');
+    const scrollBtn = document.getElementById('mobile-result-scroll-btn');
+    if (!bar || !labelEl || !valueEl) return;
+
+    function findResultPanel() {
+      return document.querySelector('[data-result-panel="true"]') || document.querySelector('.bg-\\[\\#0B1528\\].rounded-2xl');
+    }
+
+    function updateFromPanel() {
+      const panel = findResultPanel();
+      if (!panel) return;
+      const primaryValue = panel.querySelector('[data-primary-value="true"]') || panel.querySelector('.text-3xl, .text-4xl');
+      const primaryLabel = panel.querySelector('[data-primary-label="true"]') || panel.querySelector('p');
+      if (primaryValue && primaryValue.textContent) {
+        valueEl.textContent = primaryValue.textContent.trim();
+        bar.classList.remove('translate-y-full');
+      }
+      if (primaryLabel && primaryLabel.textContent) {
+        labelEl.textContent = primaryLabel.textContent.trim();
+      }
+    }
+
+    const observer = new MutationObserver(updateFromPanel);
+    const root = document.querySelector('main') || document.body;
+    observer.observe(root, { childList: true, subtree: true, characterData: true });
+    setTimeout(updateFromPanel, 300);
+
+    if (scrollBtn) {
+      scrollBtn.addEventListener('click', () => {
+        const panel = findResultPanel();
+        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+  })();
+</script>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import GuideReadingProgress from '../../components/GuideReadingProgress.astro';
+import GuideKeyTakeaways from '../../components/GuideKeyTakeaways.astro';
+import GuideCalculatorCta from '../../components/GuideCalculatorCta.astro';
+import RateAlertCard from '../../components/RateAlertCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+---
+<BaseLayout
+  title="Aerotermia en pisos y chalets en España: ahorro y requisitos | FocoEnergía ES"
+  description="Todo lo que debes saber antes de cambiar tu caldera de gas por aerotermia en España: consumo, radiadores, IRPF y amortización."
+  canonicalPath="/guias/aerotermia-pisos-chalets-espana"
+>
+  <GuideReadingProgress />
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <span class="text-xs font-bold uppercase tracking-wider text-[#16A34A]">Climatización Eficiente · IDAE</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0B1528] mt-2 mb-4">
+      Aerotermia en pisos y chalets en España: ¿cuándo compensa?
+    </h1>
+    <p class="text-slate-600 text-base leading-relaxed">
+      La aerotermia combina calefacción en invierno, refrigeración en verano y agua caliente sanitaria (ACS) en un solo equipo eléctrico de altísima eficiencia, eliminando la factura fija y variable del gas natural.
+    </p>
+
+    <GuideKeyTakeaways
+      items={[
+        'Con suelo radiante o fancoils ofrece rendimientos SCOP superiores a 4,0 (cuatro kWh térmicos por cada kWh eléctrico).',
+        'Combinada con placas solares, gran parte del consumo diurno de ACS y climatización sale a coste cero.',
+        'Puede optar a deducción del 40% en IRPF al reducir más de un 30% el consumo de energía primaria no renovable.',
+      ]}
+    />
+
+    <AdSlot slotId="guia-mid" />
+
+    <GuideCalculatorCta
+      title="Calcula el ahorro anual de Aerotermia vs. Gas"
+      description="Introduce los m² de tu vivienda, tu gasto actual en gas y tu zona climática."
+      href="/calculadora-aerotermia-vs-gas"
+    />
+
+    <AdSlot slotId="guia-bottom" />
+    <RateAlertCard />
+  </article>
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+export interface Props {
+  currentId: string;
+}
+const { currentId } = Astro.props;
+
+const allCalculators = [
+  { id: 'placas-solares-es', title: 'Placas Solares y Autoconsumo', desc: 'Paneles, ahorro anual, IRPF 20%-60% y amortización.', href: '/calculadora-placas-solares-autoconsumo' },
+  { id: 'coche-electrico-es', title: 'Coche Eléctrico vs. Gasolina', desc: 'Coste a los 100 km, IRPF 15% y año de equilibrio.', href: '/calculadora-coche-electrico-vs-gasolina' },
+  { id: 'tarifa-luz-es', title: 'Tarifa de Luz PVPC vs. Fija', desc: 'Potencia 2.0TD, punta/llano/valle vs. tarifa 24h.', href: '/comparador-tarifa-luz-pvpc-fija' },
+  { id: 'aerotermia-gas-es', title: 'Aerotermia vs. Gas Natural', desc: 'Ahorro en calefacción y ACS según zona climática.', href: '/calculadora-aerotermia-vs-gas' },
+  { id: 'bateria-virtual-es', title: 'Batería Virtual y Excedentes', desc: 'Compensación en factura y saldo acumulado a 0 €.', href: '/calculadora-bateria-virtual-excedentes' },
+];
+
+const related = allCalculators.filter((c) => c.id !== currentId).slice(0, 3);
+---
+<section class="mt-12 pt-8 border-t border-slate-200 no-print">
+  <h2 class="text-lg font-extrabold text-[#0B1528] mb-4">Otras calculadoras energéticas en España</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    {related.map((c) => (
+      <a href={c.href} class="p-4 rounded-xl border border-slate-200 hover:border-[#16A34A] bg-white transition-colors">
+        <h3 class="font-bold text-sm text-[#0B1528]">{c.title}</h3>
+        <p class="text-xs text-slate-600 mt-1">{c.desc}</p>
+      </a>
+    ))}
+  </div>
+</section>

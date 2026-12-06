@@ -1,0 +1,27 @@
+---
+export interface Props {
+  dark?: boolean;
+}
+const { dark = false } = Astro.props;
+---
+<a href="/" class="inline-flex items-center gap-2.5 group" aria-label="FocoEnergía ES - Inicio">
+  <span class="w-9 h-9 rounded-xl bg-[#0B1528] border border-white/10 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="8" stroke="#16A34A" stroke-width="2" opacity="0.5"/>
+      <path d="M13 4.5L7.5 13H12L11 19.5L16.5 11H12L13 4.5Z" fill="#F59E0B"/>
+    </svg>
+  </span>
+  <span class="flex flex-col leading-none">
+    <span class="flex items-center gap-1.5">
+      <span class={`font-extrabold tracking-tight text-lg ${dark ? 'text-white' : 'text-[#0B1528]'}`}>
+        Foco<span class="text-[#16A34A]">Energía</span>
+      </span>
+      <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#F59E0B] text-[#0B1528]">
+        ES
+      </span>
+    </span>
+    <span class={`text-[10px] font-medium tracking-wide mt-0.5 ${dark ? 'text-slate-400' : 'text-slate-500'}`}>
+      by FocoFinanciero
+    </span>
+  </span>
+</a>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0B1528"/>
+  <rect x="64" y="64" width="1072" height="502" rx="24" fill="#0F172A" stroke="#1E293B" stroke-width="2"/>
+  <rect x="110" y="120" width="76" height="76" rx="16" fill="#16A34A"/>
+  <path d="M151 135L135 160H148L145 181L161 156H148L151 135Z" fill="#F59E0B"/>
+  <text x="210" y="168" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="46" font-weight="800">FocoEnergía</text>
+  <rect x="495" y="132" width="58" height="36" rx="18" fill="#F59E0B"/>
+  <text x="512" y="157" fill="#0B1528" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800">ES</text>
+  <text x="110" y="210" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="600">by FocoFinanciero</text>
+  <text x="110" y="305" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="50" font-weight="800">Calculadoras de Ahorro Energético</text>
+  <text x="110" y="368" fill="#4ADE80" font-family="system-ui, -apple-system, sans-serif" font-size="50" font-weight="800">y Autoconsumo en España (EUR)</text>
+  <text x="110" y="445" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="26">Placas Solares · Coche Eléctrico · Tarifa Luz PVPC · Aerotermia · Batería Virtual</text>
+  <text x="110" y="515" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="24">focoenergiaes.com</text>
+</svg>

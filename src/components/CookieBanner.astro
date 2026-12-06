@@ -1,0 +1,46 @@
+---
+---
+<div
+  id="cookie-banner"
+  class="hidden fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-md z-50 bg-[#0B1528] text-white border border-white/15 rounded-2xl p-5 shadow-2xl no-print"
+>
+  <p class="text-xs text-slate-300 leading-relaxed">
+    Usamos almacenamiento local técnico y, cuando corresponda, cookies analíticas para mejorar nuestras calculadoras energéticas. Consulta la{' '}
+    <a href="/politica-cookies" class="underline text-green-400">Política de Cookies</a>.
+  </p>
+  <div class="mt-3 flex items-center justify-end gap-2">
+    <button
+      id="cookie-reject"
+      type="button"
+      class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-semibold cursor-pointer"
+    >
+      Solo necesarias
+    </button>
+    <button
+      id="cookie-accept"
+      type="button"
+      class="px-3.5 py-1.5 rounded-lg bg-[#16A34A] hover:bg-green-500 text-xs font-bold cursor-pointer"
+    >
+      Aceptar
+    </button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+    const key = 'focoenergia_cookie_consent';
+    try {
+      if (!localStorage.getItem(key)) banner.classList.remove('hidden');
+      document.getElementById('cookie-accept')?.addEventListener('click', () => {
+        localStorage.setItem(key, 'accepted');
+        banner.classList.add('hidden');
+      });
+      document.getElementById('cookie-reject')?.addEventListener('click', () => {
+        localStorage.setItem(key, 'essential');
+        banner.classList.add('hidden');
+      });
+    } catch {}
+  })();
+</script>

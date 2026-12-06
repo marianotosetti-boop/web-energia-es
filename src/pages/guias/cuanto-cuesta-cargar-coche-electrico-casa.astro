@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import GuideReadingProgress from '../../components/GuideReadingProgress.astro';
+import GuideKeyTakeaways from '../../components/GuideKeyTakeaways.astro';
+import GuideCalculatorCta from '../../components/GuideCalculatorCta.astro';
+import RateAlertCard from '../../components/RateAlertCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+---
+<BaseLayout
+  title="Cuánto cuesta cargar un coche eléctrico en casa en España | FocoEnergía ES"
+  description="Calcula el precio real por cada 100 km cargando un coche eléctrico en garaje con tarifa valle frente a un coche de gasolina."
+  canonicalPath="/guias/cuanto-cuesta-cargar-coche-electrico-casa"
+>
+  <GuideReadingProgress />
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <span class="text-xs font-bold uppercase tracking-wider text-[#16A34A]">Movilidad Eléctrica · España</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0B1528] mt-2 mb-4">
+      Cuánto cuesta cargar un coche eléctrico en casa en España
+    </h1>
+    <p class="text-slate-600 text-base leading-relaxed">
+      Cargar tu vehículo en garaje durante las horas valle nocturnas cuesta menos de una quinta parte que repostar gasolina o diésel en estación de servicio.
+    </p>
+
+    <GuideKeyTakeaways
+      items={[
+        'Con tarifa valle a 0,10 €/kWh y consumo medio de 16,5 kWh/100 km, recorrer 100 km cuesta solo 1,65 €.',
+        'Un coche gasolina equivalente (6,2 L/100 km a 1,58 €/L) cuesta ~9,80 € cada 100 km.',
+        'Tanto la compra del eléctrico como la instalación del Wallbox disfrutan de deducción del 15% en IRPF dentro de los límites vigentes.',
+      ]}
+    />
+
+    <AdSlot slotId="guia-mid" />
+
+    <GuideCalculatorCta
+      title="Compara tu coche eléctrico vs. gasolina en vivo"
+      description="Introduce tus kilómetros anuales y calcula en cuántos años recuperas la diferencia."
+      href="/calculadora-coche-electrico-vs-gasolina"
+    />
+
+    <AdSlot slotId="guia-bottom" />
+    <RateAlertCard />
+  </article>
+</BaseLayout>

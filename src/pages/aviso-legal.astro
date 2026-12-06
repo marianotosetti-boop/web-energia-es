@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import {
+  affiliateDisclosure,
+  brandName,
+  contactEmail,
+  domain,
+  legalEntity,
+  regulatoryDisclaimer,
+} from '../config/site.config';
+---
+<BaseLayout
+  title={`Aviso Legal (LSSI-CE) | ${brandName} ES`}
+  description={`Aviso legal conforme a la LSSI-CE de ${brandName} (${domain}).`}
+  canonicalPath="/aviso-legal"
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Aviso Legal (LSSI-CE)</h1>
+    <p class="mt-2 text-sm text-slate-500">Última actualización: {new Date().getFullYear()}</p>
+    <div class="mt-8 space-y-6 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-700 sm:p-8">
+      <section>
+        <h2 class="text-lg font-bold text-slate-900">1. Información general (Art. 10 Ley 34/2002, LSSI-CE)</h2>
+        <p class="mt-2">
+          El sitio web <strong>{domain}</strong> (<strong>{brandName}</strong>) está gestionado por <strong>{legalEntity}</strong>, correo de contacto <a href={`mailto:${contactEmail}`} class="font-semibold text-green-700 underline">{contactEmail}</a>.
+        </p>
+      </section>
+      <section>
+        <h2 class="text-lg font-bold text-slate-900">2. Carácter orientativo de las simulaciones</h2>
+        <p class="mt-2">{regulatoryDisclaimer}</p>
+      </section>
+      <section>
+        <h2 class="text-lg font-bold text-slate-900">3. Transparencia comercial</h2>
+        <p class="mt-2">{affiliateDisclosure}</p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

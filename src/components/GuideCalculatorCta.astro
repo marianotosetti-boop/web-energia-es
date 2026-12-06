@@ -1,0 +1,22 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  href: string;
+  buttonText?: string;
+}
+const { title, description, href, buttonText = 'Abrir calculadora →' } = Astro.props;
+---
+<div class="bg-[#0B1528] text-white rounded-2xl p-6 my-8 border border-slate-800 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+  <div>
+    <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1">Herramienta FocoEnergía ES</span>
+    <h3 class="text-lg font-extrabold text-white">{title}</h3>
+    <p class="text-sm text-slate-300 mt-1">{description}</p>
+  </div>
+  <a
+    href={href}
+    class="shrink-0 px-5 py-3 rounded-xl bg-[#16A34A] hover:bg-green-500 text-white font-bold text-sm transition-colors"
+  >
+    {buttonText}
+  </a>
+</div>

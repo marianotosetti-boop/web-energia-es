@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+
+const calculators = [
+  {
+    title: 'Placas Solares y Autoconsumo',
+    desc: 'Paneles recomendados, inversión neta, deducción IRPF (20%-60%), IBI y ahorro a 25 años.',
+    href: '/calculadora-placas-solares-autoconsumo',
+    tag: 'Solar y Autoconsumo',
+  },
+  {
+    title: 'Coche Eléctrico vs. Gasolina',
+    desc: 'Coste cada 100 km, deducción IRPF 15%, cargador Wallbox y año de equilibrio.',
+    href: '/calculadora-coche-electrico-vs-gasolina',
+    tag: 'Movilidad',
+  },
+  {
+    title: 'Tarifa de Luz: PVPC vs. Fija 24h',
+    desc: 'Compara tu potencia contratada y consumo en punta/llano/valle frente a precio fijo.',
+    href: '/comparador-tarifa-luz-pvpc-fija',
+    tag: 'Factura Eléctrica',
+  },
+  {
+    title: 'Aerotermia vs. Caldera de Gas',
+    desc: 'Estima el ahorro anual en calefacción y agua caliente según m² y zona climática.',
+    href: '/calculadora-aerotermia-vs-gas',
+    tag: 'Climatización',
+  },
+  {
+    title: 'Batería Virtual y Excedentes',
+    desc: 'Calcula cuánto ahorras acumulando tus excedentes solares para pagar potencia o segundas viviendas.',
+    href: '/calculadora-bateria-virtual-excedentes',
+    tag: 'Excedentes',
+  },
+];
+
+const guides = [
+  { title: 'Rentabilidad real de placas solares en 2026', href: '/guias/rentabilidad-placas-solares-espana-2026', tag: 'Solar' },
+  { title: 'Deducciones IRPF e IBI por autoconsumo', href: '/guias/deducciones-irpf-ibi-autoconsumo-espana', tag: 'Fiscalidad' },
+  { title: 'Cuánto cuesta cargar un coche eléctrico en casa', href: '/guias/cuanto-cuesta-cargar-coche-electrico-casa', tag: 'Movilidad' },
+  { title: 'Tarifa PVPC vs. Tarifa Fija en España', href: '/guias/tarifa-luz-pvpc-vs-fija-espana', tag: 'Luz' },
+];
+
+const scenarios = [
+  { title: '¿Cuánto cuesta instalar 6 placas solares en España?', href: '/calculadora-placas-solares-autoconsumo?monto=110' },
+  { title: 'Comparar coche eléctrico a 15.000 km/año con IRPF 15%', href: '/calculadora-coche-electrico-vs-gasolina?monto=34000' },
+  { title: 'Simular batería virtual con 240 kWh de excedentes', href: '/calculadora-bateria-virtual-excedentes?monto=240' },
+];
+---
+<BaseLayout
+  title="FocoEnergía ES | Calculadoras de Ahorro Energético en España"
+  description="Simula cuánto ahorras en España con placas solares e IRPF, coche eléctrico, tarifa de luz PVPC vs. fija, aerotermia y batería virtual."
+  canonicalPath="/"
+>
+  <section class="bg-[#0B1528] text-white hero-fintech-grid border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/15 border border-green-400/30 text-green-300 text-xs font-bold uppercase tracking-wider mb-5">
+          <span class="w-2 h-2 rounded-full bg-[#F59E0B]"></span>
+          FocoEnergía ES · by FocoFinanciero
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
+          Calculadoras de ahorro energético para tu hogar y movilidad en España
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
+          Calcula en segundos la amortización real de tus placas solares con deducciones IRPF e IBI, compara coche eléctrico frente a gasolina, optimiza tu tarifa 2.0TD y evalúa aerotermia o batería virtual.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href="/calculadora-placas-solares-autoconsumo"
+            class="px-6 py-3.5 rounded-xl bg-[#16A34A] hover:bg-green-500 text-white font-bold text-sm transition-colors shadow-lg"
+          >
+            Simular Placas Solares →
+          </a>
+          <a
+            href="/recomendador"
+            class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-sm transition-colors"
+          >
+            Diagnóstico en 4 pasos
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-semibold text-slate-700">
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#16A34A]"></span>Datos IDAE, CNMC y REE</div>
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#16A34A]"></span>Deducciones IRPF (20%-60% y 15%)</div>
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#F59E0B]"></span>Cálculo en EUR con PDF</div>
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#16A34A]"></span>100% independiente y gratis</div>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B1528]">Calculadoras de ahorro energético (EUR)</h2>
+        <p class="text-sm text-slate-600 mt-1">Herramientas precisas adaptadas al mercado eléctrico y fiscal español.</p>
+      </div>
+      <a href="/recomendador" class="text-sm font-bold text-[#16A34A] hover:underline shrink-0">
+        Hacer diagnóstico →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {calculators.map((calc) => (
+        <a
+          href={calc.href}
+          class="group bg-white border border-slate-200 hover:border-[#16A34A] rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+        >
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-md bg-green-50 text-[#16A34A] text-[11px] font-bold uppercase tracking-wider mb-3">
+              {calc.tag}
+            </span>
+            <h3 class="text-lg font-extrabold text-[#0B1528] group-hover:text-[#16A34A] transition-colors">
+              {calc.title}
+            </h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">{calc.desc}</p>
+          </div>
+          <span class="mt-5 inline-flex items-center text-xs font-bold text-[#16A34A]">
+            Abrir calculadora →
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-slate-50 border-y border-slate-200 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-extrabold text-[#0B1528]">Guías prácticas en España</h2>
+          <p class="text-sm text-slate-600 mt-1">Todo sobre deducciones, tarifas y amortización real.</p>
+        </div>
+        <a href="/guias" class="text-sm font-bold text-[#16A34A] hover:underline">Ver las 5 guías →</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {guides.map((g) => (
+          <a href={g.href} class="bg-white border border-slate-200 hover:border-[#16A34A] rounded-xl p-5 transition-colors">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">{g.tag}</span>
+            <h3 class="text-sm font-bold text-[#0B1528] mt-1.5">{g.title}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h2 class="text-xl font-extrabold text-[#0B1528] mb-5">Escenarios rápidos</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {scenarios.map((s) => (
+        <a href={s.href} class="p-4 rounded-xl border border-slate-200 hover:border-[#16A34A] bg-white text-sm font-semibold text-[#0B1528] flex items-center justify-between gap-3 transition-colors">
+          <span>{s.title}</span>
+          <span class="text-[#16A34A] font-bold shrink-0">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

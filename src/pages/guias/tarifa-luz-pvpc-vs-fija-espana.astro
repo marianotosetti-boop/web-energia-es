@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import GuideReadingProgress from '../../components/GuideReadingProgress.astro';
+import GuideKeyTakeaways from '../../components/GuideKeyTakeaways.astro';
+import GuideCalculatorCta from '../../components/GuideCalculatorCta.astro';
+import RateAlertCard from '../../components/RateAlertCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+---
+<BaseLayout
+  title="Tarifa de luz PVPC vs. Tarifa Fija en España | FocoEnergía ES"
+  description="Diferencias entre la tarifa regulada PVPC (con tramos horarios) y las tarifas fijas 24 horas del mercado libre en España."
+  canonicalPath="/guias/tarifa-luz-pvpc-vs-fija-espana"
+>
+  <GuideReadingProgress />
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <span class="text-xs font-bold uppercase tracking-wider text-[#16A34A]">Mercado Eléctrico · CNMC y REE</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0B1528] mt-2 mb-4">
+      Tarifa PVPC vs. Tarifa Fija 24h: ¿cuál conviene más en España?
+    </h1>
+    <p class="text-slate-600 text-base leading-relaxed">
+      La factura eléctrica doméstica en España (peaje 2.0TD) permite elegir entre el precio regulado indexado (PVPC) o tarifas fijas del mercado libre sin variación horaria.
+    </p>
+
+    <GuideKeyTakeaways
+      items={[
+        'El PVPC es requisito imprescindible si solicitas el Bono Social Eléctrico.',
+        'Una tarifa fija 24h por debajo de 0,13 €/kWh suele dar estabilidad si teletrabajas o consumes en horas punta.',
+        'Revisa tu potencia contratada en punta y valle en la web de tu distribuidora (e-distribución, i-DE, etc.) para evitar pagar de más.',
+      ]}
+    />
+
+    <AdSlot slotId="guia-mid" />
+
+    <GuideCalculatorCta
+      title="Compara PVPC vs. Tarifa Fija con tu consumo real"
+      description="Estima tu factura anual exacta cambiando de comercializadora."
+      href="/comparador-tarifa-luz-pvpc-fija"
+    />
+
+    <AdSlot slotId="guia-bottom" />
+    <RateAlertCard />
+  </article>
+</BaseLayout>

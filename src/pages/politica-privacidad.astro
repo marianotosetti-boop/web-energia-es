@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import { brandName, contactEmail, domain, legalEntity } from '../config/site.config';
+---
+<BaseLayout
+  title={`Política de Privacidad (RGPD) | ${brandName} ES`}
+  description={`Política de protección de datos RGPD y LOPDGDD de ${brandName} (${domain}).`}
+  canonicalPath="/politica-privacidad"
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Política de Privacidad (RGPD y LOPDGDD)</h1>
+    <p class="mt-2 text-sm text-slate-500">Responsable: {legalEntity}</p>
+    <div class="mt-8 space-y-6 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-700 sm:p-8">
+      <p>
+        En <strong>{brandName}</strong> ({domain}) todas las calculadoras energéticas se ejecutan al 100% en tu navegador sin exigir registro ni datos personales. Si te suscribes voluntariamente a nuestras alertas de tarifas de luz y subvenciones o escribes a <a href={`mailto:${contactEmail}`} class="text-green-700 underline">{contactEmail}</a>, tus datos se tratarán conforme al RGPD y la LOPDGDD exclusivamente para atender tu solicitud.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

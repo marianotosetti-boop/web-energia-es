@@ -1,0 +1,39 @@
+---
+import CalculatorLayout from '../components/CalculatorLayout.astro';
+import VirtualBatteryEsCalculator from '../components/calculators/VirtualBatteryEsCalculator';
+
+const examples = [
+  {
+    title: '240 kWh de excedentes al mes compensados a 0,085 €/kWh',
+    scenario: 'El término de energía consumido por la noche es de 14 €, pero los excedentes valen 20,40 €.',
+    result: 'Sin Batería Virtual pierdes 6,40 €/mes; con Batería Virtual descuentas también potencia e impuestos acercando tu factura a 0 €.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Qué límite tiene la compensación simplificada tradicional (sin Batería Virtual)?',
+    answer: 'Según el RD 244/2019, la compensación simplificada nunca puede hacer negativo el término de energía de la factura: el excedente sobrante una vez cubierto ese término se pierde cada mes.',
+  },
+  {
+    question: '¿Cómo funciona la Batería Virtual con las comercializadoras?',
+    answer: 'El dinero de los excedentes que supera el término de energía se guarda en una hucha en euros (descontando una pequeña cuota mensual de gestión) para pagar potencia, impuestos o incluso facturas de una segunda residencia.',
+  },
+];
+---
+<CalculatorLayout
+  calculatorId="bateria-virtual-es"
+  affiliateCategory="luz"
+  seoTitle="Calculadora de Batería Virtual y Compensación de Excedentes | FocoEnergía ES"
+  seoDescription="Descubre cuánto dinero extra ahorras al año con Batería Virtual frente a la compensación simplificada tradicional de tus placas solares."
+  h1="Calculadora de Batería Virtual y Excedentes"
+  shortDescription="Comprueba si tus excedentes solares superan el término de energía mensual y cuánto puedes descontar en potencia y segundas viviendas con una Batería Virtual."
+  canonicalPath="/calculadora-bateria-virtual-excedentes"
+  formulaTitle="Compensación RD 244/2019 vs. Hucha Virtual"
+  formulaExplanation="La compensación estándar topa en el término de energía; la Batería Virtual aprovecha el valor excedente restante para cubrir peajes fijos o acumular saldo futuro."
+  formulaExpression="Ahorro Extra BV = Excedentes Sobrantes Aprovechados − Cuota Mensual BV"
+  examples={examples}
+  faqs={faqs}
+>
+  <VirtualBatteryEsCalculator client:load />
+</CalculatorLayout>
