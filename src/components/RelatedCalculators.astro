@@ -1,8 +1,8 @@
 ---
 export interface Props {
-  currentId: string;
+  currentId?: string;
 }
-const { currentId } = Astro.props;
+const { currentId = '' } = Astro.props;
 
 const allCalculators = [
   { id: 'placas-solares-es', title: 'Placas Solares y Autoconsumo', desc: 'Paneles, ahorro anual, IRPF 20%-60% y amortización.', href: '/calculadora-placas-solares-autoconsumo' },
@@ -15,7 +15,7 @@ const allCalculators = [
 const related = allCalculators.filter((c) => c.id !== currentId).slice(0, 3);
 ---
 <section class="mt-12 pt-8 border-t border-slate-200 no-print">
-  <h2 class="text-lg font-extrabold text-[#0B1528] mb-4">Otras calculadoras energéticas en España</h2>
+  <h2 class="text-lg font-extrabold text-[#0B1528] mb-4">También te puede interesar</h2>
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
     {related.map((c) => (
       <a href={c.href} class="p-4 rounded-xl border border-slate-200 hover:border-[#16A34A] bg-white transition-colors">

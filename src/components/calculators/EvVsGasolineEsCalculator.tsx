@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { formatCurrency, formatCurrencyCompact, formatNumber } from '../../utils/formatters';
 import BreakdownBar, { ComparisonBars } from '../charts/BreakdownBar';
+import EvolutionChart from './EvolutionChart';
 
 export default function EvVsGasolineEsCalculator() {
   const [annualKm, setAnnualKm] = useState(15000);
@@ -200,6 +201,25 @@ export default function EvVsGasolineEsCalculator() {
             { label: 'Coche Gasolina / Híbrido', value: result.gasAnnualEnergy, color: 'bg-amber-400' },
           ]}
           formatValue={formatCurrency}
+        />
+      </div>
+
+      <div className="lg:col-span-12">
+        <EvolutionChart
+          title={`Punto de equilibrio (Break-Even: ${result.breakEvenYears > 0 ? result.breakEvenYears.toFixed(1) + ' años' : 'inmediato'})`}
+          principalLabel="Sobrecoste inicial recuperado"
+          interestLabel="Ahorro neto acumulado"
+          principalColor="#F59E0B"
+          interestColor="#16A34A"
+          formatValue={formatCurrencyCompact}
+          data={[1, 2, 3, 4, 5, 6, 8, 10].map((y) => {
+            const cumSavings = Math.max(0, result.annualSavings * y);
+            return {
+              label: `Año ${y}`,
+              principal: Math.min(cumSavings, result.upfrontDiff),
+              interest: Math.max(0, cumSavings - result.upfrontDiff),
+            };
+          })}
         />
       </div>
     </div>

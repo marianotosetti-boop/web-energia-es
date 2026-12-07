@@ -5,6 +5,7 @@ import RelatedCalculators from './RelatedCalculators.astro';
 import MethodologySources from './MethodologySources.astro';
 import CalculatorReportBar from './CalculatorReportBar.astro';
 import MobileResultBar from './MobileResultBar.astro';
+import ScenarioABAndAppBridge from './ScenarioABAndAppBridge.astro';
 import { siteConfig } from '../config/site.config';
 import type { AffiliateCategory } from '../types/affiliates';
 
@@ -106,6 +107,7 @@ const jsonLd = [
 
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 pb-24 md:pb-12">
     <CalculatorReportBar calculatorTitle={h1} />
+    <ScenarioABAndAppBridge showAppBridge={false} />
 
     <slot />
 

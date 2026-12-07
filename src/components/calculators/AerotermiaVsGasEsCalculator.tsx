@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { formatCurrency, formatCurrencyCompact } from '../../utils/formatters';
 import BreakdownBar, { ComparisonBars } from '../charts/BreakdownBar';
+import EvolutionChart from './EvolutionChart';
 
 const CLIMATE_ZONES = [
   { id: 'c', label: 'Zona C / Costa mediterránea suave', cop: 4.3 },
@@ -145,6 +146,25 @@ export default function AerotermiaVsGasEsCalculator() {
             { label: 'Bomba de calor Aerotermia', value: result.aerotermiaAnnualSpend, color: 'bg-green-500' },
           ]}
           formatValue={formatCurrency}
+        />
+      </div>
+
+      <div className="lg:col-span-12">
+        <EvolutionChart
+          title={`Ahorro acumulado Aerotermia vs. Gas (retorno est. ${result.paybackYears.toFixed(1)} años)`}
+          principalLabel="Inversión neta recuperada"
+          interestLabel="Ahorro neto acumulado"
+          principalColor="#334155"
+          interestColor="#16A34A"
+          formatValue={formatCurrencyCompact}
+          data={[1, 3, 5, 7, 10, 12, 15].map((y) => {
+            const cumSavings = result.annualSavings * y;
+            return {
+              label: `Año ${y}`,
+              principal: Math.min(cumSavings, result.netCost),
+              interest: Math.max(0, cumSavings - result.netCost),
+            };
+          })}
         />
       </div>
     </div>

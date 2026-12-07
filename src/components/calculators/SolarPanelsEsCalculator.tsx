@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { formatCurrency, formatCurrencyCompact, formatNumber } from '../../utils/formatters';
 import BreakdownBar, { ComparisonBars } from '../charts/BreakdownBar';
+import EvolutionChart from './EvolutionChart';
 
 const SOLAR_REGIONS = [
   { id: 'sur', label: 'Andalucía / Murcia / Extremadura / Canarias', hsp: 1850 },
@@ -218,6 +219,25 @@ export default function SolarPanelsEsCalculator() {
             { label: 'Con autoconsumo solar', value: result.annualBillAfter, color: 'bg-green-500' },
           ]}
           formatValue={formatCurrency}
+        />
+      </div>
+
+      <div className="lg:col-span-12">
+        <EvolutionChart
+          title="Curva de amortización y ahorro acumulado a 25 años"
+          principalLabel="Inversión neta"
+          interestLabel="Beneficio neto acumulado"
+          principalColor="#334155"
+          interestColor="#16A34A"
+          formatValue={formatCurrencyCompact}
+          data={[1, 3, 5, 8, 12, 16, 20, 25].map((y) => {
+            const cumSavings = result.annualBillSavings * y;
+            return {
+              label: `Año ${y}`,
+              principal: Math.min(cumSavings, result.netInvestment),
+              interest: Math.max(0, cumSavings - result.netInvestment),
+            };
+          })}
         />
       </div>
     </div>
