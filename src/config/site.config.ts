@@ -4,8 +4,8 @@ export const currency = 'EUR' as const;
 export const currencySymbol = '€' as const;
 export const brandName = 'FocoEnergía' as const;
 export const brandSubtitle = 'by FocoFinanciero' as const;
-export const domain = 'focoenergiaes.com' as const;
-export const contactEmail = 'contacto@focoenergiaes.com' as const;
+export const domain = 'energia.focofinancieroes.com' as const;
+export const contactEmail = 'contacto@focofinancieroes.com' as const;
 export const legalEntity = 'FocoFinanciero Digital' as const;
 
 export const adsEnabled = true;
