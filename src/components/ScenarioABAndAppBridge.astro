@@ -79,10 +79,11 @@ const { showAppBridge = true } = Astro.props;
     const appLink = document.getElementById('save-panel-app-link');
     if (!root || !pinBtn || !clearBtn || !diffBox || !valAEl || !valBEl || !diffBadge) return;
 
-    const country = root.getAttribute('data-country') || 'CO';
-    const loc = root.getAttribute('data-locale') || 'es-CO';
-    const curr = root.getAttribute('data-currency') || 'COP';
+    const country = root.getAttribute('data-country') || 'MX';
+    const loc = root.getAttribute('data-locale') || 'es-MX';
+    const curr = root.getAttribute('data-currency') || 'MXN';
     let pinnedA = null;
+    let rafTimer = null;
 
     const parseMoney = (txt) => {
       if (!txt) return 0;
@@ -111,6 +112,8 @@ const { showAppBridge = true } = Astro.props;
     const findResultPanel = () => {
       const main = document.querySelector('main');
       if (!main) return null;
+      const explicit = main.querySelector('[data-result-panel="true"]');
+      if (explicit) return explicit;
       const candidates = main.querySelectorAll('div[class*="bg-[#0B1528]"]');
       for (const el of candidates) {
         if (el.id === 'mobile-result-bar') continue;
@@ -123,7 +126,9 @@ const { showAppBridge = true } = Astro.props;
     const getPrimaryMetric = () => {
       const panel = findResultPanel();
       if (!panel) return { text: '', num: 0 };
-      const valNode = panel.querySelector('p.text-3xl, p.text-2xl, p.tabular-nums');
+      const valNode =
+        panel.querySelector('[data-primary-value="true"]') ||
+        panel.querySelector('p.text-3xl, p.text-2xl, p.tabular-nums');
       const text = valNode ? (valNode.textContent || '').trim() : '';
       return { text, num: parseMoney(text) };
     };
@@ -134,7 +139,9 @@ const { showAppBridge = true } = Astro.props;
       const baseUrl = `https://foco-panel-app.pages.dev/?pais=${encodeURIComponent(country)}${targetAmt > 0 ? `&meta=${targetAmt}&monto=${targetAmt}` : ''}`;
 
       if (showAppBridge && appLink) {
-        appLink.setAttribute('href', baseUrl);
+        if (appLink.getAttribute('href') !== baseUrl) {
+          appLink.setAttribute('href', baseUrl);
+        }
         const panel = findResultPanel();
         if (panel) {
           let insideBtn = panel.querySelector('[data-panel-app-btn="true"]');
@@ -147,22 +154,32 @@ const { showAppBridge = true } = Astro.props;
             insideBtn.textContent = 'Guardar en Mi Panel App ↗';
             panel.appendChild(insideBtn);
           }
-          insideBtn.setAttribute('href', baseUrl);
+          if (insideBtn.getAttribute('href') !== baseUrl) {
+            insideBtn.setAttribute('href', baseUrl);
+          }
         }
       }
 
       if (pinnedA !== null) {
-        valBEl.textContent = current.text || fmtMoney(current.num);
+        const nextBText = current.text || fmtMoney(current.num);
+        if (valBEl.textContent !== nextBText) valBEl.textContent = nextBText;
         const diff = current.num - pinnedA.num;
         const sign = diff > 0 ? '+' : '';
-        diffBadge.textContent = `Diferencia: ${sign}${fmtMoney(diff)}`;
-        diffBadge.className =
+        const nextBadgeText = `Diferencia: ${sign}${fmtMoney(diff)}`;
+        if (diffBadge.textContent !== nextBadgeText) diffBadge.textContent = nextBadgeText;
+        const nextCls =
           diff > 0
             ? 'rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-extrabold tabular-nums text-emerald-800'
             : diff < 0
               ? 'rounded-full bg-rose-100 px-2.5 py-1 text-xs font-extrabold tabular-nums text-rose-800'
               : 'rounded-full bg-slate-200 px-2.5 py-1 text-xs font-extrabold tabular-nums text-[#0B1528]';
+        if (diffBadge.className !== nextCls) diffBadge.className = nextCls;
       }
+    };
+
+    const scheduleUpdate = () => {
+      if (rafTimer) clearTimeout(rafTimer);
+      rafTimer = setTimeout(updateLinksAndDiff, 60);
     };
 
     pinBtn.addEventListener('click', () => {
@@ -184,9 +201,13 @@ const { showAppBridge = true } = Astro.props;
 
     const main = document.querySelector('main');
     if (main) {
-      const observer = new MutationObserver(updateLinksAndDiff);
-      observer.observe(main, { childList: true, subtree: true, characterData: true });
+      main.addEventListener('input', scheduleUpdate, true);
+      main.addEventListener('change', scheduleUpdate, true);
+      main.addEventListener('click', (ev) => {
+        if (ev.target && ev.target.closest && ev.target.closest('#scenario-ab-bar')) return;
+        scheduleUpdate();
+      }, true);
     }
-    setTimeout(updateLinksAndDiff, 350);
+    setTimeout(updateLinksAndDiff, 250);
   })();
 </script>
