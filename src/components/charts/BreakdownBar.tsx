@@ -31,39 +31,39 @@ export default function BreakdownBar({ title, segments, formatValue }: Breakdown
   const ariaLabel = `${title}: ${withPct.map((s) => `${s.label} ${formatPct(s.pct)}`).join(', ')}`;
 
   return (
-    <div class="mt-5 rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <p class="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">{title}</p>
+    <div className="mt-5 rounded-xl border border-slate-800 bg-slate-900/50 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">{title}</p>
         {formatValue && total > 0 && (
-          <p class="text-[11px] font-medium text-slate-400 tabular-nums">
-            Total: <span class="text-slate-200">{formatValue(total)}</span>
+          <p className="text-[11px] font-medium text-slate-400 tabular-nums">
+            Total: <span className="text-slate-200">{formatValue(total)}</span>
           </p>
         )}
       </div>
 
       <div
-        class="mt-3 flex h-3 w-full overflow-hidden rounded-full bg-slate-800"
+        className="mt-3 flex h-3 w-full overflow-hidden rounded-full bg-slate-800"
         role="img"
         aria-label={ariaLabel}
       >
         {withPct.map((s) => (
           <div
             key={s.label}
-            class={`h-full ${s.color} transition-all duration-300 ease-out`}
+            className={`h-full ${s.color} transition-all duration-300 ease-out`}
             style={{ width: `${s.pct}%` }}
             title={`${s.label}: ${formatPct(s.pct)}`}
           />
         ))}
       </div>
 
-      <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-slate-300">
+      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-slate-300">
         {withPct.map((s) => (
-          <li key={s.label} class="flex items-center gap-1.5">
-            <span class={`inline-block h-2 w-2 rounded-full ${s.color}`} aria-hidden="true" />
+          <li key={s.label} className="flex items-center gap-1.5">
+            <span className={`inline-block h-2 w-2 rounded-full ${s.color}`} aria-hidden="true" />
             <span>{s.label}</span>
-            <span class="font-semibold text-white tabular-nums">{formatPct(s.pct)}</span>
+            <span className="font-semibold text-white tabular-nums">{formatPct(s.pct)}</span>
             {formatValue && (
-              <span class="text-slate-500 tabular-nums">({formatValue(s.value)})</span>
+              <span className="text-slate-500 tabular-nums">({formatValue(s.value)})</span>
             )}
           </li>
         ))}
@@ -89,27 +89,27 @@ export function ComparisonBars({ title, items, formatValue }: ComparisonBarsProp
   const max = Math.max(...items.map((i) => safe(i.value)), 1);
 
   return (
-    <div class="mt-5 rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-      <p class="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">{title}</p>
-      <div class="mt-3 space-y-3">
+    <div className="mt-5 rounded-xl border border-slate-800 bg-slate-900/50 p-4">
+      <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">{title}</p>
+      <div className="mt-3 space-y-3">
         {items.map((item) => {
           const pct = (safe(item.value) / max) * 100;
           return (
             <div key={item.label}>
-              <div class="flex items-center justify-between gap-2 text-[11px]">
-                <span class="flex items-center gap-1.5 text-slate-300">
-                  <span class={`inline-block h-2 w-2 rounded-full ${item.color}`} aria-hidden="true" />
+              <div className="flex items-center justify-between gap-2 text-[11px]">
+                <span className="flex items-center gap-1.5 text-slate-300">
+                  <span className={`inline-block h-2 w-2 rounded-full ${item.color}`} aria-hidden="true" />
                   {item.label}
                 </span>
-                <span class="font-semibold text-white tabular-nums">{formatValue(item.value)}</span>
+                <span className="font-semibold text-white tabular-nums">{formatValue(item.value)}</span>
               </div>
-              <div class="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+              <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
                 <div
-                  class={`h-full rounded-full ${item.color} transition-all duration-300 ease-out`}
+                  className={`h-full rounded-full ${item.color} transition-all duration-300 ease-out`}
                   style={{ width: `${pct}%` }}
                 />
               </div>
-              {item.caption && <p class="mt-1 text-[10px] text-slate-500">{item.caption}</p>}
+              {item.caption && <p className="mt-1 text-[10px] text-slate-500">{item.caption}</p>}
             </div>
           );
         })}

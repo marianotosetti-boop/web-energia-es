@@ -36,4 +36,26 @@ const faqs = [
   faqs={faqs}
 >
   <ElectricityTariffEsCalculator client:load />
+
+  <div class="no-print mt-8 rounded-2xl border border-green-300 bg-[#0B1528] p-6 text-white shadow-sm">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div>
+        <span class="inline-block rounded-full bg-green-500/20 px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-green-300 uppercase">
+          Nuevo Simulador Avanzado 2.0TD · 2026
+        </span>
+        <h2 class="mt-2 text-base font-extrabold text-white sm:text-lg">
+          ¿Quieres comparar doble potencia (P1/P2), kWh exactos en Punta/Llano/Valle e impuestos?
+        </h2>
+        <p class="mt-1 text-xs leading-relaxed text-slate-300 sm:text-sm">
+          Prueba el comparador profundo PVPC vs. Mercado Libre (Fija 24h y 3 Tramos) con Impuesto Eléctrico 5,1127%, alquiler de contador y descarga en Excel (.xlsx) o PDF.
+        </p>
+      </div>
+      <a
+        href="/comparador-pvpc-vs-mercado-libre-tramos-20td"
+        class="shrink-0 rounded-xl bg-[#16A34A] px-4 py-2.5 text-center text-xs font-extrabold text-white transition hover:bg-green-500"
+      >
+        Abrir Comparador 2.0TD Avanzado →
+      </a>
+    </div>
+  </div>
 </CalculatorLayout>

@@ -36,4 +36,26 @@ const faqs = [
   faqs={faqs}
 >
   <SolarPanelsEsCalculator client:load />
+
+  <div class="no-print mt-8 rounded-2xl border border-amber-300/40 bg-[#0B1528] p-6 text-white shadow-sm">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div>
+        <span class="inline-block rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-amber-300 uppercase">
+          Simulador Provincial 2026 · 50 Provincias + Ceuta y Melilla
+        </span>
+        <h2 class="mt-2 text-base font-extrabold text-white sm:text-lg">
+          Calcula la producción exacta (HSP) y bonificación de IBI + IRPF + CAE en tu provincia
+        </h2>
+        <p class="mt-1 text-xs leading-relaxed text-slate-300 sm:text-sm">
+          Selecciona tu provincia exacta, ajusta el presupuesto por kWp, compensación de excedentes, tabla de flujo a 25 años y descarga tu informe en PDF o Excel (.xlsx).
+        </p>
+      </div>
+      <a
+        href="/calculadora-amortizacion-placas-solares-ayudas-provincia"
+        class="shrink-0 rounded-xl bg-[#16A34A] px-4 py-2.5 text-center text-xs font-extrabold text-white transition hover:bg-green-500"
+      >
+        Calcular por Provincia →
+      </a>
+    </div>
+  </div>
 </CalculatorLayout>

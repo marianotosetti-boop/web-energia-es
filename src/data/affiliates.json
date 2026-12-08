@@ -1,1 +1,78 @@
-[]
+[
+  {
+    "id": "luz-tarifa-fija-sin-permanencia-es",
+    "name": "Comercializadoras de Luz Tarifa Fija 24h (Sin Permanencia)",
+    "category": "luz",
+    "placements": ["luz-20td"],
+    "headline": "0,115 – 0,129 €/kWh ref. las 24h",
+    "badge": "Sin Permanencia · Precio Estable 12m",
+    "bullets": [
+      "Mismo precio por kWh en Punta, Llano y Valle sin mirar el reloj.",
+      "Sin compromiso de permanencia ni servicios de mantenimiento obligatorios.",
+      "Cambio de comercializadora 100% online sin cortes de suministro."
+    ],
+    "ctaLabel": "Comparar Tarifas Fijas 24h",
+    "baseUrl": "https://comparador.cnmc.gob.es/",
+    "isPlaceholderUrl": true,
+    "featured": true,
+    "active": true,
+    "priority": 1
+  },
+  {
+    "id": "luz-discriminacion-horaria-3p-es",
+    "name": "Tarifas 2.0TD con Discriminación Horaria (3 Periodos y VE)",
+    "category": "luz",
+    "placements": ["luz-20td"],
+    "headline": "Valle desde 0,079 – 0,089 €/kWh ref.",
+    "badge": "Ideal Consumo Nocturno / Coche Eléctrico",
+    "bullets": [
+      "Ahorro máximo concentrando lavadora, aerotermia o recarga en tramo P3 Valle.",
+      "Permite contratar doble potencia (más kW baratos en horario nocturno P2).",
+      "Facturación transparente compatible con contador digital telegestionado."
+    ],
+    "ctaLabel": "Ver Ofertas por Tramos 2.0TD",
+    "baseUrl": "https://www.esios.ree.es/es/pvpc",
+    "isPlaceholderUrl": true,
+    "featured": true,
+    "active": true,
+    "priority": 2
+  },
+  {
+    "id": "solar-instaladores-certificados-provincias-es",
+    "name": "Instaladores de Placas Solares Certificados en Tu Provincia",
+    "category": "solar",
+    "placements": ["solar-provincias"],
+    "headline": "Estudio Fotovoltaico Gratis + Gestión IRPF/IBI",
+    "badge": "Llave en Mano · Garantía 25 Años",
+    "bullets": [
+      "Diseño personalizado en tejado con paneles Tier-1 (450W–500W) e inversor híbrido.",
+      "Tramitación incluida de legalización CIE, bonificación municipal de IBI y CEE para IRPF.",
+      "Presupuesto cerrado sin compromiso adaptado a la radiación solar de tu provincia."
+    ],
+    "ctaLabel": "Solicitar Estudio Solar Gratuito",
+    "baseUrl": "https://www.idae.es/ayudas-y-financiacion/para-energias-renovables",
+    "isPlaceholderUrl": true,
+    "featured": true,
+    "active": true,
+    "priority": 1
+  },
+  {
+    "id": "solar-bateria-virtual-excedentes-es",
+    "name": "Comercializadoras con Batería Virtual y Excedentes Solares",
+    "category": "solar",
+    "placements": ["solar-provincias", "luz-20td"],
+    "headline": "Factura hasta 0 € acumulando excedentes",
+    "badge": "Hucha Solar · Segundas Viviendas",
+    "bullets": [
+      "Guarda en euros los excedentes de verano que superen tu consumo mensual.",
+      "Compensa término fijo de potencia, impuestos o la factura de una segunda residencia.",
+      "Compatible con instalaciones fotovoltaicas acogidas a compensación RD 244/2019."
+    ],
+    "ctaLabel": "Comparar Tarifas con Batería Virtual",
+    "baseUrl": "https://comparador.cnmc.gob.es/",
+    "isPlaceholderUrl": true,
+    "featured": false,
+    "active": true,
+    "priority": 2
+  }
+]

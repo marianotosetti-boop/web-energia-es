@@ -36,4 +36,35 @@ const faqs = [
   faqs={faqs}
 >
   <EvVsGasolineEsCalculator client:load />
+
+  <div class="no-print mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+    <a
+      href="/comparador-pvpc-vs-mercado-libre-tramos-20td?perfil=fin_semana_valle"
+      class="group rounded-2xl border border-green-200 bg-green-50/70 p-5 transition hover:border-[#16A34A] hover:shadow-sm"
+    >
+      <span class="text-[11px] font-extrabold tracking-wider text-[#16A34A] uppercase">
+        Recarga Nocturna · Tramo Valle P3
+      </span>
+      <h2 class="mt-1 text-sm font-extrabold text-[#0B1528] group-hover:text-[#16A34A]">
+        Simula tu tarifa 2.0TD con doble potencia P1/P2 para cargar en casa
+      </h2>
+      <p class="mt-1 text-xs text-slate-600">
+        Compara PVPC frente a tarifas libres de 3 periodos para minimizar el coste por kWh nocturno.
+      </p>
+    </a>
+    <a
+      href="/calculadora-amortizacion-placas-solares-ayudas-provincia"
+      class="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-[#16A34A] hover:shadow-sm"
+    >
+      <span class="text-[11px] font-extrabold tracking-wider text-amber-600 uppercase">
+        Carga Solar a 0 €/100 km
+      </span>
+      <h2 class="mt-1 text-sm font-extrabold text-[#0B1528] group-hover:text-[#16A34A]">
+        Amortización de Placas Solares y Ayudas en Tu Provincia
+      </h2>
+      <p class="mt-1 text-xs text-slate-600">
+        Descubre en cuántos años amortizas paneles solares cargando tu vehículo eléctrico en casa.
+      </p>
+    </a>
+  </div>
 </CalculatorLayout>

@@ -1,0 +1,115 @@
+---
+import affiliatesData from '../data/affiliates.json';
+import { siteConfig } from '../config/site.config';
+
+export type ContextualPlacement = 'luz-20td' | 'solar-provincias';
+
+interface CentralizedAffiliateItem {
+  id: string;
+  name: string;
+  category: string;
+  placements: ContextualPlacement[];
+  headline: string;
+  badge: string;
+  bullets: string[];
+  ctaLabel: string;
+  baseUrl: string;
+  isPlaceholderUrl?: boolean;
+  featured?: boolean;
+  active: boolean;
+  priority: number;
+}
+
+export interface Props {
+  placement: ContextualPlacement;
+  title: string;
+  subtitle: string;
+}
+
+const { placement, title, subtitle } = Astro.props;
+
+const items = (affiliatesData as CentralizedAffiliateItem[])
+  .filter((item) => item.active && item.placements.includes(placement))
+  .sort((a, b) => a.priority - b.priority);
+---
+
+{
+  items.length > 0 && (
+    <section
+      aria-label={title}
+      data-affiliate-comparison
+      class="no-print mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-sm sm:p-6"
+    >
+      <div class="flex flex-col gap-2 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <span class="text-[11px] font-extrabold tracking-wider text-[#16A34A] uppercase">
+            Comparativa Comercial · Mercado Energético España
+          </span>
+          <h2 class="mt-0.5 text-lg font-extrabold text-[#0B1528] sm:text-xl">{title}</h2>
+          <p class="mt-0.5 text-xs text-slate-600">{subtitle}</p>
+        </div>
+        <span class="inline-flex w-fit items-center rounded-full bg-amber-50 px-3 py-1 text-[11px] font-bold text-amber-800 border border-amber-200">
+          Transparencia · Enlaces Patrocinados
+        </span>
+      </div>
+
+      <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+        {items.map((offer) => (
+          <article
+            class={`flex flex-col justify-between rounded-2xl border p-5 transition hover:shadow-md ${
+              offer.featured
+                ? 'border-green-300 border-t-4 border-t-[#16A34A] bg-white shadow-sm'
+                : 'border-slate-200 bg-white'
+            }`}
+          >
+            <div>
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <h3 class="text-base font-extrabold text-[#0B1528]">{offer.name}</h3>
+                <span class="rounded-full bg-green-50 px-2.5 py-0.5 text-[11px] font-bold text-[#16A34A] border border-green-200">
+                  {offer.badge}
+                </span>
+              </div>
+
+              <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5">
+                <p class="text-[10px] font-bold tracking-wider text-slate-500 uppercase">
+                  Referencia / Beneficio 2026
+                </p>
+                <p class="mt-0.5 text-lg font-extrabold text-[#16A34A] tabular-nums">
+                  {offer.headline}
+                </p>
+              </div>
+
+              <ul class="mt-3.5 space-y-1.5 text-xs leading-relaxed text-slate-600">
+                {offer.bullets.map((b) => (
+                  <li class="flex items-start gap-2">
+                    <span class="font-extrabold text-[#16A34A]" aria-hidden="true">✓</span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="mt-5 flex flex-col gap-2 border-t border-slate-100 pt-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <span class="text-[10px] font-medium text-slate-400">
+                Condiciones sujetas al proveedor
+              </span>
+              <a
+                href={offer.baseUrl}
+                target="_blank"
+                rel="sponsored nofollow"
+                class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#16A34A] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-green-700"
+              >
+                <span>{offer.ctaLabel}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p class="mt-4 text-[11px] leading-relaxed text-slate-500">
+        {siteConfig.affiliateDisclosure}
+      </p>
+    </section>
+  )
+}

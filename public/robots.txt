@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://energia.focofinancieroes.com/sitemap.xml
 Sitemap: https://energia.focofinancieroes.com/sitemap-index.xml

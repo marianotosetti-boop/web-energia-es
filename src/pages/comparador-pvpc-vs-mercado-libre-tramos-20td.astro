@@ -1,0 +1,90 @@
+---
+import AdSlot from '../components/AdSlot.astro';
+import CalculatorLayout from '../components/CalculatorLayout.astro';
+import ContextualAffiliateBlock from '../components/ContextualAffiliateBlock.astro';
+import PvpcVsFreeMarket20TdCalculator from '../components/calculators/PvpcVsFreeMarket20TdCalculator';
+
+const examples = [
+  {
+    title: 'Perfil "Trabajo en casa" con 4,6 kW y 310 kWh/mes (32% Punta / 33% Llano / 35% Valle)',
+    scenario: 'Comparando PVPC regulado (0,218 / 0,146 / 0,098 €/kWh) frente a Tarifa Fija 24h a 0,124 €/kWh con IEE 5,1127% e IVA 21%.',
+    result: 'La Tarifa Fija 24h reduce la factura en ~115 € - 145 € al año al evitar el sobrecoste del tramo Punta diurno sin necesidad de cambiar horarios.',
+  },
+  {
+    title: 'Hogar con coche eléctrico ("Fin de semana / Valle": 65% consumo nocturno y doble potencia 3,45 / 5,75 kW)',
+    scenario: 'Programación de carga y electrodomésticos de 00:00 a 08:00 y fines de semana.',
+    result: 'Las tarifas de 3 tramos en mercado libre (Valle ~0,086 €/kWh) o el PVPC en meses de alta generación renovable maximizan el ahorro frente al precio único.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Cuáles son exactamente los tramos horarios de la tarifa 2.0TD en España?',
+    answer:
+      'Para suministros de hasta 15 kW en Península, Baleares y Canarias, de lunes a viernes laborables: Punta (P1) es de 10:00 a 14:00 y de 18:00 a 22:00; Llano (P2) es de 08:00 a 10:00, de 14:00 a 18:00 y de 22:00 a 00:00; y Valle (P3) comprende de 00:00 a 08:00 más las 24 horas de sábados, domingos y festivos nacionales (en Ceuta y Melilla Punta y Llano se desplazan 1 hora).',
+  },
+  {
+    question: '¿Cuándo es obligatorio mantenerse en la tarifa regulada PVPC?',
+    answer:
+      'Es imprescindible tener contratada la tarifa regulada PVPC con una Comercializadora de Referencia si eres beneficiario o vas a solicitar el Bono Social Eléctrico (descuentos para consumidores vulnerables, familias numerosas o pensionistas mínimos) y el Bono Social Térmico asociado.',
+  },
+  {
+    question: '¿Cómo se calculan el Impuesto Eléctrico (5,1127%) y el IVA en la factura de la luz?',
+    answer:
+      'Primero se suman el término de potencia, el término de energía consumida y la financiación del Bono Social. Sobre esa suma se aplica el Impuesto Especial sobre la Electricidad (5,1127%, con el mínimo legal de 0,5 €/MWh). Después se añade el alquiler del contador digital (~0,81 €/mes) y sobre el subtotal completo se aplica el IVA vigente (21% general).',
+  },
+  {
+    question: '¿Merece la pena contratar dos potencias distintas (P1 y P2) en la tarifa 2.0TD?',
+    answer:
+      'Sí cuando necesitas mucha potencia solo de madrugada o en fin de semana (por ejemplo, para cargar un coche eléctrico a 7,4 kW). El peaje regulado de potencia en tramo Valle (P2) cuesta apenas unos pocos euros por kW al año, mientras que bajar 1 kW en tramo Punta (P1) ahorra más de 38 € - 45 € anuales con impuestos.',
+  },
+];
+---
+
+<CalculatorLayout
+  calculatorId="pvpc-mercado-libre-20td-es"
+  affiliateCategory="luz"
+  appSchemaType="SoftwareApplication"
+  seoTitle="Comparador PVPC vs. Mercado Libre por Tramos 2.0TD (2026) | FocoEnergía ES"
+  seoDescription="Compara tu factura de luz real en España (peaje 2.0TD): tarifa regulada PVPC vs. Mercado Libre Fija 24h y 3 Periodos con potencia P1/P2, Punta/Llano/Valle, IEE 5,1127% e IVA."
+  h1="Comparador PVPC vs. Mercado Libre por Tramos Horarios 2.0TD"
+  shortDescription="Simula al céntimo tu factura eléctrica mensual y anual en España desglosando potencias P1/P2, consumo en Punta, Llano y Valle, Impuesto Eléctrico (5,1127%), contador e IVA."
+  canonicalPath="/comparador-pvpc-vs-mercado-libre-tramos-20td"
+  formulaTitle="Fórmula oficial de facturación eléctrica 2.0TD en España"
+  formulaExplanation="Calculamos el coste mensual de las potencias P1 y P2, sumamos la energía de cada tramo (P1 Punta, P2 Llano y P3 Valle) más la financiación del Bono Social, aplicamos el Impuesto Especial sobre la Electricidad (5,1127%), sumamos el alquiler del equipo de medida y aplicamos el IVA."
+  formulaExpression="Factura Total = [ (Potencia P1+P2 + Energía P1+P2+P3 + Bono Social) × 1,051127 + Alquiler Contador ] × (1 + IVA)"
+  examples={examples}
+  faqs={faqs}
+>
+  <PvpcVsFreeMarket20TdCalculator client:load />
+
+  <ContextualAffiliateBlock
+    placement="luz-20td"
+    title="Comparar Comercializadoras de Luz 2.0TD y Tarifas sin Permanencia"
+    subtitle="Revisa tarifas fijas 24h, discriminación horaria en 3 periodos y planes con Batería Virtual en el mercado español."
+  />
+
+  <div class="no-print mt-6 rounded-2xl border border-green-200 bg-green-50/70 p-5">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div>
+        <span class="text-[11px] font-extrabold tracking-wider text-[#16A34A] uppercase">
+          Paso siguiente de ahorro estructural
+        </span>
+        <h2 class="mt-1 text-base font-extrabold text-[#0B1528]">
+          ¿Pagas más de 80 €/mes de luz y tienes tejado o comunidad disponible?
+        </h2>
+        <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+          Calcula la rentabilidad exacta de instalar placas solares en tu provincia combinando las horas de sol reales (HSP) con la deducción de IRPF (20%–60%) y la bonificación de IBI de tu ayuntamiento.
+        </p>
+      </div>
+      <a
+        href="/calculadora-amortizacion-placas-solares-ayudas-provincia"
+        class="shrink-0 rounded-xl bg-[#0B1528] px-4 py-2.5 text-center text-xs font-bold text-amber-300 transition hover:bg-[#16A34A] hover:text-white"
+      >
+        Calcular Placas por Provincia →
+      </a>
+    </div>
+  </div>
+
+  <AdSlot slotId="pvpc-20td-mid" />
+</CalculatorLayout>

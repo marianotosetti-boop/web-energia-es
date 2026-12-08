@@ -5,6 +5,8 @@ export interface Props {
 const { currentId = '' } = Astro.props;
 
 const allCalculators = [
+  { id: 'pvpc-mercado-libre-20td-es', title: 'PVPC vs. Mercado Libre 2.0TD', desc: 'Potencia P1/P2, Punta/Llano/Valle, IEE 5,1127% e IVA.', href: '/comparador-pvpc-vs-mercado-libre-tramos-20td' },
+  { id: 'amortizacion-solar-provincia-es', title: 'Amortización Solar por Provincia', desc: '50 provincias + Ceuta/Melilla, IRPF, IBI, CAE y payback 25a.', href: '/calculadora-amortizacion-placas-solares-ayudas-provincia' },
   { id: 'placas-solares-es', title: 'Placas Solares y Autoconsumo', desc: 'Paneles, ahorro anual, IRPF 20%-60% y amortización.', href: '/calculadora-placas-solares-autoconsumo' },
   { id: 'coche-electrico-es', title: 'Coche Eléctrico vs. Gasolina', desc: 'Coste a los 100 km, IRPF 15% y año de equilibrio.', href: '/calculadora-coche-electrico-vs-gasolina' },
   { id: 'tarifa-luz-es', title: 'Tarifa de Luz PVPC vs. Fija', desc: 'Potencia 2.0TD, punta/llano/valle vs. tarifa 24h.', href: '/comparador-tarifa-luz-pvpc-fija' },

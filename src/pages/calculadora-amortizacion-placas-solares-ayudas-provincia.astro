@@ -1,0 +1,90 @@
+---
+import AdSlot from '../components/AdSlot.astro';
+import CalculatorLayout from '../components/CalculatorLayout.astro';
+import ContextualAffiliateBlock from '../components/ContextualAffiliateBlock.astro';
+import SolarProvincePayback2026Calculator from '../components/calculators/SolarProvincePayback2026Calculator';
+
+const examples = [
+  {
+    title: 'Vivienda unifamiliar en Sevilla o Valencia con 120 €/mes de factura eléctrica (4,1 kWp)',
+    scenario: '9 paneles de 455 W, 55% de autoconsumo directo, Batería Virtual, deducción IRPF del 40% y bonificación IBI del 50% durante 4 años.',
+    result: 'Producción superior a 7.000 kWh/año, coste neto reducido por debajo de ~2.800 €, amortización en ~2,8 - 3,3 años y más de 26.000 € de ahorro neto a 25 años.',
+  },
+  {
+    title: 'Vivienda en A Coruña, Asturias o Bizkaia con 105 €/mes de gasto eléctrico (3,6 kWp)',
+    scenario: '8 paneles adaptados a ~1.210 - 1.260 HSP anuales aprovechando bonificación municipal de IBI y deducción fiscal.',
+    result: 'Aun en la cornisa cantábrica, las ayudas fiscales reducen la inversión neta permitiendo amortizar la instalación entre ~4,5 y 5,6 años.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Cuántos kWh produce 1 kWp de placas solares al año según mi provincia en España?',
+    answer:
+      'Depende directamente de las Horas Solares Pico (HSP) efectivas de cada provincia: mientras en provincias del norte como Asturias, Cantabria, Bizkaia o Gipuzkoa 1 kWp genera entre 1.190 y 1.270 kWh anuales, en Madrid o Zaragoza ronda los 1.640 - 1.660 kWh, y en Almería, Sevilla, Huelva, Murcia o Canarias alcanza entre 1.840 y 1.910 kWh/año.',
+  },
+  {
+    question: '¿Cómo funciona la deducción del 20%, 40% o 60% en el IRPF por instalar placas solares?',
+    answer:
+      'Para aplicar la deducción estatal (habitualmente el 40% sobre hasta 7.500 € de base en vivienda habitual, es decir, hasta 3.000 € de devolución fiscal) es obligatorio disponer de dos Certificados de Eficiencia Energética registrados —uno previo y otro posterior a la obra— que acrediten al menos un 30% de reducción de energía primaria no renovable o alcanzar letra A o B, y abonar toda la instalación por banco (nunca en efectivo).',
+  },
+  {
+    question: '¿Qué ayuntamientos ofrecen bonificación en el IBI por autoconsumo solar?',
+    answer:
+      'La mayoría de capitales de provincia y municipios españoles contemplan en sus ordenanzas fiscales bonificaciones de entre el 30% y el 50% de la cuota íntegra del IBI durante 3 a 5 años para viviendas que instalen sistemas de aprovechamiento solar. Conviene verificar el porcentaje exacto y plazo de solicitud en la sede electrónica de tu Ayuntamiento.',
+  },
+  {
+    question: '¿Qué son los Certificados de Ahorro Energético (CAE) en instalaciones residenciales?',
+    answer:
+      'El sistema CAE del MITECO permite monetizar ahorros certificados de energía final vendiéndolos a través de un instalador o sujeto delegado. Antes de combinarlo con la deducción en IRPF, verifica que la base deducible declarada ante Hacienda descuente cualquier subvención o contraprestación directa recibida.',
+  },
+];
+---
+
+<CalculatorLayout
+  calculatorId="amortizacion-solar-provincia-es"
+  affiliateCategory="solar"
+  appSchemaType="SoftwareApplication"
+  seoTitle="Calculadora Amortización Placas Solares y Ayudas por Provincia (2026) | FocoEnergía ES"
+  seoDescription="Calcula la producción solar real en las 50 provincias de España + Ceuta y Melilla, deducción IRPF (20%/40%/60%), bonificación IBI, CAE, años de amortización y ahorro a 25 años."
+  h1="Calculadora de Amortización de Placas Solares y Ayudas por Provincia"
+  shortDescription="Selecciona cualquiera de las 50 provincias de España (más Ceuta y Melilla) para estimar tu producción fotovoltaica real (HSP), deducción IRPF, bonificación de IBI, payback exacto y flujo de caja a 25 años."
+  canonicalPath="/calculadora-amortizacion-placas-solares-ayudas-provincia"
+  formulaTitle="Modelo de producción provincial (HSP), incentivos fiscales y Payback"
+  formulaExplanation="Multiplicamos la potencia instalada (kWp) por las Horas Solares Pico efectivas anuales de tu provincia, valoramos el autoconsumo directo al precio minorista evitado (con IEE e IVA) más la compensación de excedentes, y descontamos del coste bruto la deducción de IRPF, la bonificación plurianual de IBI y el incentivo CAE."
+  formulaExpression="Coste Neto = Coste Instalación − Deducción IRPF − (IBI Anual × %Bonif × Años) − CAE"
+  examples={examples}
+  faqs={faqs}
+>
+  <SolarProvincePayback2026Calculator client:load />
+
+  <ContextualAffiliateBlock
+    placement="solar-provincias"
+    title="Instaladores de Placas Solares Certificados y Tarifas con Batería Virtual"
+    subtitle="Compara estudios fotovoltaicos gratuitos con gestión de deducción IRPF/IBI y comercializadoras con compensación de excedentes."
+  />
+
+  <div class="no-print mt-6 rounded-2xl border border-slate-200 bg-[#0B1528] p-5 text-white">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div>
+        <span class="text-[11px] font-extrabold tracking-wider text-green-400 uppercase">
+          Optimiza también la luz que compras de red
+        </span>
+        <h2 class="mt-1 text-base font-extrabold text-white">
+          ¿Qué tarifa 2.0TD te conviene para las horas nocturnas sin sol?
+        </h2>
+        <p class="mt-1 text-xs leading-relaxed text-slate-300 sm:text-sm">
+          Compara al detalle tu potencia P1/P2 y consumo en Punta, Llano y Valle entre la tarifa regulada PVPC y las ofertas fijas o de 3 tramos del mercado libre.
+        </p>
+      </div>
+      <a
+        href="/comparador-pvpc-vs-mercado-libre-tramos-20td"
+        class="shrink-0 rounded-xl bg-[#16A34A] px-4 py-2.5 text-center text-xs font-bold text-white transition hover:bg-green-500"
+      >
+        Comparar PVPC vs. Libre 2.0TD →
+      </a>
+    </div>
+  </div>
+
+  <AdSlot slotId="solar-provincia-mid" />
+</CalculatorLayout>

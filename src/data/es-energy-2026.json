@@ -1,0 +1,234 @@
+{
+  "year": 2026,
+  "lastReviewed": "2026-12-08",
+  "verificationStatus": "PENDING_HUMAN_VERIFY",
+  "sources": [
+    {
+      "authority": "CNMC (Comisión Nacional de los Mercados y la Competencia)",
+      "document": "Peajes de acceso de transporte y distribución eléctrica 2.0TD (hasta 15 kW)",
+      "url": "https://comparador.cnmc.gob.es/"
+    },
+    {
+      "authority": "MITECO (Ministerio para la Transición Ecológica y el Reto Demográfico)",
+      "document": "Cargos del sistema eléctrico 2026, compensación simplificada de excedentes (RD 244/2019) y sistema CAE",
+      "url": "https://www.miteco.gob.es/"
+    },
+    {
+      "authority": "Red Eléctrica de España (REE / e·sios)",
+      "document": "Estructura horaria PVPC 2.0TD (Punta P1, Llano P2, Valle P3)",
+      "url": "https://www.esios.ree.es/"
+    },
+    {
+      "authority": "IDAE / PVGIS (Comisión Europea) / AEMET",
+      "document": "Atlas de Radiación Solar y Horas Solares Pico (HSP efectivas anuales por provincia en España)",
+      "url": "https://www.idae.es/"
+    },
+    {
+      "authority": "Agencia Tributaria (AEAT)",
+      "document": "Deducciones en el IRPF por obras de mejora de la eficiencia energética de viviendas (20%, 40% y 60%) e impuestos eléctricos (IVA e IEE)",
+      "url": "https://sede.agenciatributaria.gob.es/"
+    }
+  ],
+  "tariff20TD": {
+    "maxPowerKw": 15,
+    "energyPeriods": [
+      {
+        "id": "P1",
+        "name": "Punta (P1)",
+        "schedulePeninsulaBalearesCanarias": "L-V laborables: 10:00–14:00 y 18:00–22:00",
+        "scheduleCeutaMelilla": "L-V laborables: 11:00–15:00 y 19:00–23:00"
+      },
+      {
+        "id": "P2",
+        "name": "Llano (P2)",
+        "schedulePeninsulaBalearesCanarias": "L-V laborables: 08:00–10:00, 14:00–18:00 y 22:00–00:00",
+        "scheduleCeutaMelilla": "L-V laborables: 08:00–11:00, 15:00–19:00 y 23:00–00:00"
+      },
+      {
+        "id": "P3",
+        "name": "Valle (P3)",
+        "schedulePeninsulaBalearesCanarias": "L-V 00:00–08:00 + 24h sábados, domingos y festivos nacionales",
+        "scheduleCeutaMelilla": "L-V 00:00–08:00 + 24h sábados, domingos y festivos nacionales"
+      }
+    ],
+    "powerPeriods": {
+      "P1": {
+        "name": "Potencia Punta/Llano (P1)",
+        "pvpcEurPerKwYear": 30.81,
+        "pvpcEurPerKwDay": 0.08441,
+        "freeMarketRefEurPerKwYear": 34.68,
+        "freeMarketRefEurPerKwDay": 0.09501
+      },
+      "P2": {
+        "name": "Potencia Valle (P2)",
+        "pvpcEurPerKwYear": 1.42,
+        "pvpcEurPerKwDay": 0.00389,
+        "freeMarketRefEurPerKwYear": 4.38,
+        "freeMarketRefEurPerKwDay": 0.012
+      }
+    },
+    "taxesAndRegulatedFees": {
+      "ivaRate": 0.21,
+      "electricitySpecialTaxRate": 0.051127,
+      "electricitySpecialTaxDisplayPct": 5.1127,
+      "meterRentalEurPerMonth": 0.81,
+      "bonoSocialFinancingEurPerMonth": 0.39
+    },
+    "referenceEnergyPricesEurPerKwh": {
+      "pvpc": {
+        "p1Punta": 0.218,
+        "p2Llano": 0.146,
+        "p3Valle": 0.098
+      },
+      "freeFixed24h": {
+        "singleRate": 0.124
+      },
+      "freeThreePeriods": {
+        "p1Punta": 0.189,
+        "p2Llano": 0.132,
+        "p3Valle": 0.086
+      }
+    },
+    "consumptionProfiles": [
+      {
+        "id": "teletrabajo",
+        "label": "Trabajo en casa",
+        "description": "Uso intensivo diurno (climatización, ordenador, cocina en horas punta/llano).",
+        "shareP1Pct": 32,
+        "shareP2Pct": 33,
+        "shareP3Pct": 35
+      },
+      {
+        "id": "fuera_dia",
+        "label": "Fuera todo el día",
+        "description": "Vivienda vacía en horario laboral; consumo concentrado al volver y por la noche.",
+        "shareP1Pct": 24,
+        "shareP2Pct": 28,
+        "shareP3Pct": 48
+      },
+      {
+        "id": "fin_semana_valle",
+        "label": "Fin de semana / Valle",
+        "description": "Electrodomésticos programados de madrugada/fin de semana o carga nocturna de VE.",
+        "shareP1Pct": 15,
+        "shareP2Pct": 20,
+        "shareP3Pct": 65
+      }
+    ]
+  },
+  "solarAndSubsidies": {
+    "systemDefaults": {
+      "panelWatts": 455,
+      "performanceRatio": 0.82,
+      "annualDegradationRate": 0.004,
+      "electricityInflationRate": 0.02,
+      "defaultGridRetailEurPerKwh": 0.175,
+      "defaultSurplusCompensationEurPerKwh": 0.07,
+      "costFormula": {
+        "unifamiliarBaseEur": 1850,
+        "unifamiliarEurPerKwp": 980,
+        "comunidadBaseEur": 1450,
+        "comunidadEurPerKwp": 890
+      }
+    },
+    "irpfDeductions": [
+      {
+        "id": "none",
+        "ratePct": 0,
+        "maxAnnualBaseEur": 0,
+        "maxDeductionEur": 0,
+        "label": "Sin deducción IRPF (0%)",
+        "requirement": "No se tramita CEE previo/posterior o territorio con régimen distinto."
+      },
+      {
+        "id": "irpf20",
+        "ratePct": 20,
+        "maxAnnualBaseEur": 5000,
+        "maxDeductionEur": 1000,
+        "label": "20% IRPF (Reducción ≥7% demanda)",
+        "requirement": "Reducción de al menos un 7% en demanda de calefacción y refrigeración (base máx. 5.000 €)."
+      },
+      {
+        "id": "irpf40",
+        "ratePct": 40,
+        "maxAnnualBaseEur": 7500,
+        "maxDeductionEur": 3000,
+        "label": "40% IRPF (Reducción ≥30% energía primaria o clase A/B)",
+        "requirement": "Tramo más habitual en autoconsumo solar residencial con CEE previo y posterior (base máx. 7.500 €)."
+      },
+      {
+        "id": "irpf60",
+        "ratePct": 60,
+        "maxAnnualBaseEur": 15000,
+        "maxDeductionEur": 9000,
+        "label": "60% IRPF (Rehabilitación edificio residencial)",
+        "requirement": "Actuaciones a nivel de edificio residencial completo con reducción ≥30% o clase A/B (hasta 15.000 € acumulados)."
+      }
+    ],
+    "ibiDefaults": {
+      "typicalAnnualIbiReceiptEur": 550,
+      "defaultBonusPct": 50,
+      "defaultBonusYears": 4
+    },
+    "caeReference": {
+      "enabled": true,
+      "typicalRangeEur": "150 € – 400 €",
+      "defaultEstimateEur": 200,
+      "note": "Los Certificados de Ahorro Energético (CAE) permiten monetizar ahorros certificados de energía final a través de sujetos delegados o comercializadoras. Verifica con tu asesor fiscal su interacción con la base neta deducible en IRPF."
+    }
+  },
+  "provinces": [
+    { "code": "02", "name": "Albacete", "community": "Castilla-La Mancha", "hspAnnual": 1690 },
+    { "code": "03", "name": "Alicante / Alacant", "community": "Comunitat Valenciana", "hspAnnual": 1760 },
+    { "code": "04", "name": "Almería", "community": "Andalucía", "hspAnnual": 1890 },
+    { "code": "01", "name": "Álava / Araba", "community": "País Vasco", "hspAnnual": 1310 },
+    { "code": "33", "name": "Asturias", "community": "Principado de Asturias", "hspAnnual": 1200 },
+    { "code": "05", "name": "Ávila", "community": "Castilla y León", "hspAnnual": 1610 },
+    { "code": "06", "name": "Badajoz", "community": "Extremadura", "hspAnnual": 1790 },
+    { "code": "07", "name": "Illes Balears", "community": "Illes Balears", "hspAnnual": 1670 },
+    { "code": "08", "name": "Barcelona", "community": "Cataluña", "hspAnnual": 1570 },
+    { "code": "48", "name": "Bizkaia", "community": "País Vasco", "hspAnnual": 1210 },
+    { "code": "09", "name": "Burgos", "community": "Castilla y León", "hspAnnual": 1460 },
+    { "code": "10", "name": "Cáceres", "community": "Extremadura", "hspAnnual": 1740 },
+    { "code": "11", "name": "Cádiz", "community": "Andalucía", "hspAnnual": 1840 },
+    { "code": "39", "name": "Cantabria", "community": "Cantabria", "hspAnnual": 1215 },
+    { "code": "12", "name": "Castellón / Castelló", "community": "Comunitat Valenciana", "hspAnnual": 1680 },
+    { "code": "51", "name": "Ceuta", "community": "Ciudad Autónoma de Ceuta", "hspAnnual": 1780 },
+    { "code": "13", "name": "Ciudad Real", "community": "Castilla-La Mancha", "hspAnnual": 1730 },
+    { "code": "14", "name": "Córdoba", "community": "Andalucía", "hspAnnual": 1830 },
+    { "code": "15", "name": "A Coruña", "community": "Galicia", "hspAnnual": 1260 },
+    { "code": "16", "name": "Cuenca", "community": "Castilla-La Mancha", "hspAnnual": 1650 },
+    { "code": "20", "name": "Gipuzkoa", "community": "País Vasco", "hspAnnual": 1190 },
+    { "code": "17", "name": "Girona", "community": "Cataluña", "hspAnnual": 1530 },
+    { "code": "18", "name": "Granada", "community": "Andalucía", "hspAnnual": 1820 },
+    { "code": "19", "name": "Guadalajara", "community": "Castilla-La Mancha", "hspAnnual": 1630 },
+    { "code": "21", "name": "Huelva", "community": "Andalucía", "hspAnnual": 1860 },
+    { "code": "22", "name": "Huesca", "community": "Aragón", "hspAnnual": 1590 },
+    { "code": "23", "name": "Jaén", "community": "Andalucía", "hspAnnual": 1790 },
+    { "code": "24", "name": "León", "community": "Castilla y León", "hspAnnual": 1510 },
+    { "code": "25", "name": "Lleida", "community": "Cataluña", "hspAnnual": 1620 },
+    { "code": "27", "name": "Lugo", "community": "Galicia", "hspAnnual": 1270 },
+    { "code": "28", "name": "Madrid", "community": "Comunidad de Madrid", "hspAnnual": 1660 },
+    { "code": "29", "name": "Málaga", "community": "Andalucía", "hspAnnual": 1830 },
+    { "code": "52", "name": "Melilla", "community": "Ciudad Autónoma de Melilla", "hspAnnual": 1790 },
+    { "code": "30", "name": "Murcia", "community": "Región de Murcia", "hspAnnual": 1840 },
+    { "code": "31", "name": "Navarra", "community": "Comunidad Foral de Navarra", "hspAnnual": 1440 },
+    { "code": "32", "name": "Ourense", "community": "Galicia", "hspAnnual": 1430 },
+    { "code": "34", "name": "Palencia", "community": "Castilla y León", "hspAnnual": 1530 },
+    { "code": "35", "name": "Las Palmas", "community": "Canarias", "hspAnnual": 1910 },
+    { "code": "36", "name": "Pontevedra", "community": "Galicia", "hspAnnual": 1380 },
+    { "code": "26", "name": "La Rioja", "community": "La Rioja", "hspAnnual": 1490 },
+    { "code": "37", "name": "Salamanca", "community": "Castilla y León", "hspAnnual": 1620 },
+    { "code": "38", "name": "Santa Cruz de Tenerife", "community": "Canarias", "hspAnnual": 1890 },
+    { "code": "40", "name": "Segovia", "community": "Castilla y León", "hspAnnual": 1580 },
+    { "code": "41", "name": "Sevilla", "community": "Andalucía", "hspAnnual": 1850 },
+    { "code": "42", "name": "Soria", "community": "Castilla y León", "hspAnnual": 1540 },
+    { "code": "43", "name": "Tarragona", "community": "Cataluña", "hspAnnual": 1630 },
+    { "code": "44", "name": "Teruel", "community": "Aragón", "hspAnnual": 1640 },
+    { "code": "45", "name": "Toledo", "community": "Castilla-La Mancha", "hspAnnual": 1710 },
+    { "code": "46", "name": "Valencia / València", "community": "Comunitat Valenciana", "hspAnnual": 1710 },
+    { "code": "47", "name": "Valladolid", "community": "Castilla y León", "hspAnnual": 1580 },
+    { "code": "49", "name": "Zamora", "community": "Castilla y León", "hspAnnual": 1590 },
+    { "code": "50", "name": "Zaragoza", "community": "Aragón", "hspAnnual": 1640 }
+  ]
+}
