@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /cdn-cgi/
+Disallow: /*?monto=
 
 Sitemap: https://energia.focofinancieroes.com/sitemap.xml
-Sitemap: https://energia.focofinancieroes.com/sitemap-index.xml

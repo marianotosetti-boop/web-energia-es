@@ -61,7 +61,8 @@ const {
   heroImage,
 } = Astro.props;
 
-const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
+const cleanCanonicalPath = (canonicalPath.split(/[?#]/)[0] || '/').replace(/\/+$/, '') || '/';
+const canonicalUrl = new URL(cleanCanonicalPath, siteConfig.siteUrl).toString();
 
 const jsonLd = [
   {

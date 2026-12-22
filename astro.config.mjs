@@ -1,13 +1,13 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
-import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 import cloudflare from "@astrojs/cloudflare";
 
 export default defineConfig({
   site: 'https://energia.focofinancieroes.com',
-  integrations: [react(), sitemap()],
+  trailingSlash: 'never',
+  integrations: [react()],
 
   vite: {
     plugins: [tailwindcss()],

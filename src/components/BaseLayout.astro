@@ -20,7 +20,8 @@ const {
   jsonLd,
 } = Astro.props;
 
-const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
+const cleanCanonicalPath = (canonicalPath.split(/[?#]/)[0] || '/').replace(/\/+$/, '') || '/';
+const canonicalUrl = new URL(cleanCanonicalPath, siteConfig.siteUrl).toString();
 const ogImageUrl = new URL('/og-card.svg', siteConfig.siteUrl).toString();
 const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---

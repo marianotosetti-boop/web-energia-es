@@ -227,11 +227,23 @@ const scenarios = [
     <h2 class="text-xl font-bold text-[#14181F] mb-5">Escenarios rápidos</h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       {scenarios.map((s) => (
-        <a href={s.href} class="editorial-card editorial-card-hover reveal p-4 text-sm font-semibold text-[#14181F] flex items-center justify-between gap-3">
+        <button
+          type="button"
+          data-scenario-href={s.href}
+          class="editorial-card editorial-card-hover reveal p-4 text-sm font-semibold text-[#14181F] flex items-center justify-between gap-3 w-full text-left cursor-pointer"
+        >
           <span>{s.title}</span>
           <span class="text-[#1B4D3E] font-bold shrink-0">→</span>
-        </a>
+        </button>
       ))}
     </div>
   </section>
+  <script is:inline>
+    document.querySelectorAll('[data-scenario-href]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var href = btn.getAttribute('data-scenario-href');
+        if (href) window.location.assign(href);
+      });
+    });
+  </script>
 </BaseLayout>
