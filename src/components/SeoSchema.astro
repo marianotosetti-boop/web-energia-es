@@ -14,7 +14,8 @@ export interface Props {
 }
 
 const { name, description, canonicalPath, faqs = [] } = Astro.props;
-const cleanCanonicalPath = (canonicalPath.split(/[?#]/)[0] || '/').replace(/\/+$/, '') || '/';
+const baseCanonicalPath = (canonicalPath.split(/[?#]/)[0] || '/').replace(/\/+$/, '');
+const cleanCanonicalPath = baseCanonicalPath ? `${baseCanonicalPath}/` : '/';
 const canonicalUrl = new URL(cleanCanonicalPath, siteConfig.siteUrl).toString();
 const homeUrl = new URL('/', siteConfig.siteUrl).toString();
 

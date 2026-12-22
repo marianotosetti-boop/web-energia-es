@@ -16,36 +16,36 @@ const RECOMMENDATIONS: Record<EnergyGoal, EnergyRecommendation> = {
     title: 'Plan ideal: Autoconsumo Solar + Deducción IRPF (20%-60%)',
     summary:
       'Tu vivienda tiene un alto potencial para recortar entre un 55% y un 80% la factura de la luz mediante paneles fotovoltaicos y compensación con Batería Virtual.',
-    calculatorHref: '/calculadora-placas-solares-autoconsumo',
+    calculatorHref: '/calculadora-placas-solares-autoconsumo/',
     calculatorLabel: 'Calcular Placas Solares y Amortización',
-    guideHref: '/guias/rentabilidad-placas-solares-espana-2026',
+    guideHref: '/guias/rentabilidad-placas-solares-espana-2026/',
     guideLabel: 'Leer guía: Rentabilidad placas solares 2026',
   },
   coche: {
     title: 'Plan ideal: Movilidad Eléctrica + Punto de Recarga (IRPF 15%)',
     summary:
       'Con tu kilometraje anual, cargar en casa en tarifa valle reduce el gasto por cada 100 km por debajo de 2 € frente a los casi 10 € de la gasolina.',
-    calculatorHref: '/calculadora-coche-electrico-vs-gasolina',
+    calculatorHref: '/calculadora-coche-electrico-vs-gasolina/',
     calculatorLabel: 'Comparar Coche Eléctrico vs. Gasolina',
-    guideHref: '/guias/cuanto-cuesta-cargar-coche-electrico-casa',
+    guideHref: '/guias/cuanto-cuesta-cargar-coche-electrico-casa/',
     guideLabel: 'Leer guía: Cuánto cuesta cargar en casa',
   },
   tarifa: {
     title: 'Plan ideal: Optimización de Tarifa Eléctrica 2.0TD y Potencia',
     summary:
       'Antes de realizar obras, puedes ahorrar cientos de euros al año cambiando de PVPC a una tarifa fija 24h competitiva o ajustando tu potencia contratada.',
-    calculatorHref: '/comparador-tarifa-luz-pvpc-fija',
+    calculatorHref: '/comparador-tarifa-luz-pvpc-fija/',
     calculatorLabel: 'Comparar Tarifa PVPC vs. Fija',
-    guideHref: '/guias/tarifa-luz-pvpc-vs-fija-espana',
+    guideHref: '/guias/tarifa-luz-pvpc-vs-fija-espana/',
     guideLabel: 'Leer guía: Tarifa PVPC vs. Fija',
   },
   aerotermia: {
     title: 'Plan ideal: Sustituir caldera de gas por Aerotermia eficiente',
     summary:
       'La bomba de calor aerotermia reduce drásticamente el gasto de calefacción y agua caliente en pisos y chalets, además de optar a deducciones de IRPF.',
-    calculatorHref: '/calculadora-aerotermia-vs-gas',
+    calculatorHref: '/calculadora-aerotermia-vs-gas/',
     calculatorLabel: 'Calcular Aerotermia vs. Gas Natural',
-    guideHref: '/guias/aerotermia-pisos-chalets-espana',
+    guideHref: '/guias/aerotermia-pisos-chalets-espana/',
     guideLabel: 'Leer guía: Aerotermia en pisos y chalets',
   },
 };

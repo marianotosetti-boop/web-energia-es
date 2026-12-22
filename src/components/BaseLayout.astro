@@ -20,7 +20,8 @@ const {
   jsonLd,
 } = Astro.props;
 
-const cleanCanonicalPath = (canonicalPath.split(/[?#]/)[0] || '/').replace(/\/+$/, '') || '/';
+const baseCanonicalPath = (canonicalPath.split(/[?#]/)[0] || '/').replace(/\/+$/, '');
+const cleanCanonicalPath = baseCanonicalPath ? `${baseCanonicalPath}/` : '/';
 const canonicalUrl = new URL(cleanCanonicalPath, siteConfig.siteUrl).toString();
 const ogImageUrl = new URL('/og-card.svg', siteConfig.siteUrl).toString();
 const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
@@ -77,21 +78,21 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <BrandLogo />
         <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-5 text-xs font-medium text-[#4B5563]">
-          <a href="/comparador-pvpc-vs-mercado-libre-tramos-20td" class="hover:text-[#1B4D3E] transition-colors">PVPC vs Libre 2.0TD</a>
-          <a href="/calculadora-amortizacion-placas-solares-ayudas-provincia" class="hover:text-[#1B4D3E] transition-colors">Solar Provincias</a>
-          <a href="/calculadora-coche-electrico-vs-gasolina" class="hover:text-[#1B4D3E] transition-colors">Coche Eléctrico</a>
-          <a href="/calculadora-aerotermia-vs-gas" class="hover:text-[#1B4D3E] transition-colors">Aerotermia</a>
-          <a href="/calculadora-bateria-virtual-excedentes" class="hover:text-[#1B4D3E] transition-colors">Batería Virtual</a>
-          <a href="/guias" class="hover:text-[#1B4D3E] transition-colors">Guías</a>
+          <a href="/comparador-pvpc-vs-mercado-libre-tramos-20td/" class="hover:text-[#1B4D3E] transition-colors">PVPC vs Libre 2.0TD</a>
+          <a href="/calculadora-amortizacion-placas-solares-ayudas-provincia/" class="hover:text-[#1B4D3E] transition-colors">Solar Provincias</a>
+          <a href="/calculadora-coche-electrico-vs-gasolina/" class="hover:text-[#1B4D3E] transition-colors">Coche Eléctrico</a>
+          <a href="/calculadora-aerotermia-vs-gas/" class="hover:text-[#1B4D3E] transition-colors">Aerotermia</a>
+          <a href="/calculadora-bateria-virtual-excedentes/" class="hover:text-[#1B4D3E] transition-colors">Batería Virtual</a>
+          <a href="/guias/" class="hover:text-[#1B4D3E] transition-colors">Guías</a>
           <a
-            href="/recomendador"
+            href="/recomendador/"
             class="px-3.5 py-2 rounded-xl bg-[#1B4D3E] hover:bg-[#13382D] text-white font-semibold transition-colors"
           >
             Diagnóstico
           </a>
         </nav>
         <a
-          href="/recomendador"
+          href="/recomendador/"
           class="lg:hidden px-3 py-1.5 rounded-lg bg-[#1B4D3E] hover:bg-[#13382D] text-white text-xs font-semibold"
         >
           Diagnóstico
@@ -115,33 +116,33 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         <div>
           <h3 class="text-xs font-bold uppercase tracking-wider text-[#14181F] mb-3">Calculadoras España</h3>
           <ul class="space-y-2 text-xs">
-            <li><a href="/comparador-pvpc-vs-mercado-libre-tramos-20td" class="text-[#1B4D3E] font-semibold hover:underline">PVPC vs. Mercado Libre 2.0TD</a></li>
-            <li><a href="/calculadora-amortizacion-placas-solares-ayudas-provincia" class="text-[#1B4D3E] font-semibold hover:underline">Placas Solares y Ayudas por Provincia</a></li>
-            <li><a href="/calculadora-placas-solares-autoconsumo" class="hover:text-[#1B4D3E]">Placas Solares e IRPF</a></li>
-            <li><a href="/calculadora-coche-electrico-vs-gasolina" class="hover:text-[#1B4D3E]">Coche Eléctrico vs. Gasolina</a></li>
-            <li><a href="/comparador-tarifa-luz-pvpc-fija" class="hover:text-[#1B4D3E]">Tarifa Luz PVPC vs. Fija</a></li>
-            <li><a href="/calculadora-aerotermia-vs-gas" class="hover:text-[#1B4D3E]">Aerotermia vs. Gas</a></li>
-            <li><a href="/calculadora-bateria-virtual-excedentes" class="hover:text-[#1B4D3E]">Batería Virtual y Excedentes</a></li>
+            <li><a href="/comparador-pvpc-vs-mercado-libre-tramos-20td/" class="text-[#1B4D3E] font-semibold hover:underline">PVPC vs. Mercado Libre 2.0TD</a></li>
+            <li><a href="/calculadora-amortizacion-placas-solares-ayudas-provincia/" class="text-[#1B4D3E] font-semibold hover:underline">Placas Solares y Ayudas por Provincia</a></li>
+            <li><a href="/calculadora-placas-solares-autoconsumo/" class="hover:text-[#1B4D3E]">Placas Solares e IRPF</a></li>
+            <li><a href="/calculadora-coche-electrico-vs-gasolina/" class="hover:text-[#1B4D3E]">Coche Eléctrico vs. Gasolina</a></li>
+            <li><a href="/comparador-tarifa-luz-pvpc-fija/" class="hover:text-[#1B4D3E]">Tarifa Luz PVPC vs. Fija</a></li>
+            <li><a href="/calculadora-aerotermia-vs-gas/" class="hover:text-[#1B4D3E]">Aerotermia vs. Gas</a></li>
+            <li><a href="/calculadora-bateria-virtual-excedentes/" class="hover:text-[#1B4D3E]">Batería Virtual y Excedentes</a></li>
           </ul>
         </div>
 
         <div>
           <h3 class="text-xs font-bold uppercase tracking-wider text-[#14181F] mb-3">Guías y Diagnóstico</h3>
           <ul class="space-y-2 text-xs">
-            <li><a href="/recomendador" class="hover:text-[#1B4D3E]">Diagnóstico Energético</a></li>
-            <li><a href="/guias" class="hover:text-[#1B4D3E]">Guías Prácticas España</a></li>
-            <li><a href="/sobre-nosotros" class="hover:text-[#1B4D3E]">Sobre Nosotros</a></li>
-            <li><a href="/contacto" class="hover:text-[#1B4D3E]">Contacto</a></li>
+            <li><a href="/recomendador/" class="hover:text-[#1B4D3E]">Diagnóstico Energético</a></li>
+            <li><a href="/guias/" class="hover:text-[#1B4D3E]">Guías Prácticas España</a></li>
+            <li><a href="/sobre-nosotros/" class="hover:text-[#1B4D3E]">Sobre Nosotros</a></li>
+            <li><a href="/contacto/" class="hover:text-[#1B4D3E]">Contacto</a></li>
           </ul>
         </div>
 
         <div>
           <h3 class="text-xs font-bold uppercase tracking-wider text-[#14181F] mb-3">Transparencia y Legal</h3>
           <ul class="space-y-2 text-xs">
-            <li><a href="/aviso-legal" class="hover:text-[#1B4D3E]">Aviso Legal (LSSI-CE)</a></li>
-            <li><a href="/divulgacion-afiliados" class="hover:text-[#1B4D3E]">Divulgación de Afiliados</a></li>
-            <li><a href="/politica-privacidad" class="hover:text-[#1B4D3E]">Política de Privacidad</a></li>
-            <li><a href="/politica-cookies" class="hover:text-[#1B4D3E]">Política de Cookies</a></li>
+            <li><a href="/aviso-legal/" class="hover:text-[#1B4D3E]">Aviso Legal (LSSI-CE)</a></li>
+            <li><a href="/divulgacion-afiliados/" class="hover:text-[#1B4D3E]">Divulgación de Afiliados</a></li>
+            <li><a href="/politica-privacidad/" class="hover:text-[#1B4D3E]">Política de Privacidad</a></li>
+            <li><a href="/politica-cookies/" class="hover:text-[#1B4D3E]">Política de Cookies</a></li>
           </ul>
         </div>
       </div>

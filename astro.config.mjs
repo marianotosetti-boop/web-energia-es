@@ -6,7 +6,7 @@ import cloudflare from "@astrojs/cloudflare";
 
 export default defineConfig({
   site: 'https://energia.focofinancieroes.com',
-  trailingSlash: 'never',
+  trailingSlash: 'always',
   integrations: [react()],
 
   vite: {

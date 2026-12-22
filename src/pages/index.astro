@@ -5,7 +5,7 @@ const featuredCalculators = [
   {
     title: 'Comparador PVPC vs. Mercado Libre por Tramos 2.0TD',
     desc: 'Audita tu factura con potencias P1/P2, consumo Punta/Llano/Valle, Impuesto Eléctrico 5,1127%, IVA y exportación PDF/XLSX.',
-    href: '/comparador-pvpc-vs-mercado-libre-tramos-20td',
+    href: '/comparador-pvpc-vs-mercado-libre-tramos-20td/',
     tag: 'Nuevo · Factura 2.0TD',
     image: '/img/tool-luz.webp',
     alt: 'Auditoría de factura eléctrica PVPC frente a mercado libre por tramos horarios 2.0TD',
@@ -13,7 +13,7 @@ const featuredCalculators = [
   {
     title: 'Amortización de Placas Solares y Ayudas por Provincia',
     desc: 'Horas Solares Pico en las 50 provincias + Ceuta y Melilla, deducción IRPF (20%-60%), IBI municipal, CAE y flujo a 25 años.',
-    href: '/calculadora-amortizacion-placas-solares-ayudas-provincia',
+    href: '/calculadora-amortizacion-placas-solares-ayudas-provincia/',
     tag: 'Nuevo · 52 Provincias',
     image: '/img/tool-solar.webp',
     alt: 'Paneles solares fotovoltaicos residenciales y cálculo de rentabilidad provincial',
@@ -21,7 +21,7 @@ const featuredCalculators = [
   {
     title: 'Placas Solares y Autoconsumo',
     desc: 'Paneles recomendados, inversión neta, deducción IRPF (20%-60%), IBI y ahorro a 25 años.',
-    href: '/calculadora-placas-solares-autoconsumo',
+    href: '/calculadora-placas-solares-autoconsumo/',
     tag: 'Solar y Autoconsumo',
     image: '/img/tool-solar.webp',
     alt: 'Instalación solar doméstica y estimación de deducción en IRPF e IBI',
@@ -29,7 +29,7 @@ const featuredCalculators = [
   {
     title: 'Coche Eléctrico vs. Gasolina',
     desc: 'Coste cada 100 km, deducción IRPF 15%, cargador Wallbox y año de equilibrio.',
-    href: '/calculadora-coche-electrico-vs-gasolina',
+    href: '/calculadora-coche-electrico-vs-gasolina/',
     tag: 'Movilidad',
     image: '/img/tool-luz.webp',
     alt: 'Comparativa de consumo eléctrico doméstico frente a combustible tradicional en España',
@@ -40,34 +40,34 @@ const otherCalculators = [
   {
     title: 'Tarifa de Luz: PVPC vs. Fija 24h',
     desc: 'Compara tu potencia contratada y consumo en punta/llano/valle frente a precio fijo.',
-    href: '/comparador-tarifa-luz-pvpc-fija',
+    href: '/comparador-tarifa-luz-pvpc-fija/',
     tag: 'Factura Eléctrica',
   },
   {
     title: 'Aerotermia vs. Caldera de Gas',
     desc: 'Estima el ahorro anual en calefacción y agua caliente según m² y zona climática.',
-    href: '/calculadora-aerotermia-vs-gas',
+    href: '/calculadora-aerotermia-vs-gas/',
     tag: 'Climatización',
   },
   {
     title: 'Batería Virtual y Excedentes',
     desc: 'Calcula cuánto ahorras acumulando tus excedentes solares para pagar potencia o segundas viviendas.',
-    href: '/calculadora-bateria-virtual-excedentes',
+    href: '/calculadora-bateria-virtual-excedentes/',
     tag: 'Excedentes',
   },
 ];
 
 const guides = [
-  { title: 'Rentabilidad real de placas solares en 2026', href: '/guias/rentabilidad-placas-solares-espana-2026', tag: 'Solar' },
-  { title: 'Deducciones IRPF e IBI por autoconsumo', href: '/guias/deducciones-irpf-ibi-autoconsumo-espana', tag: 'Fiscalidad' },
-  { title: 'Cuánto cuesta cargar un coche eléctrico en casa', href: '/guias/cuanto-cuesta-cargar-coche-electrico-casa', tag: 'Movilidad' },
-  { title: 'Tarifa PVPC vs. Tarifa Fija en España', href: '/guias/tarifa-luz-pvpc-vs-fija-espana', tag: 'Luz' },
+  { title: 'Rentabilidad real de placas solares en 2026', href: '/guias/rentabilidad-placas-solares-espana-2026/', tag: 'Solar' },
+  { title: 'Deducciones IRPF e IBI por autoconsumo', href: '/guias/deducciones-irpf-ibi-autoconsumo-espana/', tag: 'Fiscalidad' },
+  { title: 'Cuánto cuesta cargar un coche eléctrico en casa', href: '/guias/cuanto-cuesta-cargar-coche-electrico-casa/', tag: 'Movilidad' },
+  { title: 'Tarifa PVPC vs. Tarifa Fija en España', href: '/guias/tarifa-luz-pvpc-vs-fija-espana/', tag: 'Luz' },
 ];
 
 const scenarios = [
-  { title: '¿Cuánto cuesta instalar 6 placas solares en España?', href: '/calculadora-placas-solares-autoconsumo?monto=110' },
-  { title: 'Comparar coche eléctrico a 15.000 km/año con IRPF 15%', href: '/calculadora-coche-electrico-vs-gasolina?monto=34000' },
-  { title: 'Simular batería virtual con 240 kWh de excedentes', href: '/calculadora-bateria-virtual-excedentes?monto=240' },
+  { title: '¿Cuánto cuesta instalar 6 placas solares en España?', href: '/calculadora-placas-solares-autoconsumo/?monto=110' },
+  { title: 'Comparar coche eléctrico a 15.000 km/año con IRPF 15%', href: '/calculadora-coche-electrico-vs-gasolina/?monto=34000' },
+  { title: 'Simular batería virtual con 240 kWh de excedentes', href: '/calculadora-bateria-virtual-excedentes/?monto=240' },
 ];
 ---
 <BaseLayout
@@ -91,13 +91,13 @@ const scenarios = [
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
             <a
-              href="/calculadora-placas-solares-autoconsumo"
+              href="/calculadora-placas-solares-autoconsumo/"
               class="px-6 py-3.5 rounded-xl bg-[#1B4D3E] hover:bg-[#13382D] text-white font-semibold text-sm transition-colors shadow-xs"
             >
               Simular Placas Solares →
             </a>
             <a
-              href="/recomendador"
+              href="/recomendador/"
               class="px-6 py-3.5 rounded-xl bg-white hover:bg-[#F1EFEA] border border-[#E5E2DA] text-[#14181F] font-semibold text-sm transition-colors"
             >
               Diagnóstico en 4 pasos
@@ -139,7 +139,7 @@ const scenarios = [
         <h2 class="text-2xl sm:text-3xl font-bold text-[#14181F]">Calculadoras de ahorro energético (EUR)</h2>
         <p class="text-sm text-[#4B5563] mt-1">Herramientas precisas adaptadas al mercado eléctrico y fiscal español.</p>
       </div>
-      <a href="/recomendador" class="text-sm font-semibold text-[#1B4D3E] hover:underline shrink-0">
+      <a href="/recomendador/" class="text-sm font-semibold text-[#1B4D3E] hover:underline shrink-0">
         Hacer diagnóstico →
       </a>
     </div>
@@ -210,7 +210,7 @@ const scenarios = [
           <h2 class="text-2xl font-bold text-[#14181F]">Guías prácticas en España</h2>
           <p class="text-sm text-[#4B5563] mt-1">Todo sobre deducciones, tarifas y amortización real.</p>
         </div>
-        <a href="/guias" class="text-sm font-semibold text-[#1B4D3E] hover:underline">Ver las 5 guías →</a>
+        <a href="/guias/" class="text-sm font-semibold text-[#1B4D3E] hover:underline">Ver las 5 guías →</a>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {guides.map((g) => (
