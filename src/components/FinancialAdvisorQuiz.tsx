@@ -60,14 +60,14 @@ export default function FinancialAdvisorQuiz() {
   const rec = RECOMMENDATIONS[goal];
 
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-      <div className="bg-[#0B1528] text-white px-6 py-4 flex items-center justify-between">
-        <span className="text-xs font-bold uppercase tracking-wider text-green-400">
+    <div className="editorial-card overflow-hidden">
+      <div className="border-b border-[#E5E2DA] bg-[#F1EFEA] px-6 py-4 flex items-center justify-between">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#1B4D3E]">
           Diagnóstico de Ahorro Energético · Paso {Math.min(step, 4)} de 4
         </span>
-        <div className="w-32 h-2 bg-white/10 rounded-full overflow-hidden">
+        <div className="w-32 h-2 bg-[#E5E2DA] rounded-full overflow-hidden">
           <div
-            className="h-full bg-[#16A34A] transition-all duration-300"
+            className="h-full bg-[#1B4D3E] transition-all duration-300"
             style={{ width: `${(Math.min(step, 4) / 4) * 100}%` }}
           />
         </div>
@@ -76,7 +76,7 @@ export default function FinancialAdvisorQuiz() {
       <div className="p-6 sm:p-8">
         {step === 1 && (
           <div className="space-y-4">
-            <h2 className="text-xl font-extrabold text-[#0B1528]">1. ¿En qué tipo de vivienda resides en España?</h2>
+            <h2 className="text-xl font-bold text-[#14181F]">1. ¿En qué tipo de vivienda resides en España?</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
                 'Chalet o vivienda unifamiliar',
@@ -91,7 +91,7 @@ export default function FinancialAdvisorQuiz() {
                     setHousing(opt);
                     setStep(2);
                   }}
-                  className="p-4 rounded-xl border border-slate-200 hover:border-[#16A34A] text-left text-sm font-semibold text-slate-700 cursor-pointer"
+                  className="p-4 rounded-xl border border-[#E5E2DA] bg-[#F7F6F2] hover:border-[#1B4D3E] hover:bg-white text-left text-sm font-semibold text-[#14181F] transition-colors cursor-pointer"
                 >
                   {opt}
                 </button>
@@ -102,7 +102,7 @@ export default function FinancialAdvisorQuiz() {
 
         {step === 2 && (
           <div className="space-y-4">
-            <h2 className="text-xl font-extrabold text-[#0B1528]">2. ¿Cuál es tu factura mensual media de luz?</h2>
+            <h2 className="text-xl font-bold text-[#14181F]">2. ¿Cuál es tu factura mensual media de luz?</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {['Menos de 60 € / mes', '60 € - 100 € / mes', '100 € - 180 € / mes', 'Más de 180 € / mes'].map((opt) => (
                 <button
@@ -112,13 +112,13 @@ export default function FinancialAdvisorQuiz() {
                     setBillRange(opt);
                     setStep(3);
                   }}
-                  className="p-4 rounded-xl border border-slate-200 hover:border-[#16A34A] text-left text-sm font-semibold text-slate-700 cursor-pointer"
+                  className="p-4 rounded-xl border border-[#E5E2DA] bg-[#F7F6F2] hover:border-[#1B4D3E] hover:bg-white text-left text-sm font-semibold text-[#14181F] transition-colors cursor-pointer"
                 >
                   {opt}
                 </button>
               ))}
             </div>
-            <button type="button" onClick={() => setStep(1)} className="text-xs font-semibold text-slate-500 cursor-pointer">
+            <button type="button" onClick={() => setStep(1)} className="text-xs font-semibold text-[#4B5563] hover:text-[#14181F] cursor-pointer">
               ← Volver
             </button>
           </div>
@@ -126,7 +126,7 @@ export default function FinancialAdvisorQuiz() {
 
         {step === 3 && (
           <div className="space-y-4">
-            <h2 className="text-xl font-extrabold text-[#0B1528]">3. ¿Qué vehículo utilizas habitualmente?</h2>
+            <h2 className="text-xl font-bold text-[#14181F]">3. ¿Qué vehículo utilizas habitualmente?</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {[
                 'Gasolina o diésel',
@@ -140,13 +140,13 @@ export default function FinancialAdvisorQuiz() {
                     setVehicle(opt);
                     setStep(4);
                   }}
-                  className="p-4 rounded-xl border border-slate-200 hover:border-[#16A34A] text-left text-sm font-semibold text-slate-700 cursor-pointer"
+                  className="p-4 rounded-xl border border-[#E5E2DA] bg-[#F7F6F2] hover:border-[#1B4D3E] hover:bg-white text-left text-sm font-semibold text-[#14181F] transition-colors cursor-pointer"
                 >
                   {opt}
                 </button>
               ))}
             </div>
-            <button type="button" onClick={() => setStep(2)} className="text-xs font-semibold text-slate-500 cursor-pointer">
+            <button type="button" onClick={() => setStep(2)} className="text-xs font-semibold text-[#4B5563] hover:text-[#14181F] cursor-pointer">
               ← Volver
             </button>
           </div>
@@ -154,7 +154,7 @@ export default function FinancialAdvisorQuiz() {
 
         {step === 4 && (
           <div className="space-y-4">
-            <h2 className="text-xl font-extrabold text-[#0B1528]">4. ¿Cuál es tu prioridad principal de ahorro?</h2>
+            <h2 className="text-xl font-bold text-[#14181F]">4. ¿Cuál es tu prioridad principal de ahorro?</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
                 { id: 'solar' as EnergyGoal, label: 'Instalar placas solares y reducir factura' },
@@ -169,13 +169,13 @@ export default function FinancialAdvisorQuiz() {
                     setGoal(opt.id);
                     setStep(5);
                   }}
-                  className="p-4 rounded-xl border border-slate-200 hover:border-[#16A34A] text-left text-sm font-semibold text-slate-700 cursor-pointer"
+                  className="p-4 rounded-xl border border-[#E5E2DA] bg-[#F7F6F2] hover:border-[#1B4D3E] hover:bg-white text-left text-sm font-semibold text-[#14181F] transition-colors cursor-pointer"
                 >
                   {opt.label}
                 </button>
               ))}
             </div>
-            <button type="button" onClick={() => setStep(3)} className="text-xs font-semibold text-slate-500 cursor-pointer">
+            <button type="button" onClick={() => setStep(3)} className="text-xs font-semibold text-[#4B5563] hover:text-[#14181F] cursor-pointer">
               ← Volver
             </button>
           </div>
@@ -183,28 +183,28 @@ export default function FinancialAdvisorQuiz() {
 
         {step >= 5 && (
           <div className="space-y-5">
-            <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-green-50 text-[#16A34A] text-xs font-bold">
+            <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full border border-[#F3DFC4] bg-[#FDF6EC] text-[#C87A19] text-xs font-semibold">
               {housing} · {billRange} · {vehicle}
             </div>
-            <h2 className="text-2xl font-extrabold text-[#0B1528]">{rec.title}</h2>
-            <p className="text-sm text-slate-600 leading-relaxed">{rec.summary}</p>
+            <h2 className="text-2xl font-bold text-[#14181F]">{rec.title}</h2>
+            <p className="text-sm text-[#4B5563] leading-relaxed">{rec.summary}</p>
             <div className="flex flex-wrap gap-3 pt-2">
               <a
                 href={rec.calculatorHref}
-                className="px-5 py-3 rounded-xl bg-[#16A34A] hover:bg-green-700 text-white text-sm font-bold transition-colors"
+                className="px-5 py-3 rounded-xl bg-[#1B4D3E] hover:bg-[#13382D] text-white text-sm font-semibold transition-colors"
               >
                 {rec.calculatorLabel} →
               </a>
               <a
                 href={rec.guideHref}
-                className="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0B1528] text-sm font-bold transition-colors"
+                className="px-5 py-3 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] hover:bg-[#E5E2DA] text-[#14181F] text-sm font-semibold transition-colors"
               >
                 {rec.guideLabel}
               </a>
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="px-4 py-3 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer"
+                className="px-4 py-3 rounded-xl border border-[#E5E2DA] text-xs font-semibold text-[#4B5563] hover:text-[#14181F] cursor-pointer"
               >
                 Reiniciar diagnóstico
               </button>

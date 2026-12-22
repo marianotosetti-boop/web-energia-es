@@ -53,11 +53,11 @@ export default function EvVsGasolineEsCalculator() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div className="lg:col-span-6 space-y-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <div className="lg:col-span-6 space-y-5 editorial-card p-6">
         <div>
-          <div className="flex justify-between text-sm font-semibold text-slate-700 mb-2">
+          <div className="flex justify-between text-sm font-semibold text-[#14181F] mb-2">
             <label htmlFor="ev-km">Kilómetros recorridos al año</label>
-            <span className="text-[#16A34A] font-bold">{formatNumber(annualKm)} km</span>
+            <span className="font-mono text-[#1B4D3E] font-semibold">{formatNumber(annualKm)} km</span>
           </div>
           <input
             id="ev-km"
@@ -67,13 +67,13 @@ export default function EvVsGasolineEsCalculator() {
             step={1000}
             value={annualKm}
             onChange={(e) => setAnnualKm(Number(e.target.value))}
-            className="w-full accent-[#16A34A]"
+            className="w-full accent-[#1B4D3E]"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label htmlFor="ev-kwh" className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label htmlFor="ev-kwh" className="block text-xs font-semibold text-[#14181F] mb-1.5">
               Precio carga doméstica (€/kWh)
             </label>
             <input
@@ -82,11 +82,11 @@ export default function EvVsGasolineEsCalculator() {
               step={0.01}
               value={kwhPrice}
               onChange={(e) => setKwhPrice(Number(e.target.value) || 0)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] font-mono text-sm font-semibold text-[#14181F] focus:bg-white focus:border-[#1B4D3E] focus:outline-none"
             />
           </div>
           <div>
-            <label htmlFor="ev-fuel" className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label htmlFor="ev-fuel" className="block text-xs font-semibold text-[#14181F] mb-1.5">
               Precio gasolina 95 (€/L)
             </label>
             <input
@@ -95,11 +95,11 @@ export default function EvVsGasolineEsCalculator() {
               step={0.02}
               value={fuelPrice}
               onChange={(e) => setFuelPrice(Number(e.target.value) || 0)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] font-mono text-sm font-semibold text-[#14181F] focus:bg-white focus:border-[#1B4D3E] focus:outline-none"
             />
           </div>
           <div>
-            <label htmlFor="ev-price" className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label htmlFor="ev-price" className="block text-xs font-semibold text-[#14181F] mb-1.5">
               Precio coche eléctrico (€)
             </label>
             <input
@@ -108,11 +108,11 @@ export default function EvVsGasolineEsCalculator() {
               step={500}
               value={evPrice}
               onChange={(e) => setEvPrice(Number(e.target.value) || 0)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] font-mono text-sm font-semibold text-[#14181F] focus:bg-white focus:border-[#1B4D3E] focus:outline-none"
             />
           </div>
           <div>
-            <label htmlFor="gas-price" className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label htmlFor="gas-price" className="block text-xs font-semibold text-[#14181F] mb-1.5">
               Precio coche gasolina / híbrido (€)
             </label>
             <input
@@ -121,14 +121,14 @@ export default function EvVsGasolineEsCalculator() {
               step={500}
               value={gasPrice}
               onChange={(e) => setGasPrice(Number(e.target.value) || 0)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] font-mono text-sm font-semibold text-[#14181F] focus:bg-white focus:border-[#1B4D3E] focus:outline-none"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
           <div>
-            <label htmlFor="wb-cost" className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label htmlFor="wb-cost" className="block text-xs font-semibold text-[#14181F] mb-1.5">
               Coste cargador Wallbox (€)
             </label>
             <input
@@ -137,15 +137,15 @@ export default function EvVsGasolineEsCalculator() {
               step={100}
               value={wallboxCost}
               onChange={(e) => setWallboxCost(Number(e.target.value) || 0)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] font-mono text-sm font-semibold text-[#14181F] focus:bg-white focus:border-[#1B4D3E] focus:outline-none"
             />
           </div>
-          <label className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer text-xs font-semibold text-slate-700 mt-4 sm:mt-0">
+          <label className="flex items-center gap-2 p-3 rounded-xl bg-[#F1EFEA] border border-[#E5E2DA] cursor-pointer text-xs font-semibold text-[#4B5563] mt-4 sm:mt-0">
             <input
               type="checkbox"
               checked={applyIrpf15}
               onChange={(e) => setApplyIrpf15(e.target.checked)}
-              className="w-4 h-4 accent-[#16A34A]"
+              className="w-4 h-4 accent-[#1B4D3E]"
             />
             Aplicar deducción IRPF 15% (coche + punto recarga)
           </label>
@@ -154,42 +154,42 @@ export default function EvVsGasolineEsCalculator() {
 
       <div
         data-result-panel="true"
-        className="lg:col-span-6 bg-[#0B1528] text-white p-6 rounded-2xl border border-slate-800 shadow-xl space-y-5"
+        className="lg:col-span-6 editorial-card border-t-4 border-t-[#1B4D3E] p-6 space-y-5"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+        <div className="flex items-start justify-between gap-4 border-b border-[#E5E2DA] pb-5">
           <div>
-            <p data-primary-label="true" className="text-xs font-bold uppercase tracking-wider text-green-400">
+            <p data-primary-label="true" className="text-xs font-semibold uppercase tracking-wider text-[#1B4D3E]">
               Ahorro anual en energía y mantenimiento
             </p>
-            <p data-primary-value="true" className="text-3xl sm:text-4xl font-extrabold tabular-nums text-white mt-1">
+            <p data-primary-value="true" className="font-mono text-3xl sm:text-4xl font-semibold tabular-nums text-[#1B4D3E] mt-1">
               {formatCurrency(result.annualSavings)} / año
             </p>
-            <p className="text-xs text-slate-400 mt-1">
-              Deducción IRPF aplicada: {formatCurrencyCompact(result.irpfEv + result.irpfWallbox)}
+            <p className="text-xs text-[#4B5563] mt-1">
+              Deducción IRPF aplicada: <span className="font-mono font-semibold text-[#14181F]">{formatCurrencyCompact(result.irpfEv + result.irpfWallbox)}</span>
             </p>
           </div>
-          <span className="px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-extrabold">
+          <span className="px-3 py-1.5 rounded-xl bg-[#FDF6EC] border border-[#F3DFC4] text-[#C87A19] font-mono text-xs font-semibold shrink-0">
             Equilibrio: {result.breakEvenYears.toFixed(1)} años
           </span>
         </div>
 
         <div className="grid grid-cols-2 gap-4 text-sm">
-          <div className="bg-white/5 rounded-xl p-3.5 border border-white/10">
-            <span className="text-xs text-slate-400 block">Coste cada 100 km (Eléctrico)</span>
-            <strong className="text-lg font-bold text-green-400 tabular-nums">{formatCurrency(result.evCost100)}</strong>
+          <div className="bg-[#F1EFEA] rounded-xl p-3.5 border border-[#E5E2DA]">
+            <span className="text-xs text-[#4B5563] block">Coste cada 100 km (Eléctrico)</span>
+            <strong className="font-mono text-lg font-semibold text-[#1B4D3E] tabular-nums">{formatCurrency(result.evCost100)}</strong>
           </div>
-          <div className="bg-white/5 rounded-xl p-3.5 border border-white/10">
-            <span className="text-xs text-slate-400 block">Coste cada 100 km (Gasolina)</span>
-            <strong className="text-lg font-bold text-amber-300 tabular-nums">{formatCurrency(result.gasCost100)}</strong>
+          <div className="bg-[#F1EFEA] rounded-xl p-3.5 border border-[#E5E2DA]">
+            <span className="text-xs text-[#4B5563] block">Coste cada 100 km (Gasolina)</span>
+            <strong className="font-mono text-lg font-semibold text-[#C87A19] tabular-nums">{formatCurrency(result.gasCost100)}</strong>
           </div>
         </div>
 
         <BreakdownBar
           title="Desglose de adquisición neta del vehículo eléctrico"
           segments={[
-            { label: 'Vehículo neto', value: evPrice - result.irpfEv, color: 'bg-green-500' },
-            { label: 'Wallbox neto', value: wallboxCost - result.irpfWallbox, color: 'bg-amber-400' },
-            { label: 'Ahorro IRPF 15%', value: result.irpfEv + result.irpfWallbox, color: 'bg-sky-400' },
+            { label: 'Vehículo neto', value: evPrice - result.irpfEv, color: 'bg-[#1B4D3E]' },
+            { label: 'Wallbox neto', value: wallboxCost - result.irpfWallbox, color: 'bg-[#C87A19]' },
+            { label: 'Ahorro IRPF 15%', value: result.irpfEv + result.irpfWallbox, color: 'bg-[#64748B]' },
           ]}
           formatValue={formatCurrencyCompact}
         />
@@ -197,8 +197,8 @@ export default function EvVsGasolineEsCalculator() {
         <ComparisonBars
           title="Gasto anual en combustible / electricidad"
           items={[
-            { label: 'Coche Eléctrico en casa', value: result.evAnnualEnergy, color: 'bg-green-500' },
-            { label: 'Coche Gasolina / Híbrido', value: result.gasAnnualEnergy, color: 'bg-amber-400' },
+            { label: 'Coche Eléctrico en casa', value: result.evAnnualEnergy, color: 'bg-[#1B4D3E]' },
+            { label: 'Coche Gasolina / Híbrido', value: result.gasAnnualEnergy, color: 'bg-[#C87A19]' },
           ]}
           formatValue={formatCurrency}
         />
@@ -209,8 +209,8 @@ export default function EvVsGasolineEsCalculator() {
           title={`Punto de equilibrio (Break-Even: ${result.breakEvenYears > 0 ? result.breakEvenYears.toFixed(1) + ' años' : 'inmediato'})`}
           principalLabel="Sobrecoste inicial recuperado"
           interestLabel="Ahorro neto acumulado"
-          principalColor="#F59E0B"
-          interestColor="#16A34A"
+          principalColor="#C87A19"
+          interestColor="#1B4D3E"
           formatValue={formatCurrencyCompact}
           data={[1, 2, 3, 4, 5, 6, 8, 10].map((y) => {
             const cumSavings = Math.max(0, result.annualSavings * y);

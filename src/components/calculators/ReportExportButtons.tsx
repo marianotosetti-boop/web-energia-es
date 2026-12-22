@@ -41,27 +41,27 @@ export default function ReportExportButtons({ getPayload }: ReportExportButtonsP
   return (
     <div
       aria-label="Exportar informe energético"
-      className="no-print mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:px-5"
+      className="no-print editorial-card mt-6 p-4 sm:px-5"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-extrabold text-[#0B1528]">
+          <p className="text-xs font-bold text-[#14181F]">
             Descarga directa de informe · 100% en tu navegador
           </p>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-[11px] text-[#4B5563]">
             Incluye parámetros elegidos, desglose en euros y sello de energia.focofinancieroes.com
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-bold">
+          <div className="inline-flex rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-0.5 text-[11px] font-semibold">
             <button
               type="button"
               onClick={() => setSheetFormat('xlsx')}
               className={`cursor-pointer rounded-lg px-2.5 py-1 transition ${
                 sheetFormat === 'xlsx'
-                  ? 'bg-[#0B1528] text-white'
-                  : 'text-slate-600 hover:text-[#0B1528]'
+                  ? 'bg-[#1B4D3E] text-white'
+                  : 'text-[#4B5563] hover:text-[#14181F]'
               }`}
               aria-pressed={sheetFormat === 'xlsx'}
             >
@@ -72,8 +72,8 @@ export default function ReportExportButtons({ getPayload }: ReportExportButtonsP
               onClick={() => setSheetFormat('csv')}
               className={`cursor-pointer rounded-lg px-2.5 py-1 transition ${
                 sheetFormat === 'csv'
-                  ? 'bg-[#0B1528] text-white'
-                  : 'text-slate-600 hover:text-[#0B1528]'
+                  ? 'bg-[#1B4D3E] text-white'
+                  : 'text-[#4B5563] hover:text-[#14181F]'
               }`}
               aria-pressed={sheetFormat === 'csv'}
             >
@@ -84,7 +84,7 @@ export default function ReportExportButtons({ getPayload }: ReportExportButtonsP
           <button
             type="button"
             onClick={handleSpreadsheetDownload}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-green-200 bg-green-50 px-3.5 py-2 text-xs font-bold text-[#16A34A] transition hover:border-[#16A34A] hover:bg-green-100"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3.5 py-2 text-xs font-semibold text-[#1B4D3E] transition hover:border-[#1B4D3E] hover:bg-white"
           >
             <span>⬇</span>
             <span>Descargar Reporte .csv/.xlsx</span>
@@ -93,7 +93,7 @@ export default function ReportExportButtons({ getPayload }: ReportExportButtonsP
           <button
             type="button"
             onClick={handlePdfDownload}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#0B1528] px-3.5 py-2 text-xs font-bold text-amber-300 shadow-sm transition hover:bg-[#16A34A] hover:text-white"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#1B4D3E] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#13382D]"
           >
             <span>📄</span>
             <span>Exportar Resumen PDF</span>
@@ -102,7 +102,7 @@ export default function ReportExportButtons({ getPayload }: ReportExportButtonsP
       </div>
 
       {feedback && (
-        <p className="mt-2 text-right text-[11px] font-bold text-[#16A34A]" role="status">
+        <p className="mt-2 text-right text-[11px] font-semibold text-[#1B4D3E]" role="status">
           ✓ {feedback}
         </p>
       )}

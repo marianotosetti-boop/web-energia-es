@@ -1,17 +1,17 @@
 ---
 import { rateAlertWebhookUrl } from '../config/site.config';
 ---
-<section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm my-8 no-print">
+<section class="editorial-card reveal my-8 p-6 no-print">
   <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
     <div class="max-w-xl">
-      <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#16A34A] mb-1.5">
-        <span class="w-2 h-2 rounded-full bg-[#F59E0B]"></span>
+      <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1B4D3E] mb-1.5">
+        <span class="w-2 h-2 rounded-full bg-[#C87A19]"></span>
         Alertas de precio de la luz y subvenciones
       </div>
-      <h3 class="text-lg font-extrabold text-[#0B1528]">
+      <h3 class="text-lg font-bold text-[#14181F]">
         Recibe alertas cuando bajen las tarifas de luz o salgan ayudas
       </h3>
-      <p class="text-sm text-slate-600 mt-1">
+      <p class="text-sm text-[#4B5563] mt-1">
         Te avisamos ante cambios relevantes en tarifas 2.0TD, compensación de excedentes, deducciones IRPF de autoconsumo o ayudas para coche eléctrico y aerotermia en España.
       </p>
     </div>
@@ -22,11 +22,11 @@ import { rateAlertWebhookUrl } from '../config/site.config';
         id="rate-alert-email"
         required
         placeholder="tu@correo.es"
-        class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#16A34A] min-w-[200px]"
+        class="px-3.5 py-2.5 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] text-sm text-[#14181F] focus:bg-white focus:outline-none focus:border-[#1B4D3E] min-w-[200px]"
       />
       <select
         id="rate-alert-topic"
-        class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-[#16A34A]"
+        class="px-3 py-2.5 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] text-sm text-[#14181F] focus:bg-white focus:outline-none focus:border-[#1B4D3E]"
       >
         <option value="Placas Solares e IRPF">Placas Solares e IRPF</option>
         <option value="Tarifas de Luz y Batería Virtual">Tarifas de Luz y Batería Virtual</option>
@@ -34,13 +34,13 @@ import { rateAlertWebhookUrl } from '../config/site.config';
       </select>
       <button
         type="submit"
-        class="px-4 py-2.5 rounded-xl bg-[#16A34A] hover:bg-green-700 text-white text-sm font-bold transition-colors cursor-pointer shrink-0"
+        class="px-4 py-2.5 rounded-xl bg-[#1B4D3E] hover:bg-[#13382D] text-white text-sm font-semibold transition-colors cursor-pointer shrink-0"
       >
         Avisarme
       </button>
     </form>
   </div>
-  <p id="rate-alert-msg" class="hidden text-xs font-semibold text-green-700 mt-3"></p>
+  <p id="rate-alert-msg" class="hidden text-xs font-semibold text-[#1B4D3E] mt-3"></p>
 </section>
 
 <script is:inline define:vars={{ webhookUrl: rateAlertWebhookUrl }}>
@@ -77,7 +77,7 @@ import { rateAlertWebhookUrl } from '../config/site.config';
       }
 
       msgEl.textContent = '¡Listo! Te avisaremos ante cambios en tarifas de luz o subvenciones (' + topic + ').';
-      msgEl.className = 'text-xs font-semibold text-green-700 mt-3';
+      msgEl.className = 'text-xs font-semibold text-[#1B4D3E] mt-3';
       emailInput.value = '';
     });
   })();

@@ -34,35 +34,41 @@ const faqs = [
   formulaExpression="Ahorro Extra BV = Excedentes Sobrantes Aprovechados − Cuota Mensual BV"
   examples={examples}
   faqs={faqs}
+  heroImage={{
+    src: '/img/tool-solar.webp',
+    alt: 'Simulación de compensación de excedentes solares y batería virtual en factura eléctrica',
+    width: 800,
+    height: 450,
+  }}
 >
   <VirtualBatteryEsCalculator client:load />
 
   <div class="no-print mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
     <a
       href="/calculadora-amortizacion-placas-solares-ayudas-provincia"
-      class="group rounded-2xl border border-green-200 bg-green-50/70 p-5 transition hover:border-[#16A34A] hover:shadow-sm"
+      class="editorial-card editorial-card-hover group p-5"
     >
-      <span class="text-[11px] font-extrabold tracking-wider text-[#16A34A] uppercase">
+      <span class="text-[11px] font-bold tracking-wider text-[#1B4D3E] uppercase">
         50 Provincias + Ceuta y Melilla
       </span>
-      <h2 class="mt-1 text-sm font-extrabold text-[#0B1528] group-hover:text-[#16A34A]">
+      <h2 class="mt-1 text-sm font-bold text-[#14181F] group-hover:text-[#1B4D3E]">
         Amortización de Placas Solares y Ayudas (IRPF + IBI + CAE)
       </h2>
-      <p class="mt-1 text-xs text-slate-600">
+      <p class="mt-1 text-xs text-[#4B5563]">
         Calcula tu payback real combinando Batería Virtual con las horas de sol exactas de tu provincia.
       </p>
     </a>
     <a
       href="/comparador-pvpc-vs-mercado-libre-tramos-20td"
-      class="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-[#16A34A] hover:shadow-sm"
+      class="editorial-card editorial-card-hover group p-5"
     >
-      <span class="text-[11px] font-extrabold tracking-wider text-amber-600 uppercase">
+      <span class="text-[11px] font-bold tracking-wider text-[#C87A19] uppercase">
         Factura 2.0TD Completa
       </span>
-      <h2 class="mt-1 text-sm font-extrabold text-[#0B1528] group-hover:text-[#16A34A]">
+      <h2 class="mt-1 text-sm font-bold text-[#14181F] group-hover:text-[#1B4D3E]">
         Comparador PVPC vs. Mercado Libre por Tramos Horarios
       </h2>
-      <p class="mt-1 text-xs text-slate-600">
+      <p class="mt-1 text-xs text-[#4B5563]">
         Audita tu término de potencia P1/P2, consumo Punta/Llano/Valle e impuestos eléctricos.
       </p>
     </a>

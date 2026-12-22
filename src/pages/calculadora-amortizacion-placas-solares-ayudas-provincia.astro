@@ -55,6 +55,12 @@ const faqs = [
   formulaExpression="Coste Neto = Coste Instalación − Deducción IRPF − (IBI Anual × %Bonif × Años) − CAE"
   examples={examples}
   faqs={faqs}
+  heroImage={{
+    src: '/img/tool-solar.webp',
+    alt: 'Amortización de placas solares y deducciones IRPF e IBI por provincia en España',
+    width: 800,
+    height: 450,
+  }}
 >
   <SolarProvincePayback2026Calculator client:load />
 
@@ -64,22 +70,22 @@ const faqs = [
     subtitle="Compara estudios fotovoltaicos gratuitos con gestión de deducción IRPF/IBI y comercializadoras con compensación de excedentes."
   />
 
-  <div class="no-print mt-6 rounded-2xl border border-slate-200 bg-[#0B1528] p-5 text-white">
+  <div class="no-print editorial-card mt-6 border-l-4 border-l-[#1B4D3E] p-5 sm:p-6">
     <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
       <div>
-        <span class="text-[11px] font-extrabold tracking-wider text-green-400 uppercase">
+        <span class="text-[11px] font-bold tracking-wider text-[#C87A19] uppercase">
           Optimiza también la luz que compras de red
         </span>
-        <h2 class="mt-1 text-base font-extrabold text-white">
+        <h2 class="mt-1 text-base font-bold text-[#14181F]">
           ¿Qué tarifa 2.0TD te conviene para las horas nocturnas sin sol?
         </h2>
-        <p class="mt-1 text-xs leading-relaxed text-slate-300 sm:text-sm">
+        <p class="mt-1 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
           Compara al detalle tu potencia P1/P2 y consumo en Punta, Llano y Valle entre la tarifa regulada PVPC y las ofertas fijas o de 3 tramos del mercado libre.
         </p>
       </div>
       <a
         href="/comparador-pvpc-vs-mercado-libre-tramos-20td"
-        class="shrink-0 rounded-xl bg-[#16A34A] px-4 py-2.5 text-center text-xs font-bold text-white transition hover:bg-green-500"
+        class="shrink-0 rounded-xl bg-[#1B4D3E] px-4 py-2.5 text-center text-xs font-semibold text-white transition hover:bg-[#13382D]"
       >
         Comparar PVPC vs. Libre 2.0TD →
       </a>

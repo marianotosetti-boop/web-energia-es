@@ -70,11 +70,11 @@ export default function SolarPanelsEsCalculator() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div className="lg:col-span-6 space-y-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <div className="lg:col-span-6 space-y-5 editorial-card p-6">
         <div>
-          <div className="flex justify-between text-sm font-semibold text-slate-700 mb-2">
+          <div className="flex justify-between text-sm font-semibold text-[#14181F] mb-2">
             <label htmlFor="solar-bill">Factura mensual de luz actual</label>
-            <span className="text-[#16A34A] font-bold">{formatCurrency(monthlyBill)}</span>
+            <span className="font-mono text-[#1B4D3E] font-semibold">{formatCurrency(monthlyBill)}</span>
           </div>
           <input
             id="solar-bill"
@@ -84,14 +84,14 @@ export default function SolarPanelsEsCalculator() {
             step={5}
             value={monthlyBill}
             onChange={(e) => setMonthlyBill(Number(e.target.value))}
-            className="w-full accent-[#16A34A]"
+            className="w-full accent-[#1B4D3E]"
           />
         </div>
 
         <div>
-          <div className="flex justify-between text-sm font-semibold text-slate-700 mb-2">
+          <div className="flex justify-between text-sm font-semibold text-[#14181F] mb-2">
             <label htmlFor="solar-kwh">Consumo eléctrico anual (kWh)</label>
-            <span className="text-[#0B1528] font-bold">{formatNumber(annualKwh)} kWh</span>
+            <span className="font-mono text-[#14181F] font-semibold">{formatNumber(annualKwh)} kWh</span>
           </div>
           <input
             id="solar-kwh"
@@ -101,19 +101,19 @@ export default function SolarPanelsEsCalculator() {
             step={250}
             value={annualKwh}
             onChange={(e) => setAnnualKwh(Number(e.target.value))}
-            className="w-full accent-[#16A34A]"
+            className="w-full accent-[#1B4D3E]"
           />
         </div>
 
         <div>
-          <label htmlFor="solar-region" className="block text-xs font-semibold text-slate-700 mb-1.5">
+          <label htmlFor="solar-region" className="block text-xs font-semibold text-[#14181F] mb-1.5">
             Comunidad Autónoma (horas de sol pico)
           </label>
           <select
             id="solar-region"
             value={regionId}
             onChange={(e) => setRegionId(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] text-sm font-semibold text-[#14181F] focus:bg-white focus:border-[#1B4D3E] focus:outline-none"
           >
             {SOLAR_REGIONS.map((r) => (
               <option key={r.id} value={r.id}>{r.label}</option>
@@ -123,14 +123,14 @@ export default function SolarPanelsEsCalculator() {
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label htmlFor="solar-irpf" className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label htmlFor="solar-irpf" className="block text-xs font-semibold text-[#14181F] mb-1.5">
               Deducción IRPF eficiencia (%)
             </label>
             <select
               id="solar-irpf"
               value={irpfPct}
               onChange={(e) => setIrpfPct(Number(e.target.value))}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] text-sm font-semibold text-[#14181F] focus:bg-white focus:border-[#1B4D3E] focus:outline-none"
             >
               <option value={0}>0% (Sin deducción)</option>
               <option value={20}>20% (Reducción 7% demanda)</option>
@@ -139,7 +139,7 @@ export default function SolarPanelsEsCalculator() {
             </select>
           </div>
           <div>
-            <label htmlFor="solar-ibi" className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label htmlFor="solar-ibi" className="block text-xs font-semibold text-[#14181F] mb-1.5">
               Bonificación IBI anual (€/año)
             </label>
             <input
@@ -150,17 +150,17 @@ export default function SolarPanelsEsCalculator() {
               step={25}
               value={ibiBonusAnnual}
               onChange={(e) => setIbiBonusAnnual(Number(e.target.value) || 0)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] font-mono text-sm font-semibold text-[#14181F] focus:bg-white focus:border-[#1B4D3E] focus:outline-none"
             />
           </div>
         </div>
 
-        <label className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer text-xs font-semibold text-slate-700">
+        <label className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F1EFEA] border border-[#E5E2DA] cursor-pointer text-xs font-semibold text-[#4B5563]">
           <input
             type="checkbox"
             checked={withBattery}
             onChange={(e) => setWithBattery(e.target.checked)}
-            className="w-4 h-4 accent-[#16A34A]"
+            className="w-4 h-4 accent-[#1B4D3E]"
           />
           Incluir batería física de litio (+3.400 € aprox., eleva el autoconsumo al ~78%)
         </label>
@@ -168,46 +168,46 @@ export default function SolarPanelsEsCalculator() {
 
       <div
         data-result-panel="true"
-        className="lg:col-span-6 bg-[#0B1528] text-white p-6 rounded-2xl border border-slate-800 shadow-xl space-y-5"
+        className="lg:col-span-6 editorial-card border-t-4 border-t-[#1B4D3E] p-6 space-y-5"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+        <div className="flex items-start justify-between gap-4 border-b border-[#E5E2DA] pb-5">
           <div>
-            <p data-primary-label="true" className="text-xs font-bold uppercase tracking-wider text-green-400">
+            <p data-primary-label="true" className="text-xs font-semibold uppercase tracking-wider text-[#1B4D3E]">
               Ahorro neto estimado a 25 años
             </p>
-            <p data-primary-value="true" className="text-3xl sm:text-4xl font-extrabold tabular-nums text-white mt-1">
+            <p data-primary-value="true" className="font-mono text-3xl sm:text-4xl font-semibold tabular-nums text-[#1B4D3E] mt-1">
               {formatCurrencyCompact(result.savings25Years)}
             </p>
-            <p className="text-xs text-slate-400 mt-1">
-              Instalación recomendada: <strong className="text-white">{result.panels} paneles</strong> ({result.installedKwp.toFixed(2)} kWp)
+            <p className="text-xs text-[#4B5563] mt-1">
+              Instalación recomendada: <strong className="font-mono text-[#14181F]">{result.panels} paneles</strong> (<span className="font-mono">{result.installedKwp.toFixed(2)} kWp</span>)
             </p>
           </div>
-          <span className="px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-extrabold">
+          <span className="px-3 py-1.5 rounded-xl bg-[#FDF6EC] border border-[#F3DFC4] text-[#C87A19] font-mono text-xs font-semibold shrink-0">
             Amortización: {result.paybackYears.toFixed(1)} años
           </span>
         </div>
 
         <div className="grid grid-cols-3 gap-3 text-xs">
-          <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <span className="text-slate-400 block">Ahorro anual luz</span>
-            <strong className="text-sm font-bold text-green-400">{formatCurrency(result.annualBillSavings)}</strong>
+          <div className="bg-[#F1EFEA] rounded-xl p-3 border border-[#E5E2DA]">
+            <span className="text-[#4B5563] block">Ahorro anual luz</span>
+            <strong className="font-mono text-sm font-semibold text-[#1B4D3E]">{formatCurrency(result.annualBillSavings)}</strong>
           </div>
-          <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <span className="text-slate-400 block">Inversión neta</span>
-            <strong className="text-sm font-bold text-white">{formatCurrencyCompact(result.netInvestment)}</strong>
+          <div className="bg-[#F1EFEA] rounded-xl p-3 border border-[#E5E2DA]">
+            <span className="text-[#4B5563] block">Inversión neta</span>
+            <strong className="font-mono text-sm font-semibold text-[#14181F]">{formatCurrencyCompact(result.netInvestment)}</strong>
           </div>
-          <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-            <span className="text-slate-400 block">Ahorro IRPF + IBI</span>
-            <strong className="text-sm font-bold text-amber-300">{formatCurrencyCompact(result.irpfDeduction + result.ibi5Years)}</strong>
+          <div className="bg-[#F1EFEA] rounded-xl p-3 border border-[#E5E2DA]">
+            <span className="text-[#4B5563] block">Ahorro IRPF + IBI</span>
+            <strong className="font-mono text-sm font-semibold text-[#C87A19]">{formatCurrencyCompact(result.irpfDeduction + result.ibi5Years)}</strong>
           </div>
         </div>
 
         <BreakdownBar
           title="Financiación efectiva de la instalación"
           segments={[
-            { label: 'Coste neto asumido', value: result.netInvestment, color: 'bg-green-500' },
-            { label: 'Deducción IRPF', value: result.irpfDeduction, color: 'bg-amber-400' },
-            { label: 'Bonificación IBI (5 años)', value: result.ibi5Years, color: 'bg-sky-400' },
+            { label: 'Coste neto asumido', value: result.netInvestment, color: 'bg-[#1B4D3E]' },
+            { label: 'Deducción IRPF', value: result.irpfDeduction, color: 'bg-[#C87A19]' },
+            { label: 'Bonificación IBI (5 años)', value: result.ibi5Years, color: 'bg-[#64748B]' },
           ]}
           formatValue={formatCurrencyCompact}
         />
@@ -215,8 +215,8 @@ export default function SolarPanelsEsCalculator() {
         <ComparisonBars
           title="Gasto eléctrico anual (antes vs. con placas)"
           items={[
-            { label: 'Sin placas solares', value: result.annualBillBefore, color: 'bg-rose-500' },
-            { label: 'Con autoconsumo solar', value: result.annualBillAfter, color: 'bg-green-500' },
+            { label: 'Sin placas solares', value: result.annualBillBefore, color: 'bg-rose-600' },
+            { label: 'Con autoconsumo solar', value: result.annualBillAfter, color: 'bg-[#1B4D3E]' },
           ]}
           formatValue={formatCurrency}
         />
@@ -227,8 +227,8 @@ export default function SolarPanelsEsCalculator() {
           title="Curva de amortización y ahorro acumulado a 25 años"
           principalLabel="Inversión neta"
           interestLabel="Beneficio neto acumulado"
-          principalColor="#334155"
-          interestColor="#16A34A"
+          principalColor="#64748B"
+          interestColor="#1B4D3E"
           formatValue={formatCurrencyCompact}
           data={[1, 3, 5, 8, 12, 16, 20, 25].map((y) => {
             const cumSavings = result.annualBillSavings * y;

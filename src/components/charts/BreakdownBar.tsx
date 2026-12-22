@@ -1,13 +1,13 @@
 /**
- * Barras visuales proporcionales (sin dependencias) para paneles de resultados oscuros.
+ * Barras visuales proporcionales (sin dependencias) en estética editorial clara.
  * - BreakdownBar: barra horizontal segmentada con leyenda (puntos de color + porcentajes).
- * - ComparisonBars: barras comparativas entre la mejor opciÃ³n y una alternativa.
+ * - ComparisonBars: barras comparativas entre la mejor opción y una alternativa.
  */
 
 export interface BreakdownSegment {
   label: string;
   value: number;
-  /** Clase Tailwind de color de fondo, p. ej. 'bg-emerald-400' */
+  /** Clase Tailwind de color de fondo, p. ej. 'bg-[#1B4D3E]' */
   color: string;
 }
 
@@ -31,18 +31,18 @@ export default function BreakdownBar({ title, segments, formatValue }: Breakdown
   const ariaLabel = `${title}: ${withPct.map((s) => `${s.label} ${formatPct(s.pct)}`).join(', ')}`;
 
   return (
-    <div className="mt-5 rounded-xl border border-slate-800 bg-slate-900/50 p-4">
+    <div className="mt-5 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">{title}</p>
+        <p className="text-[11px] font-semibold tracking-wider text-[#4B5563] uppercase">{title}</p>
         {formatValue && total > 0 && (
-          <p className="text-[11px] font-medium text-slate-400 tabular-nums">
-            Total: <span className="text-slate-200">{formatValue(total)}</span>
+          <p className="font-mono text-[11px] font-medium text-[#4B5563] tabular-nums">
+            Total: <span className="font-semibold text-[#14181F]">{formatValue(total)}</span>
           </p>
         )}
       </div>
 
       <div
-        className="mt-3 flex h-3 w-full overflow-hidden rounded-full bg-slate-800"
+        className="mt-3 flex h-3 w-full overflow-hidden rounded-full bg-[#E5E2DA]"
         role="img"
         aria-label={ariaLabel}
       >
@@ -56,14 +56,14 @@ export default function BreakdownBar({ title, segments, formatValue }: Breakdown
         ))}
       </div>
 
-      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-slate-300">
+      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-[#4B5563]">
         {withPct.map((s) => (
           <li key={s.label} className="flex items-center gap-1.5">
             <span className={`inline-block h-2 w-2 rounded-full ${s.color}`} aria-hidden="true" />
             <span>{s.label}</span>
-            <span className="font-semibold text-white tabular-nums">{formatPct(s.pct)}</span>
+            <span className="font-mono font-semibold text-[#14181F] tabular-nums">{formatPct(s.pct)}</span>
             {formatValue && (
-              <span className="text-slate-500 tabular-nums">({formatValue(s.value)})</span>
+              <span className="font-mono text-[#4B5563] tabular-nums">({formatValue(s.value)})</span>
             )}
           </li>
         ))}
@@ -89,27 +89,27 @@ export function ComparisonBars({ title, items, formatValue }: ComparisonBarsProp
   const max = Math.max(...items.map((i) => safe(i.value)), 1);
 
   return (
-    <div className="mt-5 rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-      <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">{title}</p>
+    <div className="mt-5 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4">
+      <p className="text-[11px] font-semibold tracking-wider text-[#4B5563] uppercase">{title}</p>
       <div className="mt-3 space-y-3">
         {items.map((item) => {
           const pct = (safe(item.value) / max) * 100;
           return (
             <div key={item.label}>
               <div className="flex items-center justify-between gap-2 text-[11px]">
-                <span className="flex items-center gap-1.5 text-slate-300">
+                <span className="flex items-center gap-1.5 text-[#14181F] font-medium">
                   <span className={`inline-block h-2 w-2 rounded-full ${item.color}`} aria-hidden="true" />
                   {item.label}
                 </span>
-                <span className="font-semibold text-white tabular-nums">{formatValue(item.value)}</span>
+                <span className="font-mono font-semibold text-[#14181F] tabular-nums">{formatValue(item.value)}</span>
               </div>
-              <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+              <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-[#E5E2DA]">
                 <div
                   className={`h-full rounded-full ${item.color} transition-all duration-300 ease-out`}
                   style={{ width: `${pct}%` }}
                 />
               </div>
-              {item.caption && <p className="mt-1 text-[10px] text-slate-500">{item.caption}</p>}
+              {item.caption && <p className="mt-1 text-[10px] text-[#4B5563]">{item.caption}</p>}
             </div>
           );
         })}

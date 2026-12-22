@@ -9,15 +9,15 @@ export default function AffiliateTable({ offers }: Props) {
   const activeOffers = offers.filter((o) => o.activo && o.estado === 'activo');
   if (activeOffers.length === 0) {
     return (
-      <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+      <div className="p-4 rounded-xl bg-[#F1EFEA] border border-[#E5E2DA] text-xs text-[#4B5563]">
         Próximamente habilitaremos proveedores e instaladores verificados en España para esta categoría.
       </div>
     );
   }
   return (
-    <div className="overflow-x-auto border border-slate-200 rounded-xl">
+    <div className="overflow-x-auto border border-[#E5E2DA] rounded-xl">
       <table className="w-full text-left text-sm">
-        <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+        <thead className="bg-[#F1EFEA] border-b border-[#E5E2DA] text-xs uppercase text-[#4B5563]">
           <tr>
             <th className="px-4 py-3">Proveedor</th>
             <th className="px-4 py-3">Beneficio / Estudio</th>
@@ -25,18 +25,18 @@ export default function AffiliateTable({ offers }: Props) {
             <th className="px-4 py-3"></th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-200 bg-white">
+        <tbody className="divide-y divide-[#E5E2DA] bg-white">
           {activeOffers.map((o) => (
-            <tr key={o.id}>
-              <td className="px-4 py-3 font-bold text-[#0B1528]">{o.nombre}</td>
-              <td className="px-4 py-3 text-[#16A34A] font-semibold">{o.tasaOBeneficio}</td>
-              <td className="px-4 py-3 text-slate-600 text-xs">{o.requisitoClave}</td>
+            <tr key={o.id} className="hover:bg-[#F7F6F2]">
+              <td className="px-4 py-3 font-bold text-[#14181F]">{o.nombre}</td>
+              <td className="px-4 py-3 font-mono text-[#1B4D3E] font-semibold">{o.tasaOBeneficio}</td>
+              <td className="px-4 py-3 text-[#4B5563] text-xs">{o.requisitoClave}</td>
               <td className="px-4 py-3 text-right">
                 <a
                   href={o.urlDestino}
                   target="_blank"
                   rel="noopener noreferrer sponsored"
-                  className="px-3 py-1.5 rounded-lg bg-[#16A34A] text-white text-xs font-bold"
+                  className="px-3 py-1.5 rounded-lg bg-[#1B4D3E] hover:bg-[#13382D] text-white text-xs font-semibold transition-colors"
                 >
                   Solicitar →
                 </a>

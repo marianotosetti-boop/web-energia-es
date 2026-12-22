@@ -372,16 +372,16 @@ export default function PvpcVsFreeMarket20TdCalculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* COLUMNA IZQUIERDA: INPUTS */}
-        <div className="lg:col-span-5 space-y-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <div className="border-b border-slate-100 pb-2.5">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#16A34A]">
+        <div className="lg:col-span-5 space-y-5 editorial-card p-6">
+          <div className="border-b border-[#E5E2DA] pb-2.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#1B4D3E]">
               1. Potencia Contratada 2.0TD (Hasta 15 kW)
             </span>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="t20-p1" className="block text-xs font-semibold text-slate-700 mb-1">
+              <label htmlFor="t20-p1" className="block text-xs font-semibold text-[#14181F] mb-1">
                 Potencia Punta P1 (kW)
               </label>
               <input
@@ -392,11 +392,11 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                 step={0.15}
                 value={powerP1Kw}
                 onChange={(e) => setPowerP1Kw(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold tabular-nums"
+                className="w-full px-3 py-2 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] font-mono text-sm font-semibold text-[#14181F] tabular-nums focus:bg-white focus:border-[#1B4D3E] focus:outline-none"
               />
             </div>
             <div>
-              <label htmlFor="t20-p2" className="block text-xs font-semibold text-slate-700 mb-1">
+              <label htmlFor="t20-p2" className="block text-xs font-semibold text-[#14181F] mb-1">
                 Potencia Valle P2 (kW)
               </label>
               <input
@@ -407,22 +407,22 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                 step={0.15}
                 value={powerP2Kw}
                 onChange={(e) => setPowerP2Kw(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold tabular-nums"
+                className="w-full px-3 py-2 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] font-mono text-sm font-semibold text-[#14181F] tabular-nums focus:bg-white focus:border-[#1B4D3E] focus:outline-none"
               />
             </div>
           </div>
 
-          <div className="border-t border-slate-100 pt-4">
+          <div className="border-t border-[#E5E2DA] pt-4">
             <div className="flex items-center justify-between gap-2 mb-2.5">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#16A34A]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#1B4D3E]">
                 2. Consumo Mensual por Tramos Horarios
               </span>
-              <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-bold">
+              <div className="inline-flex rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] p-0.5 text-[11px] font-semibold">
                 <button
                   type="button"
                   onClick={() => setInputMode('profile')}
                   className={`cursor-pointer rounded-md px-2 py-1 transition ${
-                    inputMode === 'profile' ? 'bg-[#0B1528] text-white' : 'text-slate-600'
+                    inputMode === 'profile' ? 'bg-[#1B4D3E] text-white' : 'text-[#4B5563]'
                   }`}
                 >
                   Perfiles
@@ -431,7 +431,7 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                   type="button"
                   onClick={() => setInputMode('direct_kwh')}
                   className={`cursor-pointer rounded-md px-2 py-1 transition ${
-                    inputMode === 'direct_kwh' ? 'bg-[#0B1528] text-white' : 'text-slate-600'
+                    inputMode === 'direct_kwh' ? 'bg-[#1B4D3E] text-white' : 'text-[#4B5563]'
                   }`}
                 >
                   kWh directos
@@ -442,9 +442,9 @@ export default function PvpcVsFreeMarket20TdCalculator() {
             {inputMode === 'profile' ? (
               <div className="space-y-4">
                 <div>
-                  <div className="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                  <div className="flex justify-between text-xs font-semibold text-[#14181F] mb-1">
                     <label htmlFor="t20-total-kwh">Consumo mensual total (kWh/mes)</label>
-                    <span className="font-extrabold text-[#16A34A] tabular-nums">
+                    <span className="font-mono font-semibold text-[#1B4D3E] tabular-nums">
                       {formatNumber(sim.totalKwhMonth)} kWh
                     </span>
                   </div>
@@ -456,7 +456,7 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                     step={10}
                     value={totalMonthlyKwh}
                     onChange={(e) => setTotalMonthlyKwh(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold tabular-nums mb-1.5"
+                    className="w-full px-3 py-2 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] font-mono text-sm font-semibold text-[#14181F] tabular-nums mb-1.5 focus:bg-white focus:border-[#1B4D3E] focus:outline-none"
                   />
                   <input
                     type="range"
@@ -465,13 +465,13 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                     step={10}
                     value={Math.min(1200, Math.max(60, totalMonthlyKwh || 60))}
                     onChange={(e) => setTotalMonthlyKwh(Number(e.target.value))}
-                    className="w-full accent-[#16A34A]"
+                    className="w-full accent-[#1B4D3E]"
                     aria-label="Deslizador de consumo mensual total"
                   />
                 </div>
 
                 <div>
-                  <span className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  <span className="block text-xs font-semibold text-[#14181F] mb-1.5">
                     Hábito de consumo rápido (editable):
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
@@ -482,12 +482,12 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                         onClick={() => handleSelectProfile(prof.id)}
                         className={`cursor-pointer rounded-xl border px-2.5 py-2 text-left transition ${
                           selectedProfileId === prof.id
-                            ? 'border-[#16A34A] bg-green-50/80 text-[#0B1528] ring-1 ring-[#16A34A]'
-                            : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                            ? 'border-[#1B4D3E] bg-[#1B4D3E] text-white'
+                            : 'border-[#E5E2DA] bg-[#F1EFEA] text-[#14181F] hover:border-[#1B4D3E]'
                         }`}
                       >
-                        <span className="block text-[11px] font-extrabold">{prof.label}</span>
-                        <span className="block text-[10px] text-slate-500 tabular-nums">
+                        <span className="block text-[11px] font-bold">{prof.label}</span>
+                        <span className={`block font-mono text-[10px] tabular-nums ${selectedProfileId === prof.id ? 'text-[#F3DFC4]' : 'text-[#4B5563]'}`}>
                           {prof.shareP1Pct}/{prof.shareP2Pct}/{prof.shareP3Pct}%
                         </span>
                       </button>
@@ -507,11 +507,11 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                       max={100}
                       value={shareP1}
                       onChange={(e) => setShareP1(Number(e.target.value))}
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold tabular-nums"
+                      className="mt-1 w-full rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-1.5 font-mono text-xs font-semibold text-[#14181F] tabular-nums"
                     />
                   </div>
                   <div>
-                    <label htmlFor="t20-sh2" className="block text-[11px] font-semibold text-amber-700">
+                    <label htmlFor="t20-sh2" className="block text-[11px] font-semibold text-[#C87A19]">
                       % Llano P2
                     </label>
                     <input
@@ -521,11 +521,11 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                       max={100}
                       value={shareP2}
                       onChange={(e) => setShareP2(Number(e.target.value))}
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold tabular-nums"
+                      className="mt-1 w-full rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-1.5 font-mono text-xs font-semibold text-[#14181F] tabular-nums"
                     />
                   </div>
                   <div>
-                    <label htmlFor="t20-sh3" className="block text-[11px] font-semibold text-[#16A34A]">
+                    <label htmlFor="t20-sh3" className="block text-[11px] font-semibold text-[#1B4D3E]">
                       % Valle P3
                     </label>
                     <input
@@ -535,19 +535,19 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                       max={100}
                       value={shareP3}
                       onChange={(e) => setShareP3(Number(e.target.value))}
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold tabular-nums"
+                      className="mt-1 w-full rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-1.5 font-mono text-xs font-semibold text-[#14181F] tabular-nums"
                     />
                   </div>
                 </div>
               </div>
             ) : (
               <div className="space-y-3">
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-[#4B5563]">
                   Introduce los kWh exactos que figuran en tu última factura mensual:
                 </p>
                 <div className="grid grid-cols-3 gap-2">
                   <div>
-                    <label htmlFor="t20-kwh1" className="block text-[11px] font-bold text-rose-700">
+                    <label htmlFor="t20-kwh1" className="block text-[11px] font-semibold text-rose-700">
                       Punta P1 (kWh)
                     </label>
                     <input
@@ -557,11 +557,11 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                       max={2000}
                       value={directKwhP1}
                       onChange={(e) => setDirectKwhP1(Number(e.target.value))}
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs font-bold tabular-nums"
+                      className="mt-1 w-full rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-2 font-mono text-xs font-semibold text-[#14181F] tabular-nums"
                     />
                   </div>
                   <div>
-                    <label htmlFor="t20-kwh2" className="block text-[11px] font-bold text-amber-700">
+                    <label htmlFor="t20-kwh2" className="block text-[11px] font-semibold text-[#C87A19]">
                       Llano P2 (kWh)
                     </label>
                     <input
@@ -571,11 +571,11 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                       max={2000}
                       value={directKwhP2}
                       onChange={(e) => setDirectKwhP2(Number(e.target.value))}
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs font-bold tabular-nums"
+                      className="mt-1 w-full rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-2 font-mono text-xs font-semibold text-[#14181F] tabular-nums"
                     />
                   </div>
                   <div>
-                    <label htmlFor="t20-kwh3" className="block text-[11px] font-bold text-[#16A34A]">
+                    <label htmlFor="t20-kwh3" className="block text-[11px] font-semibold text-[#1B4D3E]">
                       Valle P3 (kWh)
                     </label>
                     <input
@@ -585,7 +585,7 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                       max={2000}
                       value={directKwhP3}
                       onChange={(e) => setDirectKwhP3(Number(e.target.value))}
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs font-bold tabular-nums"
+                      className="mt-1 w-full rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-2 font-mono text-xs font-semibold text-[#14181F] tabular-nums"
                     />
                   </div>
                 </div>
@@ -593,13 +593,13 @@ export default function PvpcVsFreeMarket20TdCalculator() {
             )}
           </div>
 
-          <div className="border-t border-slate-100 pt-4 space-y-3">
-            <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#16A34A]">
+          <div className="border-t border-[#E5E2DA] pt-4 space-y-3">
+            <span className="block text-[11px] font-bold uppercase tracking-wider text-[#1B4D3E]">
               3. Precios de Energía Comparados (€/kWh sin imp.)
             </span>
 
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <p className="text-xs font-bold text-[#0B1528] mb-2">
+            <div className="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3">
+              <p className="text-xs font-semibold text-[#14181F] mb-2">
                 Tarifa Regulada PVPC (P1 / P2 / P3 €/kWh)
               </p>
               <div className="grid grid-cols-3 gap-2">
@@ -611,7 +611,7 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                   value={pvpcP1}
                   onChange={(e) => setPvpcP1(Number(e.target.value))}
                   aria-label="Precio PVPC Punta P1"
-                  className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
+                  className="rounded-lg border border-[#E5E2DA] bg-white px-2 py-1.5 font-mono text-xs font-semibold text-[#14181F] tabular-nums"
                 />
                 <input
                   type="number"
@@ -621,7 +621,7 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                   value={pvpcP2}
                   onChange={(e) => setPvpcP2(Number(e.target.value))}
                   aria-label="Precio PVPC Llano P2"
-                  className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
+                  className="rounded-lg border border-[#E5E2DA] bg-white px-2 py-1.5 font-mono text-xs font-semibold text-[#14181F] tabular-nums"
                 />
                 <input
                   type="number"
@@ -631,14 +631,14 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                   value={pvpcP3}
                   onChange={(e) => setPvpcP3(Number(e.target.value))}
                   aria-label="Precio PVPC Valle P3"
-                  className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
+                  className="rounded-lg border border-[#E5E2DA] bg-white px-2 py-1.5 font-mono text-xs font-semibold text-[#14181F] tabular-nums"
                 />
               </div>
             </div>
 
-            <div className="rounded-xl border border-green-200 bg-green-50/50 p-3">
+            <div className="rounded-xl border border-[#F3DFC4] bg-[#FDF6EC] p-3">
               <div className="flex items-center justify-between gap-2">
-                <label htmlFor="t20-fixed24" className="text-xs font-bold text-[#0B1528]">
+                <label htmlFor="t20-fixed24" className="text-xs font-semibold text-[#14181F]">
                   Mercado Libre · Tarifa Fija 24h (€/kWh)
                 </label>
                 <input
@@ -649,13 +649,13 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                   max={1}
                   value={fixed24Rate}
                   onChange={(e) => setFixed24Rate(Number(e.target.value))}
-                  className="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-right text-xs font-extrabold text-[#16A34A] tabular-nums"
+                  className="w-24 rounded-lg border border-[#E5E2DA] bg-white px-2.5 py-1.5 text-right font-mono text-xs font-semibold text-[#1B4D3E] tabular-nums"
                 />
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <p className="text-xs font-bold text-[#0B1528] mb-2">
+            <div className="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3">
+              <p className="text-xs font-semibold text-[#14181F] mb-2">
                 Mercado Libre · 3 Periodos (P1 / P2 / P3 €/kWh)
               </p>
               <div className="grid grid-cols-3 gap-2">
@@ -667,7 +667,7 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                   value={free3P1}
                   onChange={(e) => setFree3P1(Number(e.target.value))}
                   aria-label="Precio Libre Punta P1"
-                  className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
+                  className="rounded-lg border border-[#E5E2DA] bg-white px-2 py-1.5 font-mono text-xs font-semibold text-[#14181F] tabular-nums"
                 />
                 <input
                   type="number"
@@ -677,7 +677,7 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                   value={free3P2}
                   onChange={(e) => setFree3P2(Number(e.target.value))}
                   aria-label="Precio Libre Llano P2"
-                  className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
+                  className="rounded-lg border border-[#E5E2DA] bg-white px-2 py-1.5 font-mono text-xs font-semibold text-[#14181F] tabular-nums"
                 />
                 <input
                   type="number"
@@ -687,14 +687,14 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                   value={free3P3}
                   onChange={(e) => setFree3P3(Number(e.target.value))}
                   aria-label="Precio Libre Valle P3"
-                  className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-bold tabular-nums"
+                  className="rounded-lg border border-[#E5E2DA] bg-white px-2 py-1.5 font-mono text-xs font-semibold text-[#14181F] tabular-nums"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3 pt-1">
               <div>
-                <label htmlFor="t20-iva" className="block text-[11px] font-semibold text-slate-600">
+                <label htmlFor="t20-iva" className="block text-[11px] font-semibold text-[#4B5563]">
                   IVA / IGIC (%)
                 </label>
                 <input
@@ -705,11 +705,11 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                   step={1}
                   value={ivaPct}
                   onChange={(e) => setIvaPct(Number(e.target.value))}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold tabular-nums"
+                  className="mt-1 w-full rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-1.5 font-mono text-xs font-semibold text-[#14181F] tabular-nums"
                 />
               </div>
               <div>
-                <label htmlFor="t20-meter" className="block text-[11px] font-semibold text-slate-600">
+                <label htmlFor="t20-meter" className="block text-[11px] font-semibold text-[#4B5563]">
                   Alquiler contador (€/mes)
                 </label>
                 <input
@@ -720,7 +720,7 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                   step={0.05}
                   value={meterRentalMonthly}
                   onChange={(e) => setMeterRentalMonthly(Number(e.target.value))}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold tabular-nums"
+                  className="mt-1 w-full rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-1.5 font-mono text-xs font-semibold text-[#14181F] tabular-nums"
                 />
               </div>
             </div>
@@ -731,50 +731,50 @@ export default function PvpcVsFreeMarket20TdCalculator() {
         <div className="lg:col-span-7 space-y-6">
           <div
             data-result-panel="true"
-            className="bg-[#0B1528] text-white p-6 rounded-2xl border border-slate-800 shadow-xl space-y-5"
+            className="editorial-card border-t-4 border-t-[#1B4D3E] p-6 space-y-5"
           >
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-5">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E5E2DA] pb-5">
               <div>
                 <p
                   data-primary-label="true"
-                  className="text-xs font-bold uppercase tracking-wider text-green-400"
+                  className="text-xs font-semibold uppercase tracking-wider text-[#1B4D3E]"
                 >
                   Opción ganadora: {sim.bestBill.label}
                 </p>
                 <p
                   data-primary-value="true"
-                  className="text-3xl sm:text-4xl font-extrabold tabular-nums text-white mt-1"
+                  className="font-mono text-3xl sm:text-4xl font-semibold tabular-nums text-[#1B4D3E] mt-1"
                 >
                   {formatCurrency(sim.savingsVsWorstAnnual)} / año de ahorro
                 </p>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-[#4B5563] mt-1">
                   Factura mensual óptima estimada:{' '}
-                  <strong className="text-amber-300 tabular-nums">
+                  <strong className="font-mono text-[#14181F] tabular-nums">
                     {formatCurrency(sim.bestBill.totalMonthly)}/mes
                   </strong>{' '}
-                  ({formatCurrency(sim.bestBill.totalAnnual)}/año con IVA e IEE)
+                  (<span className="font-mono">{formatCurrency(sim.bestBill.totalAnnual)}/año</span> con IVA e IEE)
                 </p>
               </div>
-              <span className="px-3 py-1.5 rounded-xl bg-green-500/20 border border-green-400/30 text-green-300 text-xs font-extrabold tabular-nums">
+              <span className="px-3 py-1.5 rounded-xl bg-[#FDF6EC] border border-[#F3DFC4] text-[#C87A19] font-mono text-xs font-semibold tabular-nums">
                 {Math.round(sim.totalKwhMonth)} kWh/mes
               </span>
             </div>
 
             {/* Veredicto dinámico PVPC vs Mercado Libre */}
-            <div className="rounded-xl border border-green-500/30 bg-green-500/10 p-4">
-              <p className="text-xs font-extrabold text-green-300">
+            <div className="rounded-xl border border-[#F3DFC4] bg-[#FDF6EC] p-4">
+              <p className="text-xs font-bold text-[#14181F]">
                 {sim.diffPvpcVsBestFreeAnnual > 2
                   ? `Veredicto: Te conviene pasar a Mercado Libre (${sim.bestFreeBill.label})`
                   : sim.diffPvpcVsBestFreeAnnual < -2
                     ? 'Veredicto: Te conviene mantener la Tarifa Regulada PVPC'
                     : 'Veredicto: Coste anual prácticamente idéntico entre PVPC y Mercado Libre'}
               </p>
-              <p className="mt-1 text-xs text-slate-300 leading-relaxed">
+              <p className="mt-1 text-xs text-[#4B5563] leading-relaxed">
                 {sim.diffPvpcVsBestFreeAnnual > 2 ? (
                   <>
                     Con tu reparto horario ({Math.round((sim.kwhP1 / Math.max(1, sim.totalKwhMonth)) * 100)}% Punta /{' '}
                     {Math.round((sim.kwhP3 / Math.max(1, sim.totalKwhMonth)) * 100)}% Valle), ahorras{' '}
-                    <strong className="text-white tabular-nums">
+                    <strong className="font-mono text-[#1B4D3E] tabular-nums">
                       {formatCurrency(sim.diffPvpcVsBestFreeAnnual)} netos al año
                     </strong>{' '}
                     frente al PVPC. Nota: recuerda que si tienes derecho al Bono Social debes permanecer en PVPC.
@@ -782,7 +782,7 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                 ) : (
                   <>
                     Aprovechas bien las horas baratas y el menor término fijo de potencia regulada del PVPC, ahorrando{' '}
-                    <strong className="text-white tabular-nums">
+                    <strong className="font-mono text-[#1B4D3E] tabular-nums">
                       {formatCurrency(Math.abs(sim.diffPvpcVsBestFreeAnnual))} al año
                     </strong>{' '}
                     frente a las ofertas libres comparadas.
@@ -798,17 +798,17 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                 {
                   label: `PVPC Regulada 2.0TD (${formatCurrency(sim.pvpcBill.totalMonthly)}/mes)`,
                   value: sim.pvpcBill.totalAnnual,
-                  color: 'bg-amber-400',
+                  color: 'bg-[#C87A19]',
                 },
                 {
                   label: `Mercado Libre Fija 24h (${formatCurrency(sim.fixed24Bill.totalMonthly)}/mes)`,
                   value: sim.fixed24Bill.totalAnnual,
-                  color: 'bg-green-500',
+                  color: 'bg-[#1B4D3E]',
                 },
                 {
                   label: `Mercado Libre 3 Tramos (${formatCurrency(sim.free3pBill.totalMonthly)}/mes)`,
                   value: sim.free3pBill.totalAnnual,
-                  color: 'bg-sky-400',
+                  color: 'bg-[#64748B]',
                 },
               ]}
             />
@@ -820,12 +820,12 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                 {
                   label: 'Energía (P1+P2+P3)',
                   value: sim.bestBill.energyTotalMonthly,
-                  color: 'bg-green-500',
+                  color: 'bg-[#1B4D3E]',
                 },
                 {
                   label: 'Potencia (P1+P2)',
                   value: sim.bestBill.powerTotalMonthly,
-                  color: 'bg-amber-400',
+                  color: 'bg-[#C87A19]',
                 },
                 {
                   label: 'IEE + Contador + IVA',
@@ -834,31 +834,31 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                     sim.bestBill.meterRentalMonthly +
                     sim.bestBill.bonoSocialMonthly +
                     sim.bestBill.ivaMonthly,
-                  color: 'bg-rose-400',
+                  color: 'bg-rose-600',
                 },
               ]}
             />
           </div>
 
           {/* TABLA DESGLOSE COMPLETO DE FACTURA */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div className="editorial-card p-5">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#16A34A]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#1B4D3E]">
                   Auditoría Línea por Línea · Peaje 2.0TD
                 </span>
-                <h3 className="text-base font-extrabold text-[#0B1528]">
+                <h3 className="text-base font-bold text-[#14181F]">
                   Desglose mensual y anual comparado (EUR)
                 </h3>
               </div>
-              <span className="text-[11px] font-semibold text-slate-500">
+              <span className="font-mono text-[11px] font-semibold text-[#4B5563]">
                 IEE 5,1127% + IVA {formatPercent(ivaPct)}
               </span>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-slate-200">
-              <table className="w-full text-left text-xs sm:text-sm tabular-nums">
-                <thead className="bg-[#0B1528] text-[11px] uppercase text-white">
+            <div className="overflow-x-auto rounded-xl border border-[#E5E2DA]">
+              <table className="w-full text-left font-mono text-xs sm:text-sm tabular-nums">
+                <thead className="bg-[#F1EFEA] border-b border-[#E5E2DA] font-sans text-[11px] font-semibold uppercase text-[#4B5563]">
                   <tr>
                     <th className="px-3.5 py-3">Concepto</th>
                     <th className="px-3.5 py-3">PVPC 2.0TD</th>
@@ -866,9 +866,9 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                     <th className="px-3.5 py-3">Libre 3 Tramos</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200">
+                <tbody className="divide-y divide-[#E5E2DA] bg-white">
                   <tr>
-                    <td className="px-3.5 py-2.5 font-semibold text-slate-700">
+                    <td className="px-3.5 py-2.5 font-sans font-semibold text-[#14181F]">
                       Potencia ({formatNumber(sim.p1Kw)}/{formatNumber(sim.p2Kw)} kW)
                     </td>
                     <td className="px-3.5 py-2.5">{formatCurrency(sim.pvpcBill.powerTotalMonthly)}</td>
@@ -876,7 +876,7 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                     <td className="px-3.5 py-2.5">{formatCurrency(sim.free3pBill.powerTotalMonthly)}</td>
                   </tr>
                   <tr>
-                    <td className="px-3.5 py-2.5 font-semibold text-slate-700">
+                    <td className="px-3.5 py-2.5 font-sans font-semibold text-[#14181F]">
                       Energía Punta P1 ({Math.round(sim.kwhP1)} kWh)
                     </td>
                     <td className="px-3.5 py-2.5">{formatCurrency(sim.pvpcBill.energyP1Monthly)}</td>
@@ -884,7 +884,7 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                     <td className="px-3.5 py-2.5">{formatCurrency(sim.free3pBill.energyP1Monthly)}</td>
                   </tr>
                   <tr>
-                    <td className="px-3.5 py-2.5 font-semibold text-slate-700">
+                    <td className="px-3.5 py-2.5 font-sans font-semibold text-[#14181F]">
                       Energía Llano P2 ({Math.round(sim.kwhP2)} kWh)
                     </td>
                     <td className="px-3.5 py-2.5">{formatCurrency(sim.pvpcBill.energyP2Monthly)}</td>
@@ -892,7 +892,7 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                     <td className="px-3.5 py-2.5">{formatCurrency(sim.free3pBill.energyP2Monthly)}</td>
                   </tr>
                   <tr>
-                    <td className="px-3.5 py-2.5 font-semibold text-slate-700">
+                    <td className="px-3.5 py-2.5 font-sans font-semibold text-[#14181F]">
                       Energía Valle P3 ({Math.round(sim.kwhP3)} kWh)
                     </td>
                     <td className="px-3.5 py-2.5">{formatCurrency(sim.pvpcBill.energyP3Monthly)}</td>
@@ -900,13 +900,13 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                     <td className="px-3.5 py-2.5">{formatCurrency(sim.free3pBill.energyP3Monthly)}</td>
                   </tr>
                   <tr>
-                    <td className="px-3.5 py-2.5 text-slate-600">Impuesto Eléctrico (5,1127%)</td>
+                    <td className="px-3.5 py-2.5 font-sans text-[#4B5563]">Impuesto Eléctrico (5,1127%)</td>
                     <td className="px-3.5 py-2.5">{formatCurrency(sim.pvpcBill.electricTaxMonthly)}</td>
                     <td className="px-3.5 py-2.5">{formatCurrency(sim.fixed24Bill.electricTaxMonthly)}</td>
                     <td className="px-3.5 py-2.5">{formatCurrency(sim.free3pBill.electricTaxMonthly)}</td>
                   </tr>
                   <tr>
-                    <td className="px-3.5 py-2.5 text-slate-600">Alquiler contador + Bono Social</td>
+                    <td className="px-3.5 py-2.5 font-sans text-[#4B5563]">Alquiler contador + Bono Social</td>
                     <td className="px-3.5 py-2.5">
                       {formatCurrency(sim.pvpcBill.meterRentalMonthly + sim.pvpcBill.bonoSocialMonthly)}
                     </td>
@@ -922,26 +922,26 @@ export default function PvpcVsFreeMarket20TdCalculator() {
                     </td>
                   </tr>
                   <tr>
-                    <td className="px-3.5 py-2.5 text-slate-600">IVA ({formatPercent(ivaPct)})</td>
+                    <td className="px-3.5 py-2.5 font-sans text-[#4B5563]">IVA ({formatPercent(ivaPct)})</td>
                     <td className="px-3.5 py-2.5">{formatCurrency(sim.pvpcBill.ivaMonthly)}</td>
                     <td className="px-3.5 py-2.5">{formatCurrency(sim.fixed24Bill.ivaMonthly)}</td>
                     <td className="px-3.5 py-2.5">{formatCurrency(sim.free3pBill.ivaMonthly)}</td>
                   </tr>
-                  <tr className="bg-slate-50 font-bold text-[#0B1528]">
-                    <td className="px-3.5 py-3">Total Mensual</td>
+                  <tr className="bg-[#F1EFEA] font-semibold text-[#14181F]">
+                    <td className="px-3.5 py-3 font-sans">Total Mensual</td>
                     <td className="px-3.5 py-3">{formatCurrency(sim.pvpcBill.totalMonthly)}</td>
                     <td className="px-3.5 py-3">{formatCurrency(sim.fixed24Bill.totalMonthly)}</td>
                     <td className="px-3.5 py-3">{formatCurrency(sim.free3pBill.totalMonthly)}</td>
                   </tr>
-                  <tr className="bg-green-50/70 font-extrabold text-[#0B1528]">
-                    <td className="px-3.5 py-3">Total Anual (12 meses)</td>
-                    <td className="px-3.5 py-3 text-amber-800">
+                  <tr className="bg-[#FDF6EC] font-bold text-[#14181F]">
+                    <td className="px-3.5 py-3 font-sans">Total Anual (12 meses)</td>
+                    <td className="px-3.5 py-3 text-[#C87A19]">
                       {formatCurrency(sim.pvpcBill.totalAnnual)}
                     </td>
-                    <td className="px-3.5 py-3 text-[#16A34A]">
+                    <td className="px-3.5 py-3 text-[#1B4D3E]">
                       {formatCurrency(sim.fixed24Bill.totalAnnual)}
                     </td>
-                    <td className="px-3.5 py-3 text-sky-800">
+                    <td className="px-3.5 py-3 text-[#14181F]">
                       {formatCurrency(sim.free3pBill.totalAnnual)}
                     </td>
                   </tr>

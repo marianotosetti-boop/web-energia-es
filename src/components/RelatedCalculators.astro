@@ -16,13 +16,13 @@ const allCalculators = [
 
 const related = allCalculators.filter((c) => c.id !== currentId).slice(0, 3);
 ---
-<section class="mt-12 pt-8 border-t border-slate-200 no-print">
-  <h2 class="text-lg font-extrabold text-[#0B1528] mb-4">También te puede interesar</h2>
+<section class="mt-12 pt-8 border-t border-[#E5E2DA] no-print">
+  <h2 class="text-lg font-bold text-[#14181F] mb-4">También te puede interesar</h2>
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
     {related.map((c) => (
-      <a href={c.href} class="p-4 rounded-xl border border-slate-200 hover:border-[#16A34A] bg-white transition-colors">
-        <h3 class="font-bold text-sm text-[#0B1528]">{c.title}</h3>
-        <p class="text-xs text-slate-600 mt-1">{c.desc}</p>
+      <a href={c.href} class="editorial-card editorial-card-hover reveal p-4">
+        <h3 class="font-bold text-sm text-[#14181F]">{c.title}</h3>
+        <p class="text-xs text-[#4B5563] mt-1">{c.desc}</p>
       </a>
     ))}
   </div>

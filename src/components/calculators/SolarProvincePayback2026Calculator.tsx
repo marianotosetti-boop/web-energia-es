@@ -307,22 +307,22 @@ export default function SolarProvincePayback2026Calculator() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* PANEL DE INPUTS */}
-        <div className="lg:col-span-5 space-y-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <div className="border-b border-slate-100 pb-2.5">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#16A34A]">
+        <div className="lg:col-span-5 space-y-5 editorial-card p-6">
+          <div className="border-b border-[#E5E2DA] pb-2.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#1B4D3E]">
               1. Ubicación Provincial y Vivienda
             </span>
           </div>
 
           <div>
-            <label htmlFor="sol-prov" className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label htmlFor="sol-prov" className="block text-xs font-semibold text-[#14181F] mb-1.5">
               Provincia / Ciudad Autónoma (52 territorios)
             </label>
             <select
               id="sol-prov"
               value={provinceCode}
               onChange={(e) => setProvinceCode(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold bg-slate-50 text-[#0B1528]"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E2DA] text-xs sm:text-sm font-semibold bg-[#F1EFEA] text-[#14181F] focus:bg-white focus:border-[#1B4D3E] focus:outline-none"
             >
               {PROVINCES.map((p) => (
                 <option key={p.code} value={p.code}>
@@ -334,17 +334,17 @@ export default function SolarProvincePayback2026Calculator() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <span className="block text-xs font-semibold text-slate-700 mb-1.5">
+              <span className="block text-xs font-semibold text-[#14181F] mb-1.5">
                 Tipo de vivienda
               </span>
               <div className="grid grid-cols-2 gap-1.5">
                 <button
                   type="button"
                   onClick={() => setHousingType('unifamiliar')}
-                  className={`cursor-pointer rounded-xl border py-2 text-xs font-bold transition ${
+                  className={`cursor-pointer rounded-xl border py-2 text-xs font-semibold transition ${
                     housingType === 'unifamiliar'
-                      ? 'border-[#16A34A] bg-[#0B1528] text-white'
-                      : 'border-slate-200 bg-slate-50 text-slate-700'
+                      ? 'border-[#1B4D3E] bg-[#1B4D3E] text-white'
+                      : 'border-[#E5E2DA] bg-[#F1EFEA] text-[#4B5563] hover:text-[#14181F]'
                   }`}
                 >
                   Unifamiliar
@@ -352,10 +352,10 @@ export default function SolarProvincePayback2026Calculator() {
                 <button
                   type="button"
                   onClick={() => setHousingType('comunidad')}
-                  className={`cursor-pointer rounded-xl border py-2 text-xs font-bold transition ${
+                  className={`cursor-pointer rounded-xl border py-2 text-xs font-semibold transition ${
                     housingType === 'comunidad'
-                      ? 'border-[#16A34A] bg-[#0B1528] text-white'
-                      : 'border-slate-200 bg-slate-50 text-slate-700'
+                      ? 'border-[#1B4D3E] bg-[#1B4D3E] text-white'
+                      : 'border-[#E5E2DA] bg-[#F1EFEA] text-[#4B5563] hover:text-[#14181F]'
                   }`}
                 >
                   Comunidad
@@ -364,7 +364,7 @@ export default function SolarProvincePayback2026Calculator() {
             </div>
 
             <div>
-              <label htmlFor="sol-bill" className="block text-xs font-semibold text-slate-700 mb-1.5">
+              <label htmlFor="sol-bill" className="block text-xs font-semibold text-[#14181F] mb-1.5">
                 Gasto mensual actual (€/mes)
               </label>
               <input
@@ -375,20 +375,20 @@ export default function SolarProvincePayback2026Calculator() {
                 step={5}
                 value={monthlyBillEur}
                 onChange={(e) => setMonthlyBillEur(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold tabular-nums"
+                className="w-full px-3 py-2 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] font-mono text-sm font-semibold text-[#14181F] tabular-nums focus:bg-white focus:border-[#1B4D3E] focus:outline-none"
               />
             </div>
           </div>
 
-          <div className="border-t border-slate-100 pt-4 space-y-4">
-            <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#16A34A]">
+          <div className="border-t border-[#E5E2DA] pt-4 space-y-4">
+            <span className="block text-[11px] font-bold uppercase tracking-wider text-[#1B4D3E]">
               2. Dimensionado Fotovoltaico y Excedentes
             </span>
 
             <div>
-              <div className="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <div className="flex justify-between text-xs font-semibold text-[#14181F] mb-1">
                 <label htmlFor="sol-kwp">Potencia instalada ({sim.panelsCount} paneles de 455 W)</label>
-                <span className="font-extrabold text-[#16A34A] tabular-nums">
+                <span className="font-mono font-semibold text-[#1B4D3E] tabular-nums">
                   {sim.kwp.toFixed(2)} kWp
                 </span>
               </div>
@@ -400,20 +400,20 @@ export default function SolarProvincePayback2026Calculator() {
                 step={0.45}
                 value={sim.kwp}
                 onChange={(e) => setSystemKwp(Number(e.target.value))}
-                className="w-full accent-[#16A34A]"
+                className="w-full accent-[#1B4D3E]"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between gap-2 mb-1">
-                <label htmlFor="sol-cost" className="text-xs font-semibold text-slate-700">
+                <label htmlFor="sol-cost" className="text-xs font-semibold text-[#14181F]">
                   Coste estimado de instalación (IVA incl.)
                 </label>
                 {customCostOverride !== null && (
                   <button
                     type="button"
                     onClick={() => setCustomCostOverride(null)}
-                    className="cursor-pointer text-[11px] font-bold text-[#16A34A] hover:underline"
+                    className="cursor-pointer text-[11px] font-semibold text-[#1B4D3E] hover:underline"
                   >
                     Usar sugerido ({formatCurrencyCompact(suggestedCost)})
                   </button>
@@ -427,14 +427,14 @@ export default function SolarProvincePayback2026Calculator() {
                 step={100}
                 value={effectiveInstallCost}
                 onChange={(e) => setCustomCostOverride(Number(e.target.value))}
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold tabular-nums"
+                className="w-full px-3.5 py-2 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] font-mono text-sm font-semibold text-[#14181F] tabular-nums focus:bg-white focus:border-[#1B4D3E] focus:outline-none"
               />
             </div>
 
             <div>
-              <div className="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <div className="flex justify-between text-xs font-semibold text-[#14181F] mb-1">
                 <label htmlFor="sol-self">% de autoconsumo directo instantáneo</label>
-                <span className="font-extrabold text-[#0B1528] tabular-nums">
+                <span className="font-mono font-semibold text-[#14181F] tabular-nums">
                   {selfConsumptionPct}%
                 </span>
               </div>
@@ -446,13 +446,13 @@ export default function SolarProvincePayback2026Calculator() {
                 step={2}
                 value={selfConsumptionPct}
                 onChange={(e) => setSelfConsumptionPct(Number(e.target.value))}
-                className="w-full accent-[#16A34A]"
+                className="w-full accent-[#1B4D3E]"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="sol-grid" className="block text-[11px] font-semibold text-slate-700 mb-1">
+                <label htmlFor="sol-grid" className="block text-[11px] font-semibold text-[#14181F] mb-1">
                   Precio luz red (€/kWh s/imp.)
                 </label>
                 <input
@@ -463,11 +463,11 @@ export default function SolarProvincePayback2026Calculator() {
                   max={0.6}
                   value={gridPriceEurKwh}
                   onChange={(e) => setGridPriceEurKwh(Number(e.target.value))}
-                  className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold tabular-nums"
+                  className="w-full px-3 py-1.5 rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] font-mono text-xs font-semibold text-[#14181F] tabular-nums"
                 />
               </div>
               <div>
-                <label htmlFor="sol-surp" className="block text-[11px] font-semibold text-slate-700 mb-1">
+                <label htmlFor="sol-surp" className="block text-[11px] font-semibold text-[#14181F] mb-1">
                   Compensación excedentes (€/kWh)
                 </label>
                 <input
@@ -478,40 +478,40 @@ export default function SolarProvincePayback2026Calculator() {
                   max={0.3}
                   value={surplusPriceEurKwh}
                   onChange={(e) => setSurplusPriceEurKwh(Number(e.target.value))}
-                  className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold tabular-nums"
+                  className="w-full px-3 py-1.5 rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] font-mono text-xs font-semibold text-[#14181F] tabular-nums"
                 />
               </div>
             </div>
 
-            <label className="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer text-xs font-semibold text-slate-700">
+            <label className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#F1EFEA] border border-[#E5E2DA] cursor-pointer text-xs font-semibold text-[#4B5563]">
               <input
                 type="checkbox"
                 checked={hasVirtualBattery}
                 onChange={(e) => setHasVirtualBattery(e.target.checked)}
-                className="w-4 h-4 accent-[#16A34A]"
+                className="w-4 h-4 accent-[#1B4D3E]"
               />
               Incluir tarifa con Batería Virtual (aprovecha excedentes en meses siguientes)
             </label>
           </div>
 
           {/* AYUDAS Y DEDUCCIONES */}
-          <div className="border-t border-slate-100 pt-4 space-y-3">
-            <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#16A34A]">
+          <div className="border-t border-[#E5E2DA] pt-4 space-y-3">
+            <span className="block text-[11px] font-bold uppercase tracking-wider text-[#1B4D3E]">
               3. Ayudas Fiscales (IRPF, IBI Municipal y CAE)
             </span>
 
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
-              <label className="flex items-center justify-between cursor-pointer text-xs font-bold text-[#0B1528]">
+            <div className="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3 space-y-2">
+              <label className="flex items-center justify-between cursor-pointer text-xs font-semibold text-[#14181F]">
                 <span className="flex items-center gap-2">
                   <input
                     type="checkbox"
                     checked={enableIrpf}
                     onChange={(e) => setEnableIrpf(e.target.checked)}
-                    className="w-4 h-4 accent-[#16A34A]"
+                    className="w-4 h-4 accent-[#1B4D3E]"
                   />
                   Aplicar deducción IRPF por eficiencia energética
                 </span>
-                <span className="text-[#16A34A] tabular-nums">
+                <span className="font-mono text-[#1B4D3E] tabular-nums">
                   -{formatCurrencyCompact(sim.irpfDeduction)}
                 </span>
               </label>
@@ -522,7 +522,7 @@ export default function SolarProvincePayback2026Calculator() {
                     value={irpfOptionId}
                     onChange={(e) => setIrpfOptionId(e.target.value)}
                     aria-label="Porcentaje de deducción IRPF"
-                    className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0B1528]"
+                    className="w-full rounded-lg border border-[#E5E2DA] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#14181F]"
                   >
                     {IRPF_OPTIONS.filter((o) => o.ratePct > 0).map((o) => (
                       <option key={o.id} value={o.id}>
@@ -531,7 +531,7 @@ export default function SolarProvincePayback2026Calculator() {
                     ))}
                   </select>
                   {sim.isForal && (
-                    <p className="text-[11px] font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+                    <p className="text-[11px] font-medium text-[#C87A19] bg-[#FDF6EC] border border-[#F3DFC4] rounded-lg px-2.5 py-1.5">
                       Nota Hacienda Foral ({sim.province.name}): País Vasco y Navarra aplican su propia deducción autonómica foral por autoconsumo; ajusta el tramo según tu Diputación.
                     </p>
                   )}
@@ -539,18 +539,18 @@ export default function SolarProvincePayback2026Calculator() {
               )}
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2.5">
-              <label className="flex items-center justify-between cursor-pointer text-xs font-bold text-[#0B1528]">
+            <div className="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3 space-y-2.5">
+              <label className="flex items-center justify-between cursor-pointer text-xs font-semibold text-[#14181F]">
                 <span className="flex items-center gap-2">
                   <input
                     type="checkbox"
                     checked={enableIbi}
                     onChange={(e) => setEnableIbi(e.target.checked)}
-                    className="w-4 h-4 accent-[#16A34A]"
+                    className="w-4 h-4 accent-[#1B4D3E]"
                   />
                   Aplicar bonificación municipal de IBI
                 </span>
-                <span className="text-[#16A34A] tabular-nums">
+                <span className="font-mono text-[#1B4D3E] tabular-nums">
                   -{formatCurrencyCompact(sim.totalIbiBonus)}
                 </span>
               </label>
@@ -558,7 +558,7 @@ export default function SolarProvincePayback2026Calculator() {
               {enableIbi && (
                 <div className="grid grid-cols-3 gap-2">
                   <div>
-                    <label htmlFor="sol-ibi-rec" className="block text-[10px] font-semibold text-slate-600">
+                    <label htmlFor="sol-ibi-rec" className="block text-[10px] font-semibold text-[#4B5563]">
                       Recibo IBI (€/año)
                     </label>
                     <input
@@ -569,11 +569,11 @@ export default function SolarProvincePayback2026Calculator() {
                       step={25}
                       value={annualIbiReceiptEur}
                       onChange={(e) => setAnnualIbiReceiptEur(Number(e.target.value))}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-bold tabular-nums"
+                      className="mt-1 w-full rounded-lg border border-[#E5E2DA] bg-white px-2 py-1 font-mono text-xs font-semibold text-[#14181F] tabular-nums"
                     />
                   </div>
                   <div>
-                    <label htmlFor="sol-ibi-pct" className="block text-[10px] font-semibold text-slate-600">
+                    <label htmlFor="sol-ibi-pct" className="block text-[10px] font-semibold text-[#4B5563]">
                       Bonificación (%)
                     </label>
                     <input
@@ -584,11 +584,11 @@ export default function SolarProvincePayback2026Calculator() {
                       step={5}
                       value={ibiBonusPct}
                       onChange={(e) => setIbiBonusPct(Number(e.target.value))}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-bold tabular-nums"
+                      className="mt-1 w-full rounded-lg border border-[#E5E2DA] bg-white px-2 py-1 font-mono text-xs font-semibold text-[#14181F] tabular-nums"
                     />
                   </div>
                   <div>
-                    <label htmlFor="sol-ibi-yrs" className="block text-[10px] font-semibold text-slate-600">
+                    <label htmlFor="sol-ibi-yrs" className="block text-[10px] font-semibold text-[#4B5563]">
                       Duración (años)
                     </label>
                     <input
@@ -599,31 +599,31 @@ export default function SolarProvincePayback2026Calculator() {
                       step={1}
                       value={ibiBonusYears}
                       onChange={(e) => setIbiBonusYears(Number(e.target.value))}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-bold tabular-nums"
+                      className="mt-1 w-full rounded-lg border border-[#E5E2DA] bg-white px-2 py-1 font-mono text-xs font-semibold text-[#14181F] tabular-nums"
                     />
                   </div>
                 </div>
               )}
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
-              <label className="flex items-center justify-between cursor-pointer text-xs font-bold text-[#0B1528]">
+            <div className="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3 space-y-2">
+              <label className="flex items-center justify-between cursor-pointer text-xs font-semibold text-[#14181F]">
                 <span className="flex items-center gap-2">
                   <input
                     type="checkbox"
                     checked={enableCae}
                     onChange={(e) => setEnableCae(e.target.checked)}
-                    className="w-4 h-4 accent-[#16A34A]"
+                    className="w-4 h-4 accent-[#1B4D3E]"
                   />
                   Monetización CAE (Certificado Ahorro Energético)
                 </span>
-                <span className="text-[#16A34A] tabular-nums">
+                <span className="font-mono text-[#1B4D3E] tabular-nums">
                   -{formatCurrencyCompact(sim.caeBonus)}
                 </span>
               </label>
               {enableCae && (
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] text-slate-500">Incentivo CAE estimado (€):</span>
+                  <span className="text-[11px] text-[#4B5563]">Incentivo CAE estimado (€):</span>
                   <input
                     type="number"
                     min={50}
@@ -632,7 +632,7 @@ export default function SolarProvincePayback2026Calculator() {
                     value={caeAmountEur}
                     onChange={(e) => setCaeAmountEur(Number(e.target.value))}
                     aria-label="Importe incentivo CAE"
-                    className="w-24 rounded-lg border border-slate-300 bg-white px-2 py-1 text-right text-xs font-bold tabular-nums"
+                    className="w-24 rounded-lg border border-[#E5E2DA] bg-white px-2 py-1 text-right font-mono text-xs font-semibold text-[#14181F] tabular-nums"
                   />
                 </div>
               )}
@@ -644,57 +644,57 @@ export default function SolarProvincePayback2026Calculator() {
         <div className="lg:col-span-7 space-y-6">
           <div
             data-result-panel="true"
-            className="bg-[#0B1528] text-white p-6 rounded-2xl border border-slate-800 shadow-xl space-y-5"
+            className="editorial-card border-t-4 border-t-[#1B4D3E] p-6 space-y-5"
           >
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-5">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E5E2DA] pb-5">
               <div>
                 <p
                   data-primary-label="true"
-                  className="text-xs font-bold uppercase tracking-wider text-green-400"
+                  className="text-xs font-semibold uppercase tracking-wider text-[#1B4D3E]"
                 >
                   Ahorro neto acumulado a 25 años · {sim.province.name}
                 </p>
                 <p
                   data-primary-value="true"
-                  className="text-3xl sm:text-4xl font-extrabold tabular-nums text-white mt-1"
+                  className="font-mono text-3xl sm:text-4xl font-semibold tabular-nums text-[#1B4D3E] mt-1"
                 >
                   {formatCurrencyCompact(sim.netAccumulated25Y)}
                 </p>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-[#4B5563] mt-1">
                   Producción estimada:{' '}
-                  <strong className="text-white tabular-nums">
+                  <strong className="font-mono text-[#14181F] tabular-nums">
                     {formatNumber(Math.round(sim.annualProductionYear1Kwh))} kWh/año
                   </strong>{' '}
                   ({sim.province.hspAnnual} HSP en {sim.province.name})
                 </p>
               </div>
-              <span className="px-3.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-extrabold tabular-nums">
+              <span className="px-3.5 py-1.5 rounded-xl bg-[#FDF6EC] border border-[#F3DFC4] text-[#C87A19] font-mono text-xs font-semibold tabular-nums">
                 Payback: {sim.exactPaybackYears.toFixed(1)} años
               </span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-              <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-                <span className="text-slate-400 block">Ahorro Año 1</span>
-                <strong className="text-sm font-extrabold text-green-400 tabular-nums">
+              <div className="bg-[#F1EFEA] rounded-xl p-3 border border-[#E5E2DA]">
+                <span className="text-[#4B5563] block">Ahorro Año 1</span>
+                <strong className="font-mono text-sm font-semibold text-[#1B4D3E] tabular-nums">
                   {formatCurrency(sim.totalAnnualSavingsYear1)}
                 </strong>
               </div>
-              <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-                <span className="text-slate-400 block">Coste Neto Real</span>
-                <strong className="text-sm font-extrabold text-white tabular-nums">
+              <div className="bg-[#F1EFEA] rounded-xl p-3 border border-[#E5E2DA]">
+                <span className="text-[#4B5563] block">Coste Neto Real</span>
+                <strong className="font-mono text-sm font-semibold text-[#14181F] tabular-nums">
                   {formatCurrencyCompact(sim.netCostAfterSubsidies)}
                 </strong>
               </div>
-              <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-                <span className="text-slate-400 block">Total Ayudas</span>
-                <strong className="text-sm font-extrabold text-amber-300 tabular-nums">
+              <div className="bg-[#F1EFEA] rounded-xl p-3 border border-[#E5E2DA]">
+                <span className="text-[#4B5563] block">Total Ayudas</span>
+                <strong className="font-mono text-sm font-semibold text-[#C87A19] tabular-nums">
                   -{formatCurrencyCompact(sim.totalSubsidies)}
                 </strong>
               </div>
-              <div className="bg-white/5 rounded-xl p-3 border border-white/10">
-                <span className="text-slate-400 block">Producción Anual</span>
-                <strong className="text-sm font-extrabold text-sky-300 tabular-nums">
+              <div className="bg-[#F1EFEA] rounded-xl p-3 border border-[#E5E2DA]">
+                <span className="text-[#4B5563] block">Producción Anual</span>
+                <strong className="font-mono text-sm font-semibold text-[#14181F] tabular-nums">
                   {formatNumber(Math.round(sim.annualProductionYear1Kwh))} kWh
                 </strong>
               </div>
@@ -704,12 +704,12 @@ export default function SolarProvincePayback2026Calculator() {
               title="Desglose del coste de instalación y ayudas aplicadas"
               formatValue={formatCurrencyCompact}
               segments={[
-                { label: 'Inversión neta final', value: sim.netCostAfterSubsidies, color: 'bg-green-500' },
-                { label: 'Deducción IRPF', value: sim.irpfDeduction, color: 'bg-amber-400' },
+                { label: 'Inversión neta final', value: sim.netCostAfterSubsidies, color: 'bg-[#1B4D3E]' },
+                { label: 'Deducción IRPF', value: sim.irpfDeduction, color: 'bg-[#C87A19]' },
                 {
                   label: `Bonificación IBI (${sim.ibiYears}a) + CAE`,
                   value: sim.totalIbiBonus + sim.caeBonus,
-                  color: 'bg-sky-400',
+                  color: 'bg-[#64748B]',
                 },
               ]}
             />
@@ -721,12 +721,12 @@ export default function SolarProvincePayback2026Calculator() {
                 {
                   label: 'Factura anual actual sin placas',
                   value: sim.annualBillBefore,
-                  color: 'bg-rose-500',
+                  color: 'bg-rose-600',
                 },
                 {
                   label: `Factura anual con autoconsumo (${sim.kwp.toFixed(1)} kWp)`,
                   value: sim.annualBillAfterYear1,
-                  color: 'bg-green-500',
+                  color: 'bg-[#1B4D3E]',
                   caption: `Ahorro directo: ${formatCurrency(sim.directSavingsYear1)} + Excedentes: ${formatCurrency(sim.effectiveSurplusSavingsYear1)}`,
                 },
               ]}
@@ -734,24 +734,24 @@ export default function SolarProvincePayback2026Calculator() {
           </div>
 
           {/* TABLA DE FLUJO DE CAJA SIMPLIFICADO A 25 AÑOS */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div className="editorial-card p-5">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#16A34A]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#1B4D3E]">
                   Retorno Financiero Fotovoltaico · 25 Años
                 </span>
-                <h3 className="text-base font-extrabold text-[#0B1528]">
+                <h3 className="text-base font-bold text-[#14181F]">
                   Tabla de flujo de caja y amortización en {sim.province.name}
                 </h3>
               </div>
-              <span className="text-[11px] text-slate-500">
+              <span className="font-mono text-[11px] text-[#4B5563]">
                 Degradación 0,4%/a · Inflación luz 2,0%/a
               </span>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-slate-200">
-              <table className="w-full text-left text-xs sm:text-sm tabular-nums">
-                <thead className="bg-[#0B1528] text-[11px] uppercase text-white">
+            <div className="overflow-x-auto rounded-xl border border-[#E5E2DA]">
+              <table className="w-full text-left font-mono text-xs sm:text-sm tabular-nums">
+                <thead className="bg-[#F1EFEA] border-b border-[#E5E2DA] font-sans text-[11px] font-semibold uppercase text-[#4B5563]">
                   <tr>
                     <th className="px-3 py-2.5">Año</th>
                     <th className="px-3 py-2.5">Producción</th>
@@ -760,25 +760,25 @@ export default function SolarProvincePayback2026Calculator() {
                     <th className="px-3 py-2.5">Balance Acumulado</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200">
+                <tbody className="divide-y divide-[#E5E2DA] bg-white">
                   {sim.summaryCashflow.map((row) => (
                     <tr
                       key={row.year}
-                      className={row.cumulativeNetEur >= 0 ? 'bg-green-50/40' : ''}
+                      className={row.cumulativeNetEur >= 0 ? 'bg-[#FDF6EC]/50' : ''}
                     >
-                      <td className="px-3 py-2.5 font-bold text-[#0B1528]">Año {row.year}</td>
-                      <td className="px-3 py-2.5 text-slate-600">
+                      <td className="px-3 py-2.5 font-sans font-semibold text-[#14181F]">Año {row.year}</td>
+                      <td className="px-3 py-2.5 text-[#4B5563]">
                         {formatNumber(Math.round(row.productionKwh))} kWh
                       </td>
-                      <td className="px-3 py-2.5 font-semibold text-slate-800">
+                      <td className="px-3 py-2.5 font-semibold text-[#14181F]">
                         +{formatCurrency(row.energySavingsEur)}
                       </td>
-                      <td className="px-3 py-2.5 text-amber-700 font-semibold">
+                      <td className="px-3 py-2.5 text-[#C87A19] font-semibold">
                         {row.ibiAndFiscalEur > 0 ? `+${formatCurrency(row.ibiAndFiscalEur)}` : '—'}
                       </td>
                       <td
-                        className={`px-3 py-2.5 font-extrabold ${
-                          row.cumulativeNetEur >= 0 ? 'text-[#16A34A]' : 'text-rose-600'
+                        className={`px-3 py-2.5 font-semibold ${
+                          row.cumulativeNetEur >= 0 ? 'text-[#1B4D3E]' : 'text-rose-700'
                         }`}
                       >
                         {row.cumulativeNetEur >= 0 ? '+' : ''}

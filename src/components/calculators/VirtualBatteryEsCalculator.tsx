@@ -41,11 +41,11 @@ export default function VirtualBatteryEsCalculator() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div className="lg:col-span-6 space-y-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <div className="lg:col-span-6 space-y-5 editorial-card p-6">
         <div>
-          <div className="flex justify-between text-sm font-semibold text-slate-700 mb-2">
+          <div className="flex justify-between text-sm font-semibold text-[#14181F] mb-2">
             <label htmlFor="vb-kwh">Excedentes vertidos a la red al mes (kWh)</label>
-            <span className="text-[#16A34A] font-bold">{monthlySurplusKwh} kWh</span>
+            <span className="font-mono text-[#1B4D3E] font-semibold">{monthlySurplusKwh} kWh</span>
           </div>
           <input
             id="vb-kwh"
@@ -55,13 +55,13 @@ export default function VirtualBatteryEsCalculator() {
             step={10}
             value={monthlySurplusKwh}
             onChange={(e) => setMonthlySurplusKwh(Number(e.target.value))}
-            className="w-full accent-[#16A34A]"
+            className="w-full accent-[#1B4D3E]"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label htmlFor="vb-price" className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label htmlFor="vb-price" className="block text-xs font-semibold text-[#14181F] mb-1.5">
               Precio excedentes (€/kWh)
             </label>
             <input
@@ -70,11 +70,11 @@ export default function VirtualBatteryEsCalculator() {
               step={0.005}
               value={compensationPrice}
               onChange={(e) => setCompensationPrice(Number(e.target.value) || 0)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] font-mono text-sm font-semibold text-[#14181F] focus:bg-white focus:border-[#1B4D3E] focus:outline-none"
             />
           </div>
           <div>
-            <label htmlFor="vb-fee" className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label htmlFor="vb-fee" className="block text-xs font-semibold text-[#14181F] mb-1.5">
               Cuota Batería Virtual (€/mes)
             </label>
             <input
@@ -83,11 +83,11 @@ export default function VirtualBatteryEsCalculator() {
               step={0.5}
               value={virtualBatteryFee}
               onChange={(e) => setVirtualBatteryFee(Number(e.target.value) || 0)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] font-mono text-sm font-semibold text-[#14181F] focus:bg-white focus:border-[#1B4D3E] focus:outline-none"
             />
           </div>
           <div>
-            <label htmlFor="vb-en" className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label htmlFor="vb-en" className="block text-xs font-semibold text-[#14181F] mb-1.5">
               Término de energía nocturno (€/mes)
             </label>
             <input
@@ -96,11 +96,11 @@ export default function VirtualBatteryEsCalculator() {
               step={1}
               value={energyTermEuro}
               onChange={(e) => setEnergyTermEuro(Number(e.target.value) || 0)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] font-mono text-sm font-semibold text-[#14181F] focus:bg-white focus:border-[#1B4D3E] focus:outline-none"
             />
           </div>
           <div>
-            <label htmlFor="vb-fix" className="block text-xs font-semibold text-slate-700 mb-1.5">
+            <label htmlFor="vb-fix" className="block text-xs font-semibold text-[#14181F] mb-1.5">
               Potencia + peajes fijos (€/mes)
             </label>
             <input
@@ -109,7 +109,7 @@ export default function VirtualBatteryEsCalculator() {
               step={1}
               value={fixedPowerAndTaxesEuro}
               onChange={(e) => setFixedPowerAndTaxesEuro(Number(e.target.value) || 0)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] font-mono text-sm font-semibold text-[#14181F] focus:bg-white focus:border-[#1B4D3E] focus:outline-none"
             />
           </div>
         </div>
@@ -117,21 +117,21 @@ export default function VirtualBatteryEsCalculator() {
 
       <div
         data-result-panel="true"
-        className="lg:col-span-6 bg-[#0B1528] text-white p-6 rounded-2xl border border-slate-800 shadow-xl space-y-5"
+        className="lg:col-span-6 editorial-card border-t-4 border-t-[#1B4D3E] p-6 space-y-5"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+        <div className="flex items-start justify-between gap-4 border-b border-[#E5E2DA] pb-5">
           <div>
-            <p data-primary-label="true" className="text-xs font-bold uppercase tracking-wider text-green-400">
+            <p data-primary-label="true" className="text-xs font-semibold uppercase tracking-wider text-[#1B4D3E]">
               Factura mensual estimada con Batería Virtual
             </p>
-            <p data-primary-value="true" className="text-3xl sm:text-4xl font-extrabold tabular-nums text-white mt-1">
+            <p data-primary-value="true" className="font-mono text-3xl sm:text-4xl font-semibold tabular-nums text-[#1B4D3E] mt-1">
               {formatCurrency(result.finalBillWithVb)} / mes
             </p>
-            <p className="text-xs text-slate-400 mt-1">
-              Valor total de tus excedentes: {formatCurrency(result.totalSurplusValue)} / mes
+            <p className="text-xs text-[#4B5563] mt-1">
+              Valor total de tus excedentes: <span className="font-mono font-semibold text-[#14181F]">{formatCurrency(result.totalSurplusValue)} / mes</span>
             </p>
           </div>
-          <span className="px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-extrabold">
+          <span className="px-3 py-1.5 rounded-xl bg-[#FDF6EC] border border-[#F3DFC4] text-[#C87A19] font-mono text-xs font-semibold shrink-0">
             +{formatCurrency(result.annualExtraSaved)} / año vs. sin BV
           </span>
         </div>
@@ -139,9 +139,9 @@ export default function VirtualBatteryEsCalculator() {
         <BreakdownBar
           title="Destino de tus excedentes mensuales"
           segments={[
-            { label: 'Compensa término energía', value: result.compensatedStandard, color: 'bg-green-500' },
-            { label: 'Descuenta potencia (BV)', value: result.appliedToFixed, color: 'bg-amber-400' },
-            { label: 'Hucha acumulada mes', value: result.savedInWalletMonthly, color: 'bg-sky-400' },
+            { label: 'Compensa término energía', value: result.compensatedStandard, color: 'bg-[#1B4D3E]' },
+            { label: 'Descuenta potencia (BV)', value: result.appliedToFixed, color: 'bg-[#C87A19]' },
+            { label: 'Hucha acumulada mes', value: result.savedInWalletMonthly, color: 'bg-[#64748B]' },
           ]}
           formatValue={formatCurrency}
         />

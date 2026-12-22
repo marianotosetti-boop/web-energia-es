@@ -34,7 +34,14 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#0B1528" />
+    <meta name="theme-color" content="#F7F6F2" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="es_ES" />
@@ -61,27 +68,30 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
   </head>
-  <body class="min-h-screen flex flex-col bg-white text-slate-900">
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 no-print">
+  <body class="min-h-screen flex flex-col bg-[#F7F6F2] text-[#14181F]">
+    <header
+      class="sticky top-0 z-40 border-b border-[#E5E2DA] no-print"
+      style="background-color: rgba(247, 246, 242, 0.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);"
+    >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <BrandLogo />
-        <nav class="hidden lg:flex items-center gap-4 text-xs font-semibold text-slate-700">
-          <a href="/comparador-pvpc-vs-mercado-libre-tramos-20td" class="hover:text-[#16A34A] transition-colors">PVPC vs Libre 2.0TD</a>
-          <a href="/calculadora-amortizacion-placas-solares-ayudas-provincia" class="hover:text-[#16A34A] transition-colors">Solar Provincias</a>
-          <a href="/calculadora-coche-electrico-vs-gasolina" class="hover:text-[#16A34A] transition-colors">Coche Eléctrico</a>
-          <a href="/calculadora-aerotermia-vs-gas" class="hover:text-[#16A34A] transition-colors">Aerotermia</a>
-          <a href="/calculadora-bateria-virtual-excedentes" class="hover:text-[#16A34A] transition-colors">Batería Virtual</a>
-          <a href="/guias" class="hover:text-[#16A34A] transition-colors">Guías</a>
+        <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-5 text-xs font-medium text-[#4B5563]">
+          <a href="/comparador-pvpc-vs-mercado-libre-tramos-20td" class="hover:text-[#1B4D3E] transition-colors">PVPC vs Libre 2.0TD</a>
+          <a href="/calculadora-amortizacion-placas-solares-ayudas-provincia" class="hover:text-[#1B4D3E] transition-colors">Solar Provincias</a>
+          <a href="/calculadora-coche-electrico-vs-gasolina" class="hover:text-[#1B4D3E] transition-colors">Coche Eléctrico</a>
+          <a href="/calculadora-aerotermia-vs-gas" class="hover:text-[#1B4D3E] transition-colors">Aerotermia</a>
+          <a href="/calculadora-bateria-virtual-excedentes" class="hover:text-[#1B4D3E] transition-colors">Batería Virtual</a>
+          <a href="/guias" class="hover:text-[#1B4D3E] transition-colors">Guías</a>
           <a
             href="/recomendador"
-            class="px-3.5 py-2 rounded-xl bg-[#16A34A] hover:bg-green-700 text-white font-bold transition-colors"
+            class="px-3.5 py-2 rounded-xl bg-[#1B4D3E] hover:bg-[#13382D] text-white font-semibold transition-colors"
           >
             Diagnóstico
           </a>
         </nav>
         <a
           href="/recomendador"
-          class="lg:hidden px-3 py-1.5 rounded-lg bg-[#16A34A] text-white text-xs font-bold"
+          class="lg:hidden px-3 py-1.5 rounded-lg bg-[#1B4D3E] hover:bg-[#13382D] text-white text-xs font-semibold"
         >
           Diagnóstico
         </a>
@@ -92,64 +102,64 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <slot />
     </main>
 
-    <footer class="bg-[#0B1528] text-slate-300 border-t border-slate-800 mt-16 no-print">
+    <footer class="bg-[#F1EFEA] text-[#4B5563] border-t border-[#E5E2DA] mt-16 no-print">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         <div class="space-y-3">
-          <BrandLogo dark={true} />
-          <p class="text-xs text-slate-400 leading-relaxed">
+          <BrandLogo />
+          <p class="text-xs text-[#4B5563] leading-relaxed">
             Calculadoras independientes de ahorro energético, autoconsumo solar, movilidad eléctrica y tarifas de luz en España.
           </p>
         </div>
 
         <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Calculadoras España</h3>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#14181F] mb-3">Calculadoras España</h3>
           <ul class="space-y-2 text-xs">
-            <li><a href="/comparador-pvpc-vs-mercado-libre-tramos-20td" class="text-green-400 font-semibold hover:text-white">PVPC vs. Mercado Libre 2.0TD</a></li>
-            <li><a href="/calculadora-amortizacion-placas-solares-ayudas-provincia" class="text-green-400 font-semibold hover:text-white">Placas Solares y Ayudas por Provincia</a></li>
-            <li><a href="/calculadora-placas-solares-autoconsumo" class="hover:text-green-400">Placas Solares e IRPF</a></li>
-            <li><a href="/calculadora-coche-electrico-vs-gasolina" class="hover:text-green-400">Coche Eléctrico vs. Gasolina</a></li>
-            <li><a href="/comparador-tarifa-luz-pvpc-fija" class="hover:text-green-400">Tarifa Luz PVPC vs. Fija</a></li>
-            <li><a href="/calculadora-aerotermia-vs-gas" class="hover:text-green-400">Aerotermia vs. Gas</a></li>
-            <li><a href="/calculadora-bateria-virtual-excedentes" class="hover:text-green-400">Batería Virtual y Excedentes</a></li>
+            <li><a href="/comparador-pvpc-vs-mercado-libre-tramos-20td" class="text-[#1B4D3E] font-semibold hover:underline">PVPC vs. Mercado Libre 2.0TD</a></li>
+            <li><a href="/calculadora-amortizacion-placas-solares-ayudas-provincia" class="text-[#1B4D3E] font-semibold hover:underline">Placas Solares y Ayudas por Provincia</a></li>
+            <li><a href="/calculadora-placas-solares-autoconsumo" class="hover:text-[#1B4D3E]">Placas Solares e IRPF</a></li>
+            <li><a href="/calculadora-coche-electrico-vs-gasolina" class="hover:text-[#1B4D3E]">Coche Eléctrico vs. Gasolina</a></li>
+            <li><a href="/comparador-tarifa-luz-pvpc-fija" class="hover:text-[#1B4D3E]">Tarifa Luz PVPC vs. Fija</a></li>
+            <li><a href="/calculadora-aerotermia-vs-gas" class="hover:text-[#1B4D3E]">Aerotermia vs. Gas</a></li>
+            <li><a href="/calculadora-bateria-virtual-excedentes" class="hover:text-[#1B4D3E]">Batería Virtual y Excedentes</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Guías y Diagnóstico</h3>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#14181F] mb-3">Guías y Diagnóstico</h3>
           <ul class="space-y-2 text-xs">
-            <li><a href="/recomendador" class="hover:text-green-400">Diagnóstico Energético</a></li>
-            <li><a href="/guias" class="hover:text-green-400">Guías Prácticas España</a></li>
-            <li><a href="/sobre-nosotros" class="hover:text-green-400">Sobre Nosotros</a></li>
-            <li><a href="/contacto" class="hover:text-green-400">Contacto</a></li>
+            <li><a href="/recomendador" class="hover:text-[#1B4D3E]">Diagnóstico Energético</a></li>
+            <li><a href="/guias" class="hover:text-[#1B4D3E]">Guías Prácticas España</a></li>
+            <li><a href="/sobre-nosotros" class="hover:text-[#1B4D3E]">Sobre Nosotros</a></li>
+            <li><a href="/contacto" class="hover:text-[#1B4D3E]">Contacto</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Transparencia y Legal</h3>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#14181F] mb-3">Transparencia y Legal</h3>
           <ul class="space-y-2 text-xs">
-            <li><a href="/aviso-legal" class="hover:text-green-400">Aviso Legal (LSSI-CE)</a></li>
-            <li><a href="/divulgacion-afiliados" class="hover:text-green-400">Divulgación de Afiliados</a></li>
-            <li><a href="/politica-privacidad" class="hover:text-green-400">Política de Privacidad</a></li>
-            <li><a href="/politica-cookies" class="hover:text-green-400">Política de Cookies</a></li>
+            <li><a href="/aviso-legal" class="hover:text-[#1B4D3E]">Aviso Legal (LSSI-CE)</a></li>
+            <li><a href="/divulgacion-afiliados" class="hover:text-[#1B4D3E]">Divulgación de Afiliados</a></li>
+            <li><a href="/politica-privacidad" class="hover:text-[#1B4D3E]">Política de Privacidad</a></li>
+            <li><a href="/politica-cookies" class="hover:text-[#1B4D3E]">Política de Cookies</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="border-t border-white/10">
+      <div class="border-t border-[#E5E2DA]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
-          <span class="font-bold uppercase tracking-wider text-green-400">Ecosistema FocoFinanciero:</span>
-          <a href="https://focofinancieromx.com" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-green-400">México (.com)</a>
-          <a href="https://focofinancieroes.com" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-green-400">España (.com)</a>
-          <a href="https://focofinancierous.com" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-green-400">EE. UU. (.com)</a>
-          <a href="https://web-finanzas-co.pages.dev" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-green-400">Colombia</a>
-          <a href="https://web-finanzas-cl.pages.dev" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-green-400">Chile</a>
-          <a href="https://energia.focofinancieroes.com" class="font-semibold text-green-400">FocoEnergía ES</a>
-          <a href="https://app.focofinancierous.com/?pais=ES" target="_blank" rel="noopener noreferrer" class="font-semibold text-emerald-400 hover:text-emerald-300">Mi Panel App Gratis ↗</a>
+          <span class="font-bold uppercase tracking-wider text-[#1B4D3E]">Ecosistema FocoFinanciero:</span>
+          <a href="https://focofinancieromx.com" target="_blank" rel="noopener noreferrer" class="text-[#4B5563] hover:text-[#1B4D3E]">México (.com)</a>
+          <a href="https://focofinancieroes.com" target="_blank" rel="noopener noreferrer" class="text-[#4B5563] hover:text-[#1B4D3E]">España (.com)</a>
+          <a href="https://focofinancierous.com" target="_blank" rel="noopener noreferrer" class="text-[#4B5563] hover:text-[#1B4D3E]">EE. UU. (.com)</a>
+          <a href="https://web-finanzas-co.pages.dev" target="_blank" rel="noopener noreferrer" class="text-[#4B5563] hover:text-[#1B4D3E]">Colombia</a>
+          <a href="https://web-finanzas-cl.pages.dev" target="_blank" rel="noopener noreferrer" class="text-[#4B5563] hover:text-[#1B4D3E]">Chile</a>
+          <a href="https://energia.focofinancieroes.com" class="font-semibold text-[#1B4D3E]">FocoEnergía ES</a>
+          <a href="https://app.focofinancierous.com/?pais=ES" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#C87A19] hover:underline">Mi Panel App Gratis ↗</a>
         </div>
       </div>
 
-      <div class="border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400">
+      <div class="border-t border-[#E5E2DA]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#4B5563]">
           <p>© {new Date().getFullYear()} FocoEnergía ES by FocoFinanciero ({siteConfig.domain}). Todos los derechos reservados.</p>
           <p class="text-center sm:text-right max-w-xl">{siteConfig.regulatoryDisclaimer}</p>
         </div>
@@ -157,5 +167,22 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     </footer>
 
     <CookieBanner />
+
+    <script is:inline>
+      (function () {
+        var els = document.querySelectorAll('.reveal');
+        if (!els.length) return;
+        if (!('IntersectionObserver' in window)) {
+          els.forEach(function (el) { el.classList.add('is-visible'); });
+          return;
+        }
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); }
+          });
+        }, { threshold: 0.08 });
+        els.forEach(function (el) { obs.observe(el); });
+      })();
+    </script>
   </body>
 </html>

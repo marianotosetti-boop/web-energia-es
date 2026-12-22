@@ -65,12 +65,12 @@ export default function InputSlider({
   return (
     <div class="space-y-2">
       <div class="flex items-center justify-between gap-3">
-        <label for={id} class="text-sm font-semibold text-slate-800">
+        <label for={id} class="text-sm font-semibold text-[#14181F]">
           {label}
         </label>
         <div class="relative flex items-center">
           {prefix && (
-            <span class="pointer-events-none absolute left-3 text-sm font-medium text-slate-500">
+            <span class="pointer-events-none absolute left-3 font-mono text-sm font-medium text-[#4B5563]">
               {prefix}
             </span>
           )}
@@ -83,12 +83,12 @@ export default function InputSlider({
             value={draft}
             onInput={handleNumberInput}
             onBlur={handleBlur}
-            class={`w-36 rounded-lg border border-slate-300 bg-white py-1.5 text-right text-sm font-semibold text-slate-900 tabular-nums shadow-xs transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none ${
+            class={`w-36 rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] py-1.5 text-right font-mono text-sm font-semibold text-[#14181F] tabular-nums transition focus:border-[#1B4D3E] focus:bg-white focus:outline-none ${
               prefix ? 'pl-7' : 'pl-3'
             } ${suffix ? 'pr-8' : 'pr-3'}`}
           />
           {suffix && (
-            <span class="pointer-events-none absolute right-2.5 text-xs font-medium text-slate-500">
+            <span class="pointer-events-none absolute right-2.5 text-xs font-medium text-[#4B5563]">
               {suffix}
             </span>
           )}
@@ -106,13 +106,13 @@ export default function InputSlider({
         class="fintech-slider w-full"
       />
 
-      <div class="flex items-center justify-between text-xs text-slate-500 tabular-nums">
+      <div class="flex items-center justify-between font-mono text-xs text-[#4B5563] tabular-nums">
         <span>
           Mín: {prefix ? `${prefix} ` : ''}
           {min.toLocaleString(locale)}
           {suffix ? ` ${suffix}` : ''}
         </span>
-        {helperText && <span class="hidden text-slate-500 sm:inline">{helperText}</span>}
+        {helperText && <span class="hidden font-sans text-[#4B5563] sm:inline">{helperText}</span>}
         <span>
           Máx: {prefix ? `${prefix} ` : ''}
           {max.toLocaleString(locale)}
