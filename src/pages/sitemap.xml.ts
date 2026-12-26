@@ -12,6 +12,7 @@ const INDEXED_PATHS: { path: string; priority: string; changefreq: string }[] = 
   { path: '/calculadora-bateria-virtual-excedentes/', priority: '0.9', changefreq: 'weekly' },
   { path: '/calculadora-coche-electrico-vs-gasolina/', priority: '0.9', changefreq: 'weekly' },
   { path: '/calculadora-aerotermia-vs-gas/', priority: '0.9', changefreq: 'weekly' },
+  { path: '/calculadora-ayudas-aerotermia-cambio-caldera/', priority: '0.95', changefreq: 'weekly' },
   { path: '/recomendador/', priority: '0.85', changefreq: 'monthly' },
   { path: '/guias/', priority: '0.8', changefreq: 'weekly' },
   { path: '/guias/rentabilidad-placas-solares-espana-2026/', priority: '0.8', changefreq: 'monthly' },

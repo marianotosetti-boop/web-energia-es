@@ -12,6 +12,14 @@ const { calculatorTitle } = Astro.props;
   <div class="flex items-center gap-2">
     <button
       type="button"
+      id="copy-summary-btn"
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E5E2DA] hover:border-[#1B4D3E] text-xs font-semibold text-[#14181F] transition-colors cursor-pointer"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-[#1B4D3E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+      <span id="copy-summary-text">Copiar resumen</span>
+    </button>
+    <button
+      type="button"
       id="copy-link-btn"
       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E5E2DA] hover:border-[#1B4D3E] text-xs font-semibold text-[#14181F] transition-colors cursor-pointer"
     >
@@ -31,17 +39,71 @@ const { calculatorTitle } = Astro.props;
 
 <script is:inline>
   (function () {
+    const copyTextFallback = async (text) => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {}
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    };
+
     const btn = document.getElementById('copy-link-btn');
     const txt = document.getElementById('copy-link-text');
-    if (!btn || !txt) return;
-    btn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        txt.textContent = '¡Enlace copiado!';
+    if (btn && txt) {
+      btn.addEventListener('click', async () => {
+        const ok = await copyTextFallback(window.location.href);
+        txt.textContent = ok ? '¡Enlace copiado!' : 'Copia desde tu navegador';
         setTimeout(() => { txt.textContent = 'Copiar enlace'; }, 2000);
-      } catch {
-        txt.textContent = 'Copia desde tu navegador';
-      }
-    });
+      });
+    }
+
+    const sumBtn = document.getElementById('copy-summary-btn');
+    const sumTxt = document.getElementById('copy-summary-text');
+    if (sumBtn && sumTxt) {
+      sumBtn.addEventListener('click', async () => {
+        const h1El = document.querySelector('h1');
+        const heading = h1El ? (h1El.textContent || '').trim() : document.title;
+        const main = document.querySelector('main');
+        const panel = main
+          ? main.querySelector('[data-result-panel="true"]') ||
+            main.querySelector('div[class*="bg-[#0B1528]"]')
+          : null;
+        const rawSummary = panel
+          ? (panel.innerText || panel.textContent || '')
+              .split('\n')
+              .map((line) => line.trim())
+              .filter(Boolean)
+              .slice(0, 14)
+              .join('\n')
+          : '';
+        const payload = [
+          heading,
+          rawSummary ? '\n' + rawSummary : '',
+          '\nFocoEnergía ES · energia.focofinancieroes.com',
+          window.location.href,
+        ]
+          .filter(Boolean)
+          .join('\n');
+
+        const ok = await copyTextFallback(payload);
+        sumTxt.textContent = ok ? 'Copiado' : 'No disponible';
+        setTimeout(() => { sumTxt.textContent = 'Copiar resumen'; }, 2000);
+      });
+    }
   })();
 </script>

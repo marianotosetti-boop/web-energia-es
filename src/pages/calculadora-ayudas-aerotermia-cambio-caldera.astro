@@ -1,0 +1,184 @@
+---
+import CalculatorLayout from '../components/CalculatorLayout.astro';
+import AerotermiaAyudasEsCalculator from '../components/calculators/AerotermiaAyudasEsCalculator';
+
+const examples = [
+  {
+    title: 'Piso de 90 m² en Madrid cambiando caldera de gas natural',
+    scenario: 'Presupuesto bruto de 9.300 €, gasto actual en gas de 1.150 €/año, deducción IRPF del 40% y CAE orientativo de 450 €.',
+    result: 'Inversión neta orientativa ~5.850 €, ahorro cercano a 500 €/año y retorno acortado en más de 6 años gracias a las ayudas.',
+  },
+  {
+    title: 'Chalet de 160 m² en Burgos sustituyendo caldera de gasóleo C',
+    scenario: 'Presupuesto bruto de 14.500 €, gasto anual de 2.200 € en gasóleo, IRPF 40% (tope 3.000 €) y CAE orientativo de 750 €.',
+    result: 'Inversión neta ~10.750 €, ahorro anual superior a 1.000 € y amortización orientativa por debajo de 10 años.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Qué requisitos habituales exige la deducción IRPF por instalar aerotermia?',
+    answer: 'Para optar a la deducción estatal en IRPF (20%, 40% o 60% según el tipo de actuación) es imprescindible contar con un Certificado de Eficiencia Energética (CEE) emitido antes de la obra y otro posterior que acredite la reducción exigida de demanda o de consumo de energía primaria no renovable (o alcanzar clase A/B), además de facturas nominativas y pagos mediante transferencia o tarjeta, nunca en efectivo.',
+  },
+  {
+    question: '¿Se pueden combinar los Certificados de Ahorro Energético (CAE) con la deducción de IRPF?',
+    answer: 'Sí, en general pueden coexistir, pero la normativa fiscal exige descontar de la base deducible en IRPF cualquier subvención directa o contraprestación económica percibida por la obra. Por eso nuestra calculadora resta primero el importe CAE y posibles subvenciones antes de aplicar el porcentaje de IRPF.',
+  },
+  {
+    question: '¿Cómo funcionan los CAE al cambiar una caldera sin esperar subvenciones autonómicas?',
+    answer: 'El sistema CAE regulado por el MITECO permite que un sujeto obligado o delegado (o el propio instalador adherido) compre el ahorro de energía final certificado al sustituir una caldera de gas, gasóleo o GLP por una bomba de calor aerotérmica. Suele aplicarse como descuento directo en factura o transferencia ágil, sin depender de convocatorias cerradas.',
+  },
+  {
+    question: '¿Cuánto cambia el retorno al sustituir gasóleo frente a gas natural o calefacción eléctrica?',
+    answer: 'El mayor ahorro anual suele producirse al retirar calderas de gasóleo C, propano/GLP o radiadores eléctricos puros, porque el coste por kWh térmico útil es más alto que con gas natural. En esos escenarios el plazo de amortización puede reducirse entre 3 y 5 años frente a un cambio desde gas natural con tarifa TUR.',
+  },
+  {
+    question: '¿Qué ocurre si vivo en País Vasco o Navarra?',
+    answer: 'Álava, Bizkaia, Gipuzkoa y Navarra cuentan con Hacienda Foral propia y normativa fiscal específica en IRPF. Aunque el cálculo técnico de consumo y CAE es similar, debes comprobar los porcentajes y límites de deducción vigentes directamente en tu Diputación Foral o Gobierno de Navarra.',
+  },
+];
+---
+<CalculatorLayout
+  calculatorId="ayudas-aerotermia-caldera-es"
+  affiliateCategory="aerotermia"
+  seoTitle="Calculadora de Ayudas Aerotermia y Cambio de Caldera (IRPF + CAE) | FocoEnergía ES"
+  seoDescription="Calcula el coste neto de cambiar tu caldera por aerotermia en España: deducción IRPF (20%/40%/60%), monetización CAE, subvenciones/IBI y plazo de amortización."
+  h1="Calculadora de Ayudas para Aerotermia y Cambio de Caldera"
+  shortDescription="Estima cuánto te cuesta realmente sustituir tu caldera de gas, gasóleo, GLP o eléctrica por aerotermia aplicando deducciones IRPF, Certificados de Ahorro Energético (CAE) y posibles ayudas autonómicas o de IBI."
+  canonicalPath="/calculadora-ayudas-aerotermia-cambio-caldera"
+  formulaTitle="Cálculo de inversión neta y retorno tras incentivos"
+  formulaExplanation="Partimos del presupuesto bruto de instalación, descontamos incentivos directos (CAE y posibles subvenciones autonómicas o IBI) para obtener la base neta deducible en IRPF con los topes legales orientativos, y dividimos la inversión neta entre el ahorro anual estimado según la zona climática (SCOP) y el combustible sustituido."
+  formulaExpression="Inversión Neta = Coste Bruto − CAE − Subvención/IBI − Deducción IRPF(Base Neta)  |  Amortización = Inversión Neta / Ahorro Anual"
+  examples={examples}
+  faqs={faqs}
+  heroImage={{
+    src: '/img/tool-luz.webp',
+    alt: 'Cálculo de ayudas IRPF, CAE y coste neto al cambiar caldera por aerotermia en España',
+    width: 800,
+    height: 450,
+  }}
+>
+  <AerotermiaAyudasEsCalculator client:load />
+
+  <!-- Guía SEO práctica (~900 palabras) -->
+  <article class="editorial-card mt-10 p-6 sm:p-8 space-y-6 text-sm leading-relaxed text-[#4B5563]">
+    <header class="border-b border-[#E5E2DA] pb-4">
+      <span class="text-[11px] font-bold uppercase tracking-wider text-[#1B4D3E]">
+        Guía práctica · Cambio de caldera en España
+      </span>
+      <h2 class="mt-1 text-xl sm:text-2xl font-bold text-[#14181F]">
+        Cómo calcular el coste real de pasar a aerotermia con IRPF, CAE y ayudas
+      </h2>
+      <p class="mt-2">
+        Al plantear la sustitución de una caldera convencional por una bomba de calor aire-agua, el presupuesto inicial suele ser el principal freno. Sin embargo, el coste final que asume el propietario depende en gran medida de tres palancas acumulables con cautela: las deducciones estatales en el IRPF por mejora de la eficiencia energética, la monetización de Certificados de Ahorro Energético (CAE) y las convocatorias autonómicas o bonificaciones municipales del IBI que estén activas en tu localidad.
+      </p>
+    </header>
+
+    <section class="space-y-2.5">
+      <h3 class="text-lg font-bold text-[#14181F]">1. Requisitos habituales para no perder la deducción en IRPF</h3>
+      <p>
+        Las deducciones de IRPF reguladas por normativa estatal (publicadas en el BOE y gestionadas ante la Agencia Tributaria, AEAT) distinguen tres escalones principales: <strong>20%</strong> sobre una base máxima anual de 5.000 € si reduces al menos un 7% la demanda de calefacción y refrigeración; <strong>40%</strong> sobre una base máxima de 7.500 € (hasta 3.000 € de deducción) si reduces al menos un 30% el consumo de energía primaria no renovable o alcanzas calificación energética A o B; y <strong>60%</strong> en obras de rehabilitación energética de edificio residencial completo (hasta 5.000 € anuales y 15.000 € acumulados).
+      </p>
+      <ul class="list-disc pl-5 space-y-1.5">
+        <li><strong>Certificado de Eficiencia Energética (CEE) previo y posterior:</strong> ambos deben estar emitidos por técnico competente y registrados en el organismo autonómico correspondiente dentro de los plazos vigentes.</li>
+        <li><strong>Facturas nominativas y pago trazable:</strong> el abono debe realizarse mediante transferencia bancaria, tarjeta o cheque nominativo. La AEAT excluye expresamente cualquier pago en efectivo.</li>
+        <li><strong>Descuento de ayudas directas:</strong> si recibes una subvención pública o una contraprestación por CAE, ese importe debe restarse de la base sobre la que aplicas el porcentaje de IRPF.</li>
+      </ul>
+    </section>
+
+    <section class="space-y-2.5">
+      <h3 class="text-lg font-bold text-[#14181F]">2. Cambiar desde gasóleo vs. gas natural vs. calefacción eléctrica</h3>
+      <p>
+        El atractivo económico de la aerotermia cambia radicalmente según el sistema que retires. Sustituir una <strong>caldera de gasóleo C</strong> o un depósito de <strong>GLP/propano</strong> suele ofrecer la mejor relación entre inversión y retorno: el combustible fósil presenta mayor coste por kWh útil y menor rendimiento estacional, además de permitir ahorros certificados elevados para tramitar CAE.
+      </p>
+      <p>
+        En viviendas con <strong>radiadores eléctricos o caldera eléctrica</strong>, el salto de eficiencia es todavía mayor porque se pasa de un rendimiento cercano a 1,0 (efecto Joule) a un SCOP estacional entre 3,3 y 4,3 según la zona climática. Por el contrario, cuando el punto de partida es una <strong>caldera de gas natural</strong> moderna acogida a tarifa regulada TUR, el ahorro anual es más moderado y las deducciones fiscales o la combinación con autoconsumo fotovoltaico resultan decisivas para acortar el plazo de amortización.
+      </p>
+    </section>
+
+    <section class="space-y-2.5">
+      <h3 class="text-lg font-bold text-[#14181F]">3. Cómo funcionan los CAE sin esperar a una subvención</h3>
+      <p>
+        A diferencia de las ayudas tradicionales tipo Next Generation —sujetas a cupos presupuestarios y resoluciones que pueden tardar meses—, el sistema de <strong>Certificados de Ahorro Energético (CAE)</strong> impulsado por el MITECO funciona como un mercado regulado. Cuando sustituyes una caldera de combustión por aerotermia cumpliendo las fichas estandarizadas (por ejemplo, fichas residenciales del catálogo oficial), el ahorro de energía final generado puede cederse a un sujeto obligado o delegado. En la práctica, muchos instaladores acreditados descuentan directamente entre 300 € y 1.200 € en la factura final o gestionan el abono tras verificar la documentación técnica.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h3 class="text-lg font-bold text-[#14181F]">4. Comparativa orientativa por escenario en España</h3>
+      <div class="overflow-x-auto rounded-xl border border-[#E5E2DA]">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-[#F1EFEA] text-[11px] font-bold uppercase text-[#4B5563]">
+            <tr>
+              <th class="px-3.5 py-2.5">Escenario tipo</th>
+              <th class="px-3.5 py-2.5">Sistema retirado</th>
+              <th class="px-3.5 py-2.5 text-right">Coste bruto ref.</th>
+              <th class="px-3.5 py-2.5 text-right">IRPF 40% + CAE*</th>
+              <th class="px-3.5 py-2.5 text-right">Inversión neta</th>
+              <th class="px-3.5 py-2.5 text-right">Payback orient.</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E5E2DA] bg-white">
+            <tr>
+              <td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Piso 90 m² (Zona D)</td>
+              <td class="px-3.5 py-2.5">Gas natural (1.150 €/año)</td>
+              <td class="px-3.5 py-2.5 text-right font-mono">9.300 €</td>
+              <td class="px-3.5 py-2.5 text-right font-mono text-[#1B4D3E]">−3.450 €</td>
+              <td class="px-3.5 py-2.5 text-right font-mono font-semibold text-[#14181F]">5.850 €</td>
+              <td class="px-3.5 py-2.5 text-right font-mono">~11–12 años</td>
+            </tr>
+            <tr>
+              <td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Chalet 160 m² (Zona E)</td>
+              <td class="px-3.5 py-2.5">Gasóleo C (2.200 €/año)</td>
+              <td class="px-3.5 py-2.5 text-right font-mono">14.500 €</td>
+              <td class="px-3.5 py-2.5 text-right font-mono text-[#1B4D3E]">−3.750 €</td>
+              <td class="px-3.5 py-2.5 text-right font-mono font-semibold text-[#14181F]">10.750 €</td>
+              <td class="px-3.5 py-2.5 text-right font-mono">~9–10 años</td>
+            </tr>
+            <tr>
+              <td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Piso 100 m² (Zona C)</td>
+              <td class="px-3.5 py-2.5">Eléctrica (1.600 €/año)</td>
+              <td class="px-3.5 py-2.5 text-right font-mono">9.600 €</td>
+              <td class="px-3.5 py-2.5 text-right font-mono text-[#1B4D3E]">−3.000 €</td>
+              <td class="px-3.5 py-2.5 text-right font-mono font-semibold text-[#14181F]">6.600 €</td>
+              <td class="px-3.5 py-2.5 text-right font-mono">~5–6 años</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-[11px] text-[#4B5563]">
+        *Valores ilustrativos sin subvención autonómica adicional (0 €). Contrasta siempre condiciones vigentes, plazos de prórroga y fichas técnicas en las fuentes oficiales: <strong>IDAE</strong>, <strong>Agencia Tributaria (AEAT)</strong>, <strong>MITECO</strong> y <strong>BOE</strong>.
+      </p>
+    </section>
+  </article>
+
+  <div class="no-print mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+    <a
+      href="/calculadora-aerotermia-vs-gas/"
+      class="editorial-card editorial-card-hover group p-5"
+    >
+      <span class="text-[11px] font-bold tracking-wider text-[#1B4D3E] uppercase">
+        Comparativa de consumo operativo
+      </span>
+      <h2 class="mt-1 text-sm font-bold text-[#14181F] group-hover:text-[#1B4D3E]">
+        Calculadora de Aerotermia vs. Caldera de Gas Natural
+      </h2>
+      <p class="mt-1 text-xs text-[#4B5563]">
+        Compara directamente el gasto anual en calefacción y ACS entre bomba de calor y gas natural según tu zona climática.
+      </p>
+    </a>
+    <a
+      href="/calculadora-amortizacion-placas-solares-ayudas-provincia/"
+      class="editorial-card editorial-card-hover group p-5"
+    >
+      <span class="text-[11px] font-bold tracking-wider text-[#C87A19] uppercase">
+        Sinergia Aerotermia + Solar
+      </span>
+      <h2 class="mt-1 text-sm font-bold text-[#14181F] group-hover:text-[#1B4D3E]">
+        Amortización de Placas Solares y Ayudas por Provincia
+      </h2>
+      <p class="mt-1 text-xs text-[#4B5563]">
+        Calcula cuánta energía solar puedes generar en tu provincia para alimentar la bomba de calor y acelerar el retorno.
+      </p>
+    </a>
+  </div>
+</CalculatorLayout>

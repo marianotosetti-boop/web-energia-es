@@ -11,9 +11,43 @@ import { brandName, domain } from '../config/site.config';
     <h1 class="text-3xl font-bold tracking-tight text-[#14181F]">Política de Cookies</h1>
     <p class="mt-2 text-sm text-[#4B5563]">Sitio web: {domain} · Normativa LSSI-CE y Guía AEPD</p>
     <div class="editorial-card mt-8 space-y-6 p-6 text-sm leading-relaxed text-[#4B5563] sm:p-8">
-      <p>
-        En <strong>{brandName}</strong> utilizamos almacenamiento local técnico (`focoenergia_cookie_consent`) para recordar tu preferencia de privacidad y guardar localmente alertas o parámetros de simulación sin enviar datos personales a servidores externos sin tu acción expresa.
-      </p>
+      <section>
+        <h2 class="text-base font-bold text-[#14181F]">1. Cookies técnicas y almacenamiento local</h2>
+        <p class="mt-2">
+          En <strong>{brandName}</strong> ({domain}) empleamos cookies estrictamente técnicas y almacenamiento local del navegador (<code>localStorage</code>) bajo la clave <code>focoenergia_cookie_consent</code> para recordar tu decisión en el aviso de privacidad, así como preferencias temporales de simulación y alertas sin enviar datos personales a servidores externos sin tu acción expresa.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-base font-bold text-[#14181F]">2. Cookies de medición y publicidad de terceros (Google AdSense)</h2>
+        <p class="mt-2">
+          Cuando aceptas cookies no esenciales, el sitio puede cargar servicios de medición agregada y espacios publicitarios gestionados por Google AdSense. Google y sus proveedores autorizados pueden depositar cookies para limitar la frecuencia de los anuncios, medir interacciones y, en su caso, ofrecer publicidad adaptada a tus intereses.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-base font-bold text-[#14181F]">3. Cómo revocar o gestionar tu consentimiento</h2>
+        <p class="mt-2">
+          Puedes borrar o bloquear las cookies y el <code>localStorage</code> en cualquier momento desde la configuración de tu navegador (Chrome, Firefox, Safari o Edge). Asimismo, puedes desactivar la personalización publicitaria directamente en{' '}
+          <a
+            href="https://myadcenter.google.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-[#1B4D3E] underline"
+          >
+            myadcenter.google.com
+          </a>{' '}
+          y en la plataforma de exclusión{' '}
+          <a
+            href="https://www.aboutads.info/choices/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-[#1B4D3E] underline"
+          >
+            aboutads.info/choices
+          </a>.
+        </p>
+      </section>
     </div>
   </article>
 </BaseLayout>

@@ -9,24 +9,41 @@ import { brandName, contactEmail, domain, legalEntity } from '../config/site.con
 >
   <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
     <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Contacto</h1>
-    <p class="mt-2 text-sm text-slate-600">
-      ¿Quieres proponer una nueva calculadora de eficiencia energética o colaborar con {brandName}? Escríbenos a:
+    <p class="mt-2 text-sm leading-relaxed text-slate-600">
+      ¿Has detectado un cambio en tarifas eléctricas, convocatorias autonómicas o parámetros fiscales, o quieres proponer una nueva herramienta para {brandName}? Puedes comunicarte directamente con el equipo editorial a través de nuestro correo oficial.
     </p>
-    <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+    <div class="mt-8 space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
       <dl class="space-y-4 text-sm">
         <div>
-          <dt class="font-semibold text-slate-900">Titular del proyecto</dt>
-          <dd class="mt-1 text-slate-600">{legalEntity}</dd>
+          <dt class="font-semibold text-slate-900">Titular editorial</dt>
+          <dd class="mt-1 text-slate-600">{legalEntity} ({domain})</dd>
         </div>
         <div>
-          <dt class="font-semibold text-slate-900">Correo electrónico</dt>
+          <dt class="font-semibold text-slate-900">Correo electrónico oficial</dt>
           <dd class="mt-1">
-            <a href={`mailto:${contactEmail}`} class="font-semibold text-green-700 underline hover:text-green-600">
+            <a href={`mailto:${contactEmail}`} class="font-semibold text-[#1B4D3E] underline hover:text-[#13382D]">
               {contactEmail}
             </a>
           </dd>
         </div>
+        <div>
+          <dt class="font-semibold text-slate-900">Plazo orientativo de respuesta</dt>
+          <dd class="mt-1 text-slate-600">48 a 72 horas laborables.</dd>
+        </div>
       </dl>
+
+      <div class="border-t border-slate-200 pt-5 text-sm leading-relaxed text-slate-600">
+        <h2 class="font-bold text-slate-900">Motivos habituales de consulta</h2>
+        <ul class="mt-2 list-disc space-y-1.5 pl-5">
+          <li>Actualizaciones en peajes y cargos 2.0TD, precios PVPC o compensación de excedentes.</li>
+          <li>Novedades en deducciones IRPF de eficiencia energética, certificados CAE o convocatorias de ayudas autonómicas y bonificaciones de IBI.</li>
+          <li>Corrección de datos técnicos, sugerencias de nuevas calculadoras o consultas sobre privacidad y transparencia.</li>
+        </ul>
+      </div>
+
+      <p class="rounded-xl border border-[#E5E2DA] bg-[#F7F6F2] p-4 text-xs leading-relaxed text-[#4B5563]">
+        <strong>Aviso importante:</strong> {brandName} es un portal informativo independiente. No somos empresa instaladora, comercializadora eléctrica ni asesoría fiscal o energética personalizada, por lo que no emitimos presupuestos vinculantes ni tramitamos expedientes oficiales ante la AEAT, el IDAE o tu comunidad autónoma.
+      </p>
     </div>
   </article>
 </BaseLayout>

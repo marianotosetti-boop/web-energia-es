@@ -11,9 +11,47 @@ import { brandName, contactEmail, domain, legalEntity } from '../config/site.con
     <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Política de Privacidad (RGPD y LOPDGDD)</h1>
     <p class="mt-2 text-sm text-slate-500">Responsable: {legalEntity}</p>
     <div class="mt-8 space-y-6 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-700 sm:p-8">
-      <p>
-        En <strong>{brandName}</strong> ({domain}) todas las calculadoras energéticas se ejecutan al 100% en tu navegador sin exigir registro ni datos personales. Si te suscribes voluntariamente a nuestras alertas de tarifas de luz y subvenciones o escribes a <a href={`mailto:${contactEmail}`} class="text-green-700 underline">{contactEmail}</a>, tus datos se tratarán conforme al RGPD y la LOPDGDD exclusivamente para atender tu solicitud.
-      </p>
+      <section>
+        <h2 class="text-base font-bold text-slate-900">1. Responsable y uso sin registro</h2>
+        <p class="mt-2">
+          El portal informativo <strong>{brandName}</strong> (<strong>{domain}</strong>), gestionado por <strong>{legalEntity}</strong>, ofrece calculadoras de ahorro energético, tarifas de luz, autoconsumo solar y aerotermia en España. Todas las simulaciones se ejecutan de forma local en tu navegador: no creamos cuentas de usuario ni solicitamos contraseñas, números de cuenta bancaria, recibos oficiales ni datos fiscales identificativos.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-base font-bold text-slate-900">2. Consultas editoriales y alertas voluntarias</h2>
+        <p class="mt-2">
+          Solo tratamos tu dirección de correo electrónico si te suscribes voluntariamente a nuestras alertas de tarifas eléctricas y subvenciones o si nos escribes a{' '}
+          <a href={`mailto:${contactEmail}`} class="font-semibold text-[#1B4D3E] underline">{contactEmail}</a>. La finalidad exclusiva es responder a tu consulta o remitir los avisos solicitados, conforme al Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD). Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición o limitación escribiendo al mismo correo.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-base font-bold text-slate-900">3. Publicidad y cookies de terceros (Google AdSense)</h2>
+        <p class="mt-2">
+          Para financiar el acceso gratuito a las herramientas, este sitio puede mostrar espacios publicitarios servidos por Google AdSense y socios tecnológicos de medición. Estos terceros pueden utilizar cookies o identificadores del navegador para mostrar anuncios relevantes o medir su rendimiento según tus preferencias de consentimiento.
+        </p>
+        <p class="mt-2">
+          Puedes gestionar o desactivar la personalización de anuncios de Google en{' '}
+          <a
+            href="https://myadcenter.google.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-[#1B4D3E] underline"
+          >
+            Mi centro de anuncios de Google (myadcenter.google.com)
+          </a>{' '}
+          y configurar tus preferencias sobre publicidad comportamental de terceros en{' '}
+          <a
+            href="https://www.aboutads.info/choices/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-[#1B4D3E] underline"
+          >
+            AboutAds (aboutads.info/choices)
+          </a>.
+        </p>
+      </section>
     </div>
   </article>
 </BaseLayout>

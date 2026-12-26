@@ -10,7 +10,7 @@ export default function AffiliateTable({ offers }: Props) {
   if (activeOffers.length === 0) {
     return (
       <div className="p-4 rounded-xl bg-[#F1EFEA] border border-[#E5E2DA] text-xs text-[#4B5563]">
-        Próximamente habilitaremos proveedores e instaladores verificados en España para esta categoría.
+        Comparativa informativa · Verifica condiciones, precios cerrados y convocatorias vigentes directamente con cada instalador autorizado o proveedor en España.
       </div>
     );
   }

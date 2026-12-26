@@ -16,7 +16,7 @@ const hasActive = offers.some((o) => o.activo && o.estado === 'activo' && o.urlD
   <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
     <h2 class="text-lg font-bold text-[#14181F]">{title}</h2>
     <span class="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
-      {hasActive ? 'Proveedores verificados · Enlaces de afiliado' : 'Estudios y presupuestos · Próximamente'}
+      {hasActive ? 'Proveedores verificados · Enlaces de afiliado' : 'Comparativa informativa · Mercado energético España'}
     </span>
   </div>
 
@@ -45,9 +45,9 @@ const hasActive = offers.some((o) => o.activo && o.estado === 'activo' && o.urlD
     </div>
   ) : (
     <div class="bg-white border border-dashed border-[#E5E2DA] rounded-xl p-5 text-sm text-[#4B5563]">
-      <p class="font-semibold text-[#14181F] mb-1">Comparativa de presupuestos y tarifas en preparación</p>
+      <p class="font-semibold text-[#14181F] mb-1">Comparativa informativa · Verifica condiciones y convocatorias vigentes</p>
       <p class="text-xs leading-relaxed">
-        Estamos homologando instaladores certificados y comercializadoras para la categoría <strong>{category}</strong> en España. Mientras tanto, usa la calculadora superior para conocer tu ahorro estimado con independencia total.
+        Las condiciones técnicas, precios de instalación y ayudas vigentes para la categoría <strong>{category}</strong> varían según provincia y comunidad autónoma. Solicita siempre al menos dos presupuestos cerrados con instaladores habilitados o comercializadoras registradas en la CNMC y contrasta las convocatorias oficiales antes de contratar.
       </p>
     </div>
   )}
